@@ -6,7 +6,7 @@
     <p class="eyebrow hero-enter"><span class="status-dot"></span> HUMAN-CENTERED RESEARCH & DESIGN</p>
     <h1 class="hero-enter">Hi, I'm<br><em>Larina.<svg class="name-underline" viewBox="0 0 410 25" aria-hidden="true"><path d="M8 15C90 3 248 6 398 12M46 21C164 14 274 15 365 19"/></svg></em><span class="hello-star" aria-hidden="true">✳</span></h1>
     <div class="hero-identity hero-enter"><img src="{{ url_for('intro_avatar') }}" alt="Larina's illustrated avatar" width="1099" height="1431" fetchpriority="high"><p class="hero-name">Yen-Yu Chen <span>陳彥妤</span></p></div>
-    <p class="hero-description hero-enter">I explore where users actually struggle,<br class="desktop-break"> then turn those problems into<br class="desktop-break"> <strong>trackable and testable digital systems.</strong></p>
+    <p class="hero-description hero-enter">{{ profile.intro }}</p>
     <div class="hero-actions hero-enter"><a class="btn btn-primary" data-magnetic href="{{ url_for('research') }}">Explore My Research ↗</a><a class="btn btn-outline" data-magnetic href="{{ url_for('projects') }}">View Projects →</a></div>
     <a class="about-link hero-enter" href="{{ url_for('about') }}">A little more about Larina ↗</a>
   </div>
@@ -24,6 +24,14 @@
   </div>
 </section>
 <div class="focus-strip container"><span>EXPLORING THE INTERSECTION OF</span><p>Human-centered AI <i>×</i> HCI <i>×</i> Learning Analytics <i>×</i> Digital Health</p><a href="#perspective" aria-label="往下閱讀">↓</a></div>
+<section class="section container recent-updates" aria-labelledby="recent-updates-title">
+  <div class="section-heading"><div><p class="eyebrow">RECENT UPDATES</p><h2 id="recent-updates-title">Research <em>in progress.</em></h2></div></div>
+  <div class="updates-grid">
+    <a class="update-card" href="{{ url_for('project_detail', project_id='executive-function') }}"><span class="tag">Research Prototype</span><h3>EF Forest</h3><p>Explore six gamified cognitive tasks, trial-level records, and adaptive training.</p><span class="text-link">View Case Study ↗</span></a>
+    <a class="update-card" href="{{ url_for('publications') }}#collocation-errors"><span class="tag">Invitation to submit an extended paper</span><h3>Fukui Research Presentation</h3><p>Invited to submit an extended paper to Information Engineering Express following the IIAI AAI 2026 presentation.</p><span class="text-link">View publication ↗</span></a>
+    <a class="update-card" href="{{ url_for('research') }}#persuade"><span class="tag">In progress</span><h3>AI Writing Feedback / PERSUADE</h3><p>Comparing the focus and quality of AI feedback with and without an ELL label.</p><span class="text-link">Explore research ↗</span></a>
+  </div>
+</section>
 <section id="perspective" class="section container perspective"><div><p class="eyebrow">01 / THE STARTING POINT</p><h2 class="reveal">I don't start<br>with technology.<br><em>I start with the problem.</em></h2><p class="chinese-note">理解使用者真正卡住的位置，是一切的起點。</p></div><div class="question-list">{% for q in ['Where does the user struggle?', 'What behavior can we observe?', 'What data can we collect?', 'How can technology support them?'] %}<div class="reveal"><span>0{{ loop.index }}</span><p>{{ q }}</p><b aria-hidden="true">↘</b></div>{% endfor %}</div></section>
 <section class="section research-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">02 / RESEARCH INTERESTS</p><h2>Different lenses.<br><em>One human focus.</em></h2></div><a class="text-link" href="{{ url_for('research') }}">Explore research ↗</a></div>{{ research_cards(research) }}</div></section>
 <section class="section container selected-projects"><div class="section-heading"><div><p class="eyebrow">03 / SELECTED PROJECTS</p><h2>Questions into <em>practice.</em></h2></div><a class="text-link" href="{{ url_for('projects') }}">All projects ↗</a></div><div class="project-grid">{% for p in projects %}{{ project_card(p, loop.index) }}{% endfor %}</div></section>

@@ -4,13 +4,15 @@
 <section class="page-hero container"><p class="eyebrow">PUBLICATIONS / 研究發表</p><h1>Ideas, examined.<br><em>Insights, shared.</em></h1><p class="lead">A record of research questions and the work they become.</p></section>
 <section class="section container academic-timeline">
 {% for p in publications %}
-<article class="publication-preview reveal">
+<article id="{{ p.project_id }}" class="publication-preview reveal">
   <div class="pub-year">{{ p.year }}<span>{{ p.conference }}</span></div>
   <div>
     <h2>{{ p.title }}</h2>
     <p class="publication-authors" data-no-translate>{{ p.authors }}</p>
     <p>{{ p.venue }}</p><p>{{ p.location }}</p>
     <div class="tags"><span class="tag">{{ p.role }}</span><span class="tag">{{ p.presentation }}</span></div>
+    {% if p.status %}<p><span class="tag">{{ p.status }}</span></p>{% endif %}
+    {% if p.status_note %}<p>{{ p.status_note }}</p>{% endif %}
     <div class="publication-actions">
       <a class="btn btn-outline" href="{{ p.paper_url }}" target="_blank" rel="noopener noreferrer">Read Paper PDF ↗</a>
       <a class="btn btn-primary" href="{{ url_for('project_detail', project_id=p.project_id) }}">View Project ↗</a>

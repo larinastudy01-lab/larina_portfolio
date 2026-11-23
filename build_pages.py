@@ -7,7 +7,7 @@ import re
 import shutil
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
-from app import ROOT, app, read_data
+from app import ROOT, app, public_projects, read_data
 
 URL_ATTRIBUTES = {'href', 'src', 'action', 'poster', 'data-dictionary',
                   'data-svg-zh', 'data-svg-en'}
@@ -20,10 +20,12 @@ class LocalLinks(HTMLParser):
     def __init__(self):
         super().__init__()
         self.urls = []
+        self.ids = set()
 
     def handle_starttag(self, tag, attrs):
         self.urls.extend(value for name, value in attrs
                          if name in URL_ATTRIBUTES and value)
+        self.ids.update(value for name, value in attrs if name == 'id' and value)
 
 
 def build(base_url):
@@ -35,10 +37,18 @@ def build(base_url):
     base_url = origin + base_path
     routes = ['/', '/home', '/about', '/research', '/projects',
               '/publications', '/journey', '/contact']
-    routes += ['/projects/' + project['id'] for project in read_data('projects')]
+    routes += ['/projects/' + project['id'] for project in public_projects()]
     route_set = set(routes)
     output = ROOT / '_site'
     output.mkdir(exist_ok=True)
+
+    # A repeated local export must not retain an archived project's generated page.
+    for project in read_data('projects'):
+        if not project.get('published', True):
+            archived_page = (output / 'projects' / project['id'] / 'index.html').resolve()
+            if not archived_page.is_relative_to(output.resolve() / 'projects'):
+                raise ValueError('Archived project path escapes the build directory')
+            archived_page.unlink(missing_ok=True)
 
     def published_path(route):
         return base_path + (route.rstrip('/') + '/' if route != '/' else '/')
@@ -77,12 +87,23 @@ def build(base_url):
 
     # Check the actual exported pages, including alternate-language diagrams and fetch URLs.
     checked = set()
+    anchors = {}
+    for page in output.rglob('*.html'):
+        parser = LocalLinks()
+        parser.feed(page.read_text(encoding='utf-8'))
+        anchors[page.resolve()] = parser.ids
     for page in output.rglob('*.html'):
         parser = LocalLinks()
         parser.feed(page.read_text(encoding='utf-8'))
         for value in parser.urls:
             url = urlsplit(value)
-            if url.scheme or url.netloc or not url.path.startswith('/'):
+            if url.scheme or url.netloc:
+                continue
+            if not url.path and url.fragment:
+                if unquote(url.fragment) not in parser.ids:
+                    raise RuntimeError(f'Broken page anchor in {page}: {value}')
+                continue
+            if not url.path.startswith('/'):
                 continue
             if base_path and not url.path.startswith(base_path + '/'):
                 raise RuntimeError(f'Link escapes the site path in {page}: {value}')
@@ -92,6 +113,8 @@ def build(base_url):
                 target /= 'index.html'
             if not target.is_file():
                 raise RuntimeError(f'Broken exported link in {page}: {value}')
+            if url.fragment and target.suffix == '.html' and unquote(url.fragment) not in anchors[target.resolve()]:
+                raise RuntimeError(f'Broken exported anchor in {page}: {value}')
             checked.add(url.path)
     print(f'Exported {len(routes)} pages and custom 404 to {output}')
     print(f'Verified {len(checked)} local page, image, stylesheet, script, and data URLs')

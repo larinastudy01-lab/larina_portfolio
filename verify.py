@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-from app import app, read_data
+from app import app, public_projects, read_data
 
 
 class Links(HTMLParser):
@@ -18,7 +18,7 @@ class Links(HTMLParser):
 
 def verify():
     app.config['TESTING'] = True
-    projects = read_data('projects')
+    projects = public_projects()
     assert len({p['id'] for p in projects}) == len(projects), 'Duplicate project IDs'
     routes = ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact']
     routes += ['/projects/' + p['id'] for p in projects]
@@ -36,6 +36,15 @@ def verify():
             print('PASS', route)
         for url in sorted(assets):
             assert client.get(url).status_code == 200, 'Broken local link: ' + url
+        archived = [p for p in read_data('projects') if not p.get('published', True)]
+        for project in archived:
+            assert client.get('/projects/' + project['id']).status_code == 404
+            assert '/projects/' + project['id'] not in assets, 'Archived project is still linked'
+        featured = [p['id'] for p in projects if p.get('featured')]
+        assert featured == ['executive-function', 'collocation-errors', 'oneday', 'chatgpt-usage']
+        assert len(featured) == 4
+        assert 'id="persuade"' in client.get('/research').get_data(as_text=True)
+        assert 'Invitation to submit an extended paper' in client.get('/publications').get_data(as_text=True)
         entrance = client.get('/').get_data(as_text=True)
         assert 'id="intro-enter"' in entrance and 'href="/home"' in entrance
         assert 'class="hero container"' in client.get('/home').get_data(as_text=True)

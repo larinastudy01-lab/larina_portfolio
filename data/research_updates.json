@@ -1,0 +1,13 @@
+[
+  {
+    "id": "persuade",
+    "title": "AI Writing Feedback Research (PERSUADE)",
+    "status": "In progress",
+    "description": "Using the PERSUADE corpus, I compare generative AI feedback on the same argumentative essay with and without an ELL (English Language Learner) label. The study examines differences in feedback focus and quality, including specificity and actionability.",
+    "focus": [
+      "Feedback focus",
+      "Specificity",
+      "Actionability"
+    ]
+  }
+]

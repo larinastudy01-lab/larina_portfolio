@@ -1,6 +1,6 @@
 """List rendered text to audit the bilingual dictionary (no browser required)."""
 from html.parser import HTMLParser
-from app import app, read_data
+from app import app, public_projects
 import json
 import re
 from pathlib import Path
@@ -32,7 +32,7 @@ class Text(HTMLParser):
 def rendered_strings():
     parser = Text()
     with app.test_client() as client:
-        for route in ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact', '/missing'] + ['/projects/' + p['id'] for p in read_data('projects')]:
+        for route in ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact', '/missing'] + ['/projects/' + p['id'] for p in public_projects()]:
             parser.feed(client.get(route).get_data(as_text=True))
     return parser.values
 

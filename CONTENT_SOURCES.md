@@ -1,5 +1,20 @@
 # 網站內容來源與整理紀錄
 
+## 個人作品集更新（2026-11-24）
+
+- 來源為使用者本次提供的自介、四項精選說明、研究狀態與公開範圍；首頁自介與 About 共用 `profile.intro`，英文對應沿用既有字典切換。
+- 首頁與作品索引前四項依序為 EF Forest、英文搭配詞錯誤與寫作品質研究、OneDay、大學生 ChatGPT 使用研究。三個既有案例及素材沿用，OneDay 使用共用案例版型呈現需求來源、功能與手機操作流程的文字介紹。
+- OneDay 未提供可公開的截圖、示範資料、Demo 或確切年份，因此不推定技術與日期，不新增圖片或外部按鈕。
+- EF Forest 僅沿用專案既有 GitHub 入口；本專案與既有來源紀錄未確認固定公開系統展示 URL，因此未新增「觀看系統展示」按鈕。
+- 搭配詞研究在同一筆發表與案例中補入《Information Engineering Express》延伸投稿邀請。狀態為「延伸投稿邀請」，不推定已投稿、已接受或期刊發表。
+- PERSUADE 置於 `data/research_updates.json`，狀態為「進行中」。比較同一篇論證作文有無 ELL 標籤時的 AI 回饋焦點、具體性與可執行性，不加入未提供的研究結果。
+- 《別打股折》與《404 日報》原始 JSON 保留，以 `published: false` 排除公開案例、索引、篩選、研究關聯、案例推薦與 sitemap；About／Journey 的公開敘述同步調整。未更動原始專案或外部部署。本專案未找到《糖果屋》入口。
+- `build_pages.py` 同時清理下架作品的舊生成 HTML，並驗證 `/larina_portfolio/` 下的頁面、資源、字典、中英文 SVG 與本頁／跨頁錨點。
+
+本地驗證：`verify.py`（19 頁、58 個站內入口／資源）、`translation_audit.py`（710 段渲染文字）、`test_i18n.cjs`、`test_previews.cjs` 與正式子路徑靜態匯出（61 個 URL）通過。EF Forest GitHub、ChatGPT 研究報告與海報的既有連結回應 HTTP 200；這只確認網址可存取，不代表檔案分享權限已由匿名使用者逐一核實。瀏覽器控制工具未連線且原生 Chrome 控制未獲批准，因此桌面／手機實際畫面驗收尚未完成。以上記錄推送前的本地驗證結果；後續發布狀態以 GitHub Pages 部署紀錄為準。
+
+修改範圍：`app.py`、`build_pages.py`、`data/profile.json`、`data/projects.json`、`data/publications.json`、`data/research.json`、`data/research_updates.json`、`data/timeline.json`、`templates/index.html`、`templates/project_detail.html`、`templates/publications.html`、`templates/research.html`、`static/css/home.css`、`static/css/research.css`、`static/i18n/translations.json`、`verify.py`、`translation_audit.py` 與本紀錄。`tmp/` 與 `_site/` 為忽略版本控制的本地輔助／產物。
+
 ## 本次照片與論文補充
 
 - `c:\00_larina\簡歷\照片\LINE_ALBUM_證件照_260312_3.jpg`：原檔複製到 `static/images/profile/larina-portrait.jpg`，用於首頁身分區及 About 個人照片。

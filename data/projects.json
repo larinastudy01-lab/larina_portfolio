@@ -1,10 +1,10 @@
 [
   {
     "id": "executive-function",
-    "title": "Game-based Executive Function Assessment & Adaptive Training for Preschool Children",
+    "title": "EF Forest | Preschool Executive Function Assessment & Adaptive Training",
     "type": "Team Graduation Project / Research Prototype",
     "year": "Research prototype",
-    "role": "Main Developer · Research Data Architecture",
+    "role": "Main Developer · Programming, Trial-Level Data Architecture & System Integration",
     "tags": [
       "AI",
       "HCI",
@@ -15,7 +15,7 @@
     "featured": true,
     "visual": "assessment",
     "visual_label": "01 / BEYOND THE SCORE",
-    "summary": "A forest-adventure platform connecting six cognitive games, trial-level records, adaptive training, family feedback, professional follow-up, and reproducible research.",
+    "summary": "Six gamified cognitive tasks support assessment and training. The platform records reaction time, accuracy, and error types for every trial and adjusts training difficulty based on performance.",
     "process": [
       "Assessment",
       "Record",
@@ -460,11 +460,11 @@
   },
   {
     "id": "collocation-errors",
-    "title": "Not All Collocation Errors Matter Equally",
+    "title": "English Collocation Errors & Writing Quality",
     "full_title": "Not All Collocation Errors Matter Equally: A Corpus-Based Study of Error Severity and Writing Quality in EFL Learners",
     "type": "International Conference Research",
     "year": "2026.07",
-    "role": "First Author",
+    "role": "First Author · English Oral Presentation at IIAI AAI 2026, Fukui, Japan",
     "tags": [
       "Research",
       "Learning",
@@ -473,7 +473,7 @@
     "featured": true,
     "visual": "errors",
     "visual_label": "02 / UNDERSTANDING ERROR SEVERITY",
-    "summary": "A corpus-based study of 100 sampled essays examines why error severity and type explain more than error counts alone.",
+    "summary": "A corpus-based study of the types and severity of English collocation errors and their relationship with writing quality.",
     "process": [
       "10,000 Essays",
       "100 Sampled Essays",
@@ -498,6 +498,7 @@
         "title": "Overview",
         "body": "First-author conference research with four authors, advised by 張智凱 and presented in English at IIAI AAI 2026 in Fukui, Japan, during July 12–17, 2026.",
         "paragraphs": [
+          "The study received an invitation to submit an extended version to Information Engineering Express.",
           "The paper asks a practical teaching question: when two essays contain the same number of errors, should they receive the same kind of feedback? A slightly unnatural expression and one that obscures the writer's meaning may both count as one error, yet they create different problems for a reader. This distinction became the starting point for the study."
         ]
       },
@@ -598,12 +599,52 @@
     "paper_note": "Author-provided conference paper PDF. The file still contains publication-template placeholders; final volume, article ID, and DOI are not listed here."
   },
   {
+    "id": "oneday",
+    "title": "OneDay | Personal Life Management Platform",
+    "type": "Independent Development",
+    "year": "",
+    "role": "Feature Planning, Interface Design & System Integration (Solo)",
+    "tags": [
+      "HCI",
+      "Health",
+      "System"
+    ],
+    "featured": true,
+    "visual": "study",
+    "visual_label": "03 / EVERYDAY LIFE",
+    "summary": "A personal life-management platform combining to-dos, a calendar, exercise and health records, and finances. Mobile workflows are refined through everyday use.",
+    "process": [],
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "body": "OneDay brings everyday planning and personal records together in one platform. I independently handle feature planning, interface design, and system integration."
+      },
+      {
+        "id": "needs",
+        "title": "Where the Needs Came From",
+        "body": "The needs come from my own daily life: managing tasks, schedules, exercise and health records, and finances in one place. Actual use helps me identify which workflows need adjustment."
+      },
+      {
+        "id": "features",
+        "title": "Core Features",
+        "body": "The platform integrates to-dos, a calendar, exercise and health records, and personal finance management."
+      },
+      {
+        "id": "mobile-workflows",
+        "title": "Mobile Workflows",
+        "body": "I adjust the mobile interaction flows based on actual use, focusing on how everyday tasks are completed on a phone."
+      }
+    ],
+    "links": []
+  },
+  {
     "id": "chatgpt-usage",
     "title": "ChatGPT Usage among University Students",
     "full_title": "Motivation, Usage Patterns, and Educational Implications of ChatGPT Use among University Students in Taiwan",
     "type": "Mixed Methods Research",
     "year": "2025.02–2026.02",
-    "role": "Independent Researcher",
+    "role": "Individual Research",
     "tags": [
       "Research",
       "AI",
@@ -612,8 +653,8 @@
     ],
     "featured": true,
     "visual": "survey",
-    "visual_label": "03 / LISTENING TO LEARNERS",
-    "summary": "Questionnaires and interviews with 131 students across six colleges connect AI usage patterns with motivation and context.",
+    "visual_label": "04 / LISTENING TO LEARNERS",
+    "summary": "Questionnaires and interviews with 131 students across six colleges explore their motivations for using ChatGPT, usage contexts, and implications for education.",
     "process": [
       "Research Question",
       "Questionnaires",
@@ -708,6 +749,7 @@
   },
   {
     "id": "life-investment",
+    "published": false,
     "title": "Life × Investment — Learning through Decisions",
     "type": "Educational Simulation",
     "year": "2026.08",
@@ -717,7 +759,7 @@
       "Learning",
       "System"
     ],
-    "featured": true,
+    "featured": false,
     "visual": "life",
     "visual_label": "04 / LEARNING THROUGH CHOICES",
     "summary": "A front-end simulation links life stages, cash flow, market uncertainty, and reflection rather than rewarding final wealth alone.",
@@ -1108,6 +1150,7 @@
   },
   {
     "id": "404-daily",
+    "published": false,
     "title": "404 Daily — Technology Storytelling",
     "year": "2026.08–present",
     "type": "Independent Media Project",

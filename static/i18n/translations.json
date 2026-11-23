@@ -1349,6 +1349,7 @@
   ],
   [
     "ChatGPT Usage among University Students",
+    "大學生 ChatGPT 使用研究",
     "大學生使用 ChatGPT 的行為研究"
   ],
   [
@@ -3264,5 +3265,185 @@
   [
     "Download SVG ↓",
     "下載 SVG ↓"
+  ],
+  [
+    "I'm Yen-Yu Chen (Larina), a Digital Learning and Technology major with a minor in English at National University of Tainan. I use interaction design and behavioral data to understand the challenges people face in learning and training. My current research and development focus on preschool executive function, AI writing feedback, and learning analytics, while I continue to explore digital health applications.",
+    "我是陳彥妤（Larina），就讀國立臺南大學數位學習科技學系，輔修英語。我關注如何透過互動設計與行為資料，理解使用者在學習與訓練中遇到的困難。目前的研究與實作聚焦於幼兒執行功能、AI 寫作回饋與學習分析，也持續探索數位健康應用。"
+  ],
+  [
+    "Language research and interactive systems help me turn complex ideas into clear explanations and usable experiences.",
+    "透過語言研究與互動系統，將複雜概念轉換成清楚的說明與可用的體驗。"
+  ],
+  [
+    "Research & Everyday Design",
+    "研究與日常設計"
+  ],
+  [
+    "Alongside EF Forest, I am studying AI writing feedback with the PERSUADE corpus and independently developing OneDay to connect everyday planning, health records, and finances.",
+    "持續開發 EF Forest，同時使用 PERSUADE 語料研究 AI 寫作回饋，並獨立開發 OneDay，整合日常規劃、健康紀錄與帳務管理。"
+  ],
+  [
+    "RECENT UPDATES",
+    "近期動態"
+  ],
+  [
+    "in progress.",
+    "持續進行中。"
+  ],
+  [
+    "Research Prototype",
+    "研究原型"
+  ],
+  [
+    "EF Forest",
+    "EF Forest"
+  ],
+  [
+    "Explore six gamified cognitive tasks, trial-level records, and adaptive training.",
+    "探索六項遊戲化認知任務、逐次資料紀錄與適性訓練。"
+  ],
+  [
+    "Fukui Research Presentation",
+    "福井研究發表"
+  ],
+  [
+    "Invited to submit an extended paper to Information Engineering Express following the IIAI AAI 2026 presentation.",
+    "於 IIAI AAI 2026 發表後，獲《Information Engineering Express》延伸投稿邀請。"
+  ],
+  [
+    "AI Writing Feedback / PERSUADE",
+    "AI 寫作回饋／PERSUADE"
+  ],
+  [
+    "Comparing the focus and quality of AI feedback with and without an ELL label.",
+    "比較是否提供 ELL 標籤時，AI 回饋的焦點與品質差異。"
+  ],
+  [
+    "CURRENT RESEARCH",
+    "近期研究"
+  ],
+  [
+    "Questions I'm exploring now.",
+    "我正在探索的研究問題。"
+  ],
+  [
+    "AI Writing Feedback Research (PERSUADE)",
+    "AI 寫作回饋研究（PERSUADE）"
+  ],
+  [
+    "In progress",
+    "進行中"
+  ],
+  [
+    "Using the PERSUADE corpus, I compare generative AI feedback on the same argumentative essay with and without an ELL (English Language Learner) label. The study examines differences in feedback focus and quality, including specificity and actionability.",
+    "使用 PERSUADE 語料，比較是否提供 ELL（英語學習者）標籤時，生成式 AI 對同一篇論證作文提出的回饋，有何焦點與品質差異。分析面向包含回饋焦點、具體性與可執行性。"
+  ],
+  [
+    "Feedback focus",
+    "回饋焦點"
+  ],
+  [
+    "Specificity",
+    "具體性"
+  ],
+  [
+    "Actionability",
+    "可執行性"
+  ],
+  [
+    "Invitation to submit an extended paper",
+    "延伸投稿邀請"
+  ],
+  [
+    "Invited to submit an extended paper to Information Engineering Express.",
+    "獲《Information Engineering Express》延伸投稿邀請。"
+  ],
+  [
+    "EF Forest | Preschool Executive Function Assessment & Adaptive Training",
+    "EF Forest｜幼兒執行功能評測與適性訓練平台"
+  ],
+  [
+    "Main Developer · Programming, Trial-Level Data Architecture & System Integration",
+    "主要開發者，負責程式開發、試次資料架構與系統整合"
+  ],
+  [
+    "Six gamified cognitive tasks support assessment and training. The platform records reaction time, accuracy, and error types for every trial and adjusts training difficulty based on performance.",
+    "以六項遊戲化認知任務進行評測與訓練。系統逐次記錄反應時間、正確性與錯誤類型，並依表現調整訓練難度。"
+  ],
+  [
+    "English Collocation Errors & Writing Quality",
+    "英文搭配詞錯誤與寫作品質研究"
+  ],
+  [
+    "First Author · English Oral Presentation at IIAI AAI 2026, Fukui, Japan",
+    "第一作者，於 2026 年在日本福井的 IIAI AAI 進行英文口頭發表"
+  ],
+  [
+    "A corpus-based study of the types and severity of English collocation errors and their relationship with writing quality.",
+    "透過語料分析探討英文搭配詞錯誤的類型與嚴重程度，以及它們與寫作品質的關聯。"
+  ],
+  [
+    "The study received an invitation to submit an extended version to Information Engineering Express.",
+    "本研究獲《Information Engineering Express》延伸投稿邀請。"
+  ],
+  [
+    "OneDay | Personal Life Management Platform",
+    "OneDay｜個人生活管理平台"
+  ],
+  [
+    "Independent Development",
+    "自主開發"
+  ],
+  [
+    "Feature Planning, Interface Design & System Integration (Solo)",
+    "獨立負責功能規劃、介面設計與系統整合"
+  ],
+  [
+    "A personal life-management platform combining to-dos, a calendar, exercise and health records, and finances. Mobile workflows are refined through everyday use.",
+    "整合待辦、日曆、運動與健康紀錄、帳務管理，並依實際使用經驗調整手機版操作流程。"
+  ],
+  [
+    "OneDay brings everyday planning and personal records together in one platform. I independently handle feature planning, interface design, and system integration.",
+    "OneDay 將日常規劃與個人紀錄整合在同一個平台。我獨立負責功能規劃、介面設計與系統整合。"
+  ],
+  [
+    "Where the Needs Came From",
+    "需求來源"
+  ],
+  [
+    "The needs come from my own daily life: managing tasks, schedules, exercise and health records, and finances in one place. Actual use helps me identify which workflows need adjustment.",
+    "需求來自自己的日常生活：希望在同一個地方管理待辦、行程、運動與健康紀錄，以及帳務。透過實際使用，找出需要調整的操作流程。"
+  ],
+  [
+    "Core Features",
+    "主要功能"
+  ],
+  [
+    "The platform integrates to-dos, a calendar, exercise and health records, and personal finance management.",
+    "平台整合待辦、日曆、運動與健康紀錄，以及個人帳務管理。"
+  ],
+  [
+    "Mobile Workflows",
+    "手機版操作流程"
+  ],
+  [
+    "I adjust the mobile interaction flows based on actual use, focusing on how everyday tasks are completed on a phone.",
+    "依據實際使用經驗調整手機版互動流程，關注日常操作如何在手機上完成。"
+  ],
+  [
+    "Individual Research",
+    "個人研究"
+  ],
+  [
+    "Questionnaires and interviews with 131 students across six colleges explore their motivations for using ChatGPT, usage contexts, and implications for education.",
+    "結合六個學院 131 位學生的問卷與訪談，探討大學生使用 ChatGPT 的動機、使用情境與教育意涵。"
+  ],
+  [
+    "03 / EVERYDAY LIFE",
+    "03／日常生活管理"
+  ],
+  [
+    "04 / LISTENING TO LEARNERS",
+    "04／傾聽學習者"
   ]
 ]

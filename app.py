@@ -12,6 +12,11 @@ def read_data(name):
         return json.load(source)
 
 
+def public_projects():
+    """Keep archived source entries out of every public project surface."""
+    return [project for project in read_data('projects') if project.get('published', True)]
+
+
 @app.context_processor
 def shared_context():
     return {'nav_items': [('index', 'Home'), ('about', 'About'),
@@ -43,7 +48,7 @@ def door_flower(filename):
 @app.get('/home')
 def index():
     return render_template('index.html', page='home', title='Human-centered research',
-                           projects=[p for p in read_data('projects') if p.get('featured')][:4],
+                           projects=[p for p in public_projects() if p.get('featured')][:4],
                            research=read_data('research'), publications=read_data('publications'),
                            timeline=read_data('timeline'))
 
@@ -55,17 +60,19 @@ def about():
 
 @app.get('/research')
 def research():
-    return render_template('research.html', page='research', title='Research', research=read_data('research'), projects=read_data('projects'))
+    return render_template('research.html', page='research', title='Research',
+                           research=read_data('research'), research_updates=read_data('research_updates'),
+                           projects=public_projects())
 
 
 @app.get('/projects')
 def projects():
-    return render_template('projects.html', page='projects', title='Projects', projects=read_data('projects'))
+    return render_template('projects.html', page='projects', title='Projects', projects=public_projects())
 
 
 @app.get('/projects/<project_id>')
 def project_detail(project_id):
-    projects = read_data('projects')
+    projects = public_projects()
     project = next((p for p in projects if p['id'] == project_id), None)
     if project is None:
         abort(404)

@@ -30,9 +30,8 @@
     ],
     "related": [
       "executive-function",
-      "life-investment",
       "safe-seat",
-      "404-daily"
+      "oneday"
     ],
     "symbol": "↗"
   },
@@ -50,8 +49,7 @@
     "related": [
       "collocation-errors",
       "chatgpt-usage",
-      "fitplay",
-      "life-investment"
+      "fitplay"
     ],
     "symbol": "▥"
   },
@@ -69,7 +67,8 @@
     "related": [
       "executive-function",
       "sleep-posture",
-      "fitplay"
+      "fitplay",
+      "oneday"
     ],
     "symbol": "⌁"
   }
