@@ -1,0 +1,551 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Taipei",
+  "scope": "Local exported site; no publication or remote CI",
+  "routes": 30,
+  "static_urls": 60,
+  "dictionary_entries": 1287,
+  "rendered_strings": 1105,
+  "unit_checks": 5,
+  "ucb1_checks": 6,
+  "browser_results": [
+    {
+      "name": "Static homepage and language switching",
+      "status": "PASS"
+    },
+    {
+      "name": "Audience ordering persists and preserves every project",
+      "status": "PASS"
+    },
+    {
+      "name": "Command search, keyboard selection and focus restoration",
+      "status": "PASS"
+    },
+    {
+      "name": "Theme, reading and reduced-motion preferences persist",
+      "status": "PASS"
+    },
+    {
+      "name": "Local Ask Larina returns linked public sources",
+      "status": "PASS"
+    },
+    {
+      "name": "Explorer filtering, query refresh, views, sorting and empty state",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile menu, filter drawer, Escape and focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Research graph selection, zoom, reset and text alternative",
+      "status": "PASS"
+    },
+    {
+      "name": "Skill evidence can be directly linked and expanded",
+      "status": "PASS"
+    },
+    {
+      "name": "Lab UCB1 zero values, invalid input and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Lab RAG, feedback, data and puzzle interactions",
+      "status": "PASS"
+    },
+    {
+      "name": "Reaction task early response and no persistent data",
+      "status": "PASS"
+    },
+    {
+      "name": "Garden search, related links and backlinks",
+      "status": "PASS"
+    },
+    {
+      "name": "Case study, image lightbox, citation and PDF links",
+      "status": "PASS"
+    },
+    {
+      "name": "CV modes and print media preserve resume content",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 320px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 375px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 430px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 768px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1024px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440px /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /works/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /lab/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /garden/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /about/",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920px /projects/executive-function/",
+      "status": "PASS"
+    }
+  ],
+  "page_errors": [],
+  "failed_local_requests": [],
+  "axe": [
+    {
+      "route": "/home/",
+      "violations": []
+    },
+    {
+      "route": "/works/",
+      "violations": []
+    },
+    {
+      "route": "/research/",
+      "violations": []
+    },
+    {
+      "route": "/lab/",
+      "violations": []
+    },
+    {
+      "route": "/garden/",
+      "violations": []
+    },
+    {
+      "route": "/cv/",
+      "violations": []
+    },
+    {
+      "route": "/projects/executive-function/",
+      "violations": []
+    },
+    {
+      "route": "/publications/",
+      "violations": []
+    }
+  ],
+  "additional_checks": {
+    "status": "PASS",
+    "checks": [
+      "Chinese filters preserve canonical values",
+      "Command Enter opens a nested static case URL",
+      "Native dialog retains keyboard focus",
+      "System theme follows the OS dark preference",
+      "Dark mobile axe /home/",
+      "Dark mobile axe /research/",
+      "Dark mobile axe /lab/",
+      "No-JavaScript default content is Chinese and readable"
+    ]
+  },
+  "lighthouse": [
+    {
+      "mode": "mobile",
+      "fetchTime": "2026-12-09T15:08:01.086Z",
+      "lighthouseVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 1396.9156,
+          "display": "1.4 s"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "total-blocking-time": {
+          "value": 208.54219999999975,
+          "display": "210 ms"
+        },
+        "first-contentful-paint": {
+          "value": 1396.9156,
+          "display": "1.4 s"
+        },
+        "speed-index": {
+          "value": 1509.1463798969862,
+          "display": "1.5 s"
+        }
+      },
+      "failedAudits": [
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "display": "210 ms"
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "display": "800 ms"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
+          "display": "2.1 s"
+        },
+        {
+          "id": "unminified-javascript",
+          "title": "Minify JavaScript",
+          "display": "Est savings of 2 KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "display": "Est savings of 20 KiB"
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "display": "Est savings of 636 KiB"
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "display": "Est savings of 13 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "display": "Est savings of 432 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree"
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "display": "Est savings of 430 ms"
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "fetchTime": "2026-12-09T15:08:10.722Z",
+      "lighthouseVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 517.1087,
+          "display": "0.5 s"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "total-blocking-time": {
+          "value": 53.777175,
+          "display": "50 ms"
+        },
+        "first-contentful-paint": {
+          "value": 517.1087,
+          "display": "0.5 s"
+        },
+        "speed-index": {
+          "value": 665.8423158981101,
+          "display": "0.7 s"
+        }
+      },
+      "failedAudits": [
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "display": "210 ms"
+        },
+        {
+          "id": "unminified-javascript",
+          "title": "Minify JavaScript",
+          "display": "Est savings of 2 KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "display": "Est savings of 23 KiB"
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "display": "Est savings of 636 KiB"
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "display": "Est savings of 13 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "display": "Est savings of 431 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree"
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "display": "Est savings of 40 ms"
+        }
+      ]
+    }
+  ],
+  "not_run": [
+    "Physical mobile devices",
+    "Firefox and Safari",
+    "Full manual WCAG review",
+    "Field INP",
+    "Remote GitHub Actions and Pages deployment"
+  ],
+  "secret_pattern_scan": {
+    "findings": [],
+    "scope": "Tracked and unignored source; pattern scan is not a comprehensive secret audit"
+  }
+}

@@ -1,5 +1,17 @@
 # 網站內容來源與整理紀錄
 
+## Portfolio 2.0（2026-12-09）
+
+- 以原始 JSON、案例與本次作者需求為基礎，保留既有全文與兩件下架作品狀態。增補欄位獨立於 `project_details.json`。
+- 唯讀核對 ef-game 的公開 README/RACE、unfinished-tales-play 的 README/release.json、nba-policy-island 的 README/ASSET_LICENSES；未讀取或複製外部憑證檔，未修改其他 repository。
+- 四個作者提供的網站均以獨立、未登入 Chrome 確認 HTTP 200，擷取公開入口，經目視檢查後納入作品集。OneDay 未開啟私人紀錄；糖果屋只略過開場，NBA 只略過開場並查看公開島圖。來源、日期記錄於 `data/assets.json`。
+- 外部來源的測試聲明與版本功能不當成本次實測；未知角色、年份、研究方法與正式 DOI 保持待確認。
+- EF 現行公開技術文件使用 ARI，舊案例使用 SSG，作者本次需求使用 ART；新增來源提示而不推定三者等同。
+- 三則 Garden 筆記是此次依公開文件撰寫的編輯說明，明示不屬新的研究發現或匯入的私人筆記。六個 Lab 全部使用合成資料。
+- 公開 Email 與正式履歷仍未提供；自動通知收件信箱不被拿來公開。完整實作與驗證見 IMPLEMENTATION_REPORT、TEST_REPORT。
+
+以下保留先前來源與版本歷史。
+
 ## 個人作品集更新（2026-11-24）
 
 - 來源為使用者本次提供的自介、四項精選說明、研究狀態與公開範圍；首頁自介與 About 共用 `profile.intro`，英文對應沿用既有字典切換。

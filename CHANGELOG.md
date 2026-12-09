@@ -1,0 +1,38 @@
+# Changelog
+
+## 2.0.0 — 2026-12-09
+
+### Added
+
+- Research & Creative Studio 資訊架構、六大核心案例與 14 件公開作品的資料整合。
+- 全站 Command Center、公開資料搜尋、最近操作、來源問答面板、三種主題、四種瀏覽視角、閱讀與減少動態設定。
+- Projects Explorer 的 Grid/List/Featured、複合篩選、排序、query URL 與手機抽屜。
+- Research Universe、Skill Evidence Map、六種合成資料 Lab、公開 Garden、backlinks、Now 與 Changelog。
+- Academic／Engineering 履歷預覽與列印、APA/BibTeX 複製及無 clipboard 權限時的文字 fallback。
+- Markdown 公開條件、搜尋排除草稿、取消發布後的乾淨匯出、不安全 Markdown URL 防護。
+- 八份設計／架構／維護／驗證／規劃文件、公開內容測試與可重跑的瀏覽器／效能腳本。
+
+### Changed
+
+- 首頁改為 sage 色系的編輯式版面，EF Forest 使用旗艦卡片與公開真實截圖。
+- 共用樣式集中於 semantic tokens；依頁載入 Lab、研究圖與作品探索器程式。
+- 預設中文直接渲染 HTML，保留 script JSON、code、篩選值與可逆前端語言切換。
+- 照片及頭像使用衍生 WebP，取消全站大型花朵預載與阻擋式裝飾轉場。
+
+### Fixed
+
+- 搜尋欄原生 Escape 清除行為攔截 dialog 關閉。
+- Lab 公式的小螢幕水平溢出與可捲動區域鍵盤焦點。
+- 深色模式舊變數、部分文字對比、搜尋與語言切換按鈕的可及名稱。
+- 子路徑 JSON 搜尋入口、尾斜線路由、篩選值遭翻譯改變及重建後舊發布頁殘留。
+
+### Preserved
+
+- 個人／研究／學歷原始資料、既有案例全文、PDF、照片、SVG、影音與原始素材。
+- 既有公開路由、GitHub Pages 匯出與兩件下架作品的非公開狀態。
+
+### Known limitations
+
+- 正式履歷 PDF、公開 Email、詳細個人分工及部分研究 metadata 待補。
+- 完整 3D、真正 AI RAG 後端與進階 Garden／Obsidian 功能仍為規劃。
+- 本次驗證為本機 Chrome 與靜態匯出；未宣稱遠端發布、臨床效度或完整跨瀏覽器認證。

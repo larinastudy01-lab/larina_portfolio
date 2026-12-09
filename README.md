@@ -1,3 +1,28 @@
+# LARINA — Research & Creative Studio 2.0
+
+目前版本採編輯式首頁、14 件公開作品、六大核心案例、研究關聯圖、能力證據、六種互動 Lab、公開 Garden、Command Center、三種主題與雙履歷預覽。保留 Flask / Jinja / JSON / Vanilla JavaScript 與 GitHub Pages，無 npm 正式建置需求。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+主要預覽：http://127.0.0.1:5000/home/ 。根網址保留原插畫互動入口。
+
+建置：`python build_pages.py --base-url https://larinastudy01-lab.github.io/larina_portfolio`。靜態預覽：`python scripts/serve_preview.py`，開啟 http://127.0.0.1:5070/larina_portfolio/home/ 。
+
+- [現況稽核](PORTFOLIO_AUDIT.md) · [設計系統](DESIGN_SYSTEM.md) · [系統架構](SYSTEM_ARCHITECTURE.md)
+- [內容維護](CONTENT_GUIDE.md) · [實作報告](IMPLEMENTATION_REPORT.md) · [測試報告](TEST_REPORT.md)
+- [版本紀錄](CHANGELOG.md) · [後續規劃](ROADMAP.md)
+
+正式 CV PDF、公開 Email、完整分工與研究方法資料尚待補充。Ask Larina 為公開資料的本機檢索；完整 AI 後端、3D 工作室與進階 Obsidian 發布工具仍列於 Roadmap。本機檢查不代表 GitHub Pages 已發布。
+
+首頁的預設中文在 `localization.py` 直接渲染，避免初次載入字典後改變排版。中英字典更新後請重新啟動 Flask；靜態匯出每次都讀取新字典。
+
+以下保留 V1 歷史說明；如與 2.0 文件不同，以本節與上述文件為準。
+
+---
+
 # Larina — Research Portfolio V1
 
 奶油白與霧藍的研究型多分頁作品集，以深灰藍標題、純白卡片與少量杏粉點綴。共用色票集中在 `static/css/brand.css`。
