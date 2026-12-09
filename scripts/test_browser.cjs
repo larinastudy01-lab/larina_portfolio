@@ -6,8 +6,10 @@ const assert = require('node:assert/strict');
 const base=process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:5070/larina_portfolio';
 const browserPath=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const qa=path.resolve('tmp/qa');fs.mkdirSync(qa,{recursive:true});
+let activeBrowser;
 (async()=>{
  const browser=await chromium.launch({executablePath:browserPath,headless:true});
+ activeBrowser=browser;
  const page=await browser.newPage({viewport:{width:1440,height:1000},colorScheme:'light'});
  page.setDefaultTimeout(8000);
  const errors=[];const failures=[];const results=[];const a11y=[];
@@ -40,4 +42,4 @@ const qa=path.resolve('tmp/qa');fs.mkdirSync(qa,{recursive:true});
   await page.setViewportSize({width,height:1000});await page.addInitScript(({lang,theme})=>{localStorage.setItem('larina-language',lang);localStorage.setItem('larina-theme',theme);},{lang,theme});await go(route);await page.evaluate(()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'));await page.waitForTimeout(400);await page.screenshot({path:path.join(qa,name+'.png'),fullPage:false});
  }
  const report={base,results,errors,failedRequests:failures,a11y};fs.writeFileSync(path.join(qa,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:results.filter(r=>r.status==='PASS').length,failed:results.filter(r=>r.status==='FAIL'),errors,failedRequests:failures,a11y:a11y.map(a=>({route:a.route,violations:a.violations.map(v=>({id:v.id,nodes:v.nodes.length}))}))},null,2));await browser.close();if(results.some(r=>r.status==='FAIL')||errors.length||failures.length||a11y.some(a=>a.violations.length))process.exitCode=1;
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().catch(async e=>{console.error(e);await activeBrowser?.close();process.exitCode=1});
