@@ -1,0 +1,391 @@
+[
+  {
+    "id": "executive-function",
+    "short_title": "EF Forest · 蒐秘蜜",
+    "priority": 0,
+    "core": true,
+    "stage": "Research prototype",
+    "categories": [
+      "AI",
+      "HCI",
+      "Digital Health",
+      "Research",
+      "Data Science",
+      "Software Engineering"
+    ],
+    "technologies": [
+      "React",
+      "JavaScript",
+      "Supabase",
+      "PostgreSQL",
+      "UCB1",
+      "RAG",
+      "pgvector"
+    ],
+    "perspectives": [
+      "All",
+      "Research",
+      "Engineering"
+    ],
+    "source_note": "Latest public RACE/README checked 2026-12-09: current documentation uses ARI; the preserved earlier case snapshot uses SSG and the request uses ART. These labels are not assumed to identify identical code. UCB1 selects a training game; task-specific rules adjust difficulty. No clinical validation is claimed.",
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://larinastudy01-lab.github.io/ef-game/site/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/larinastudy01-lab/ef-game"
+      },
+      {
+        "label": "Current Technical Record",
+        "url": "https://github.com/larinastudy01-lab/ef-game/blob/main/RACE.md"
+      }
+    ],
+    "thumbnail": "images/projects/captures/executive-function.webp",
+    "thumbnail_alt": "EF Forest · 蒐秘蜜 · public interface screenshot",
+    "capture_note": "Public interface captured 2026-12-09 in an isolated, signed-out browser. No private records are shown."
+  },
+  {
+    "id": "collocation-errors",
+    "short_title": "Language, errors & meaning",
+    "priority": 2,
+    "core": true,
+    "stage": "Conference presentation",
+    "categories": [
+      "Research",
+      "Data Science",
+      "Education"
+    ],
+    "technologies": [
+      "Corpus Analysis",
+      "Annotation",
+      "Statistics"
+    ],
+    "perspectives": [
+      "All",
+      "Research",
+      "Teaching"
+    ],
+    "source_note": "Existing author-provided PDF, conference photographs and source records. First author and English oral presentation are recorded; an extended-paper invitation is not journal acceptance. Final DOI and publication metadata are unavailable.",
+    "thumbnail": "images/research/fukui-presentation.webp"
+  },
+  {
+    "id": "oneday",
+    "short_title": "LARINA OneDay",
+    "priority": 5,
+    "core": true,
+    "stage": "In development",
+    "categories": [
+      "Product Design",
+      "HCI",
+      "Software Engineering"
+    ],
+    "technologies": [
+      "Interface Design",
+      "Information Architecture"
+    ],
+    "perspectives": [
+      "All",
+      "Engineering"
+    ],
+    "source_note": "Existing portfolio description and the author's supplied project URL. The signed-out public landing page was verified on 2026-12-09; no private records were opened. LINE and Obsidian integrations remain roadmap items.",
+    "thumbnail": "images/projects/captures/oneday.webp",
+    "thumbnail_alt": "LARINA OneDay · public interface screenshot",
+    "capture_note": "Public interface captured 2026-12-09 in an isolated, signed-out browser. No private records are shown.",
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://larinastudy01-lab.github.io/app"
+      }
+    ]
+  },
+  {
+    "id": "chatgpt-usage",
+    "short_title": "Listening to learners",
+    "priority": 6,
+    "stage": "Completed study",
+    "categories": [
+      "Research",
+      "AI",
+      "Education",
+      "Data Science"
+    ],
+    "technologies": [
+      "Mixed Methods",
+      "Questionnaires",
+      "Interviews"
+    ],
+    "perspectives": [
+      "All",
+      "Research",
+      "Teaching"
+    ]
+  },
+  {
+    "id": "ai-writing-feedback",
+    "status": "published",
+    "short_title": "AI writing feedback",
+    "title": "AI Writing Feedback Research · PERSUADE",
+    "type": "Ongoing Research",
+    "year": "",
+    "role": "Research in progress · contribution details pending confirmation",
+    "tags": [
+      "Research",
+      "AI",
+      "Learning",
+      "Data"
+    ],
+    "categories": [
+      "AI",
+      "Research",
+      "Education",
+      "Data Science"
+    ],
+    "technologies": [
+      "LLM Evaluation",
+      "Corpus Analysis"
+    ],
+    "perspectives": [
+      "All",
+      "Research",
+      "Teaching"
+    ],
+    "priority": 1,
+    "core": true,
+    "featured": true,
+    "stage": "Ongoing",
+    "visual": "study",
+    "summary": "Investigating how language-identity labels change the focus, specificity and actionability of AI feedback on the same argumentative essay.",
+    "source_note": "Existing data/research_updates.json and the author's current brief. The existing record supports with/without ELL comparisons; the Mandarin-L1 condition and detailed sample design remain to be confirmed.",
+    "process": [
+      "Research question",
+      "Corpus selection",
+      "Condition design",
+      "Feedback evaluation"
+    ],
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "body": "The ongoing study uses the PERSUADE corpus to compare generative AI writing feedback with and without an ELL label. No completed-study results are claimed."
+      },
+      {
+        "id": "question",
+        "title": "Research Question",
+        "body": "Does a language-identity label change what the model attends to, how specifically it explains an issue and how actionable its suggestions are?"
+      },
+      {
+        "id": "method",
+        "title": "Method",
+        "body": "The existing public research record supports comparing feedback on the same argumentative essay across label conditions. Sample counts, stratification rules, model versions and annotation reliability are pending confirmation."
+      },
+      {
+        "id": "role",
+        "title": "My Role",
+        "body": "Research direction is documented in the portfolio. A detailed division of individual, collaborative and AI-assisted work has not yet been supplied."
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "body": "The study is ongoing. The Lab comparator uses authored synthetic examples; these examples are neither measured model output nor evidence of a label effect."
+      },
+      {
+        "id": "future",
+        "title": "Future Work",
+        "body": "Confirm the experimental protocol, including whether a Mandarin-L1 condition belongs in the final A/B/C design. Publish only approved aggregate findings and de-identified material."
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": "unfinished-tales",
+    "status": "published",
+    "short_title": "Unfinished Tales",
+    "title": "Unfinished Tales · 糖果屋逃脫冒險",
+    "type": "Educational Game Development",
+    "year": "",
+    "role": "Individual contribution and team division pending confirmation",
+    "tags": [
+      "Learning",
+      "HCI",
+      "System"
+    ],
+    "categories": [
+      "Education",
+      "Game Development",
+      "Software Engineering"
+    ],
+    "technologies": [
+      "JavaScript",
+      "Google Apps Script",
+      "Google Sheets"
+    ],
+    "perspectives": [
+      "All",
+      "Engineering",
+      "Teaching"
+    ],
+    "priority": 3,
+    "core": true,
+    "featured": true,
+    "stage": "Public release",
+    "visual": "study",
+    "summary": "A story-led escape adventure connecting computational thinking, puzzles and an original game progression with separate trial entrances.",
+    "source_note": "Public deployed repository README and release.json v0.24.7, checked 2026-12-09. Release checks are reported by the external project and were not rerun here. Detailed role, UML and classroom evaluation remain pending.",
+    "process": [
+      "Story",
+      "Puzzle",
+      "Feedback",
+      "Progression"
+    ],
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "body": "The public release presents a storybook escape adventure. Version 0.24.7 adds a seventh trial entrance to the original ending sequence and retains the original six entrances."
+      },
+      {
+        "id": "experience",
+        "title": "User Experience",
+        "body": "Trial entries explore the game without creating learning or leaderboard records, according to the release metadata. The original adventure and its save path remain separate."
+      },
+      {
+        "id": "technology",
+        "title": "Technical Implementation",
+        "body": "The deployed site contains a compiled JavaScript game and a separate admin entrance. Its release notes explicitly preserve the existing Apps Script, Sheets, API, save schema and completion rules."
+      },
+      {
+        "id": "role",
+        "title": "My Role",
+        "body": "This project is included at the author's request. The exact individual contributions, team responsibilities and use of AI assistance still need confirmation; no sole-author claim is made."
+      },
+      {
+        "id": "validation",
+        "title": "Testing & Validation",
+        "body": "The external release metadata reports model and Chrome checks, trial-save preservation and zero trial POSTs. These are source-reported checks. This portfolio update did not complete the game, write to its backend or independently rerun that suite."
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "body": "Classroom outcomes, user feedback, formal learning effects and detailed UML were not supplied. View the public release for the current implementation; do not infer educational effectiveness from playability."
+      },
+      {
+        "id": "future",
+        "title": "Future Work",
+        "body": "Add approved screenshots of representative puzzle states, a verified contribution statement, the teaching rationale and public architecture documentation."
+      }
+    ],
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://larinastudy01-lab.github.io/unfinished-tales-play/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/larinastudy01-lab/unfinished-tales-play"
+      },
+      {
+        "label": "Release Record",
+        "url": "https://github.com/larinastudy01-lab/unfinished-tales-play/blob/main/release.json"
+      }
+    ],
+    "thumbnail": "images/projects/captures/unfinished-tales.webp",
+    "thumbnail_alt": "Unfinished Tales · public interface screenshot",
+    "capture_note": "Public interface captured 2026-12-09 in an isolated, signed-out browser. No private records are shown."
+  },
+  {
+    "id": "nba-through-ages",
+    "status": "published",
+    "short_title": "NBA Through the Ages",
+    "title": "NBA Through the Ages · 夢回 NBA",
+    "type": "Creative Web Engineering",
+    "year": "",
+    "role": "Individual contribution and AI-assisted work pending confirmation",
+    "tags": [
+      "HCI",
+      "System"
+    ],
+    "categories": [
+      "Game Development",
+      "Software Engineering",
+      "Product Design"
+    ],
+    "technologies": [
+      "JavaScript",
+      "SVG",
+      "State Management"
+    ],
+    "perspectives": [
+      "All",
+      "Engineering"
+    ],
+    "priority": 4,
+    "core": true,
+    "featured": true,
+    "stage": "In development",
+    "visual": "study",
+    "summary": "An interactive basketball island with arena exploration, single-player activities, a fan identity and local collections.",
+    "source_note": "Public README and asset-license record checked 2026-12-09. Source notes distinguish implemented scenes from unverified 3D rendering and unconfigured multiplayer. This is an unofficial educational fan project, unaffiliated with the NBA or its teams.",
+    "process": [
+      "Explore",
+      "Interact",
+      "Play",
+      "Collect"
+    ],
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "body": "The public project connects a basketball island, team venues, public courts, game activities and exploration panels. Its documentation describes shared state for navigation, simulated match information and collections."
+      },
+      {
+        "id": "architecture",
+        "title": "System Architecture",
+        "body": "The public code separates island, policy, game, fan and online modules. Local storage preserves fan settings, collections and policy progress; simulated scores are not live NBA data."
+      },
+      {
+        "id": "experience",
+        "title": "User Experience",
+        "body": "The README describes island, district and venue views, single-player activities, character customization and separate arena and encounter collections. Current visual features should be checked in the public demo."
+      },
+      {
+        "id": "role",
+        "title": "My Role",
+        "body": "Included at the author's request. A verified breakdown of individual, team and AI-assisted work has not yet been provided."
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "body": "The public multiplayer configuration is empty and dual-device testing is not claimed. Model acquisition records do not by themselves verify a complete 3D experience. No production configuration was changed during this portfolio work."
+      },
+      {
+        "id": "future",
+        "title": "Development Roadmap",
+        "body": "Confirm the current 3D scene implementation, complete browser/device validation and configure and validate real multiplayer before describing those paths as released."
+      },
+      {
+        "id": "references",
+        "title": "Resources & References",
+        "body": "NBA and team names belong to their respective owners. This is an unofficial educational fan project. Third-party models have individual CC0, CC BY 3.0 and CC BY 4.0 records in the project's asset-license manifest; those models are not copied into this portfolio."
+      }
+    ],
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://larinastudy01-lab.github.io/nba-policy-island/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/larinastudy01-lab/nba-policy-island"
+      },
+      {
+        "label": "Asset Credits",
+        "url": "https://github.com/larinastudy01-lab/nba-policy-island/blob/main/ASSET_LICENSES.md"
+      }
+    ],
+    "thumbnail": "images/projects/captures/nba-through-ages.webp",
+    "thumbnail_alt": "NBA Through the Ages · public interface screenshot",
+    "capture_note": "Public interface captured 2026-12-09 in an isolated, signed-out browser. No private records are shown."
+  }
+]

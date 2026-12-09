@@ -7,12 +7,14 @@ import re
 import shutil
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
+import json
 from app import ROOT, app, public_projects, read_data
+from content import public_notes, search_documents
 
 URL_ATTRIBUTES = {'href', 'src', 'action', 'poster', 'data-dictionary',
-                  'data-svg-zh', 'data-svg-en'}
+                  'data-svg-zh', 'data-svg-en', 'data-search-index'}
 ATTRIBUTE = re.compile(
-    r'(?P<attribute>\b(?:href|src|action|poster|content|data-dictionary|data-svg-zh|data-svg-en)\s*=\s*)'
+    r'(?P<attribute>\b(?:href|src|action|poster|content|data-dictionary|data-svg-zh|data-svg-en|data-search-index)\s*=\s*)'
     r'(?P<quote>[\"\'])(?P<url>/(?!/)[^\"\']*)(?P=quote)')
 
 
@@ -36,10 +38,16 @@ def build(base_url):
     origin = urlunsplit((parsed.scheme, parsed.netloc, '', '', ''))
     base_url = origin + base_path
     routes = ['/', '/home', '/about', '/research', '/projects',
-              '/publications', '/journey', '/contact']
+              '/publications', '/journey', '/contact', '/works', '/lab', '/garden', '/cv', '/now']
     routes += ['/projects/' + project['id'] for project in public_projects()]
+    routes += ['/garden/' + note['id'] for note in public_notes()]
     route_set = set(routes)
     output = ROOT / '_site'
+    # Always rebuild the generated tree: unpublished notes/assets must not survive an earlier export.
+    if output.is_symlink() or output.resolve() != ROOT.resolve() / '_site':
+        raise ValueError('Build output must resolve to the repository _site directory')
+    if output.exists():
+        shutil.rmtree(output)
     output.mkdir(exist_ok=True)
 
     # A repeated local export must not retain an archived project's generated page.
@@ -55,7 +63,8 @@ def build(base_url):
 
     def rewrite(match):
         url = urlsplit(unescape(match['url']))
-        path = published_path(url.path) if url.path in route_set else base_path + url.path
+        normalized = url.path.rstrip('/') or '/'
+        path = published_path(normalized) if normalized in route_set else base_path + url.path
         value = urlunsplit(('', '', path, url.query, url.fragment))
         return match['attribute'] + match['quote'] + value + match['quote']
 
@@ -70,12 +79,15 @@ def build(base_url):
             canonical = base_url + '/404.html' if expected == 404 else origin + published_path(route)
             html = re.sub(r'(<meta property="og:url" content=")[^"]*(">)',
                           lambda match: match[1] + canonical + match[2], html)
+            html = re.sub(r'(<link rel="canonical" href=")[^"]*(">)',
+                          lambda match: match[1] + (base_url + '/works/' if route == '/projects' else canonical) + match[2], html)
             target = output / '404.html' if expected == 404 else output / route.strip('/') / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding='utf-8')
 
     for folder in ['static', 'asset']:
         shutil.copytree(ROOT / folder, output / folder, dirs_exist_ok=True)
+    (output / 'search-index.json').write_text(json.dumps(search_documents(), ensure_ascii=False), encoding='utf-8')
     (output / '.nojekyll').touch()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

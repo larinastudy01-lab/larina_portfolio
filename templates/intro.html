@@ -11,20 +11,19 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="{{ request.base_url }}">
+  <meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{{ site_origin }}/static/images/og-cover.png"><link rel="canonical" href="{{ site_origin }}/">
   <meta name="theme-color" content="#F7F5F2">
   <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/brand.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/page-doors.css') }}">
-  <link rel="preload" as="image" href="{{ url_for('door_flower', filename='flower01.webp') }}">
-  <link rel="preload" as="image" href="{{ url_for('door_flower', filename='flower03.webp') }}">
-  <script src="{{ url_for('static', filename='js/page-doors.js') }}"></script>
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/intro.css') }}">
   <script defer src="{{ url_for('static', filename='js/i18n.js') }}"></script>
   <script defer src="{{ url_for('static', filename='js/intro.js') }}"></script>
 </head>
 <body class="intro-page">
-  {% include '_page_doors.html' %}
-  <button id="language-toggle" class="intro-language" type="button" data-no-translate data-dictionary="{{ url_for('static', filename='i18n/translations.json') }}" aria-label="Switch to English" disabled>EN</button>
+
+  <button id="language-toggle" class="intro-language" type="button" data-no-translate data-dictionary="{{ url_for('static', filename='i18n/translations.json') }}" aria-label="EN — Switch to English" disabled>EN</button>
   <main id="main" class="intro-stage">
     <div class="intro-center">
       <div class="intro-heading">
@@ -32,7 +31,7 @@
         <h1 class="intro-name" data-no-translate>Larina.</h1>
       </div>
       <a id="intro-enter" class="intro-avatar" href="{{ url_for('index') }}" aria-label="Enter Larina's portfolio" draggable="false">
-        <img class="intro-portrait" src="{{ url_for('intro_avatar') }}" alt="Larina's illustrated avatar" width="1099" height="1431" fetchpriority="high" draggable="false">
+        <img class="intro-portrait" src="{{ url_for('static', filename='images/brand/avatar.webp') }}" alt="Larina's illustrated avatar" width="1099" height="1431" fetchpriority="high" draggable="false">
       </a>
       <p class="intro-instruction">Click my portrait to enter.</p>
       <svg class="intro-click-mark" viewBox="0 0 100 35" aria-hidden="true"><path d="M10 8C34 1 68 4 89 12M26 26C41 13 62 13 80 20M73 15L82 20L75 27"/></svg>

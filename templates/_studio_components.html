@@ -1,0 +1,7 @@
+{% macro project_card(p, flagship=false) %}
+<article class="work-card {{ 'flagship' if flagship else '' }}" data-project="{{ p.id }}" data-perspectives="{{ p.perspectives|join(' ') }}">
+  <a class="work-image {{ 'has-image' if p.thumbnail else 'typographic-cover' }}" href="{{ url_for('project_detail', project_id=p.id) }}" tabindex="-1" aria-hidden="true">
+  {% if p.thumbnail %}<img src="{{ url_for('static', filename=p.thumbnail) }}" alt="" width="1200" height="750" loading="lazy" decoding="async">{% else %}<span class="cover-label">{{ p.type }}</span><strong>{{ p.short_title }}</strong><span class="cover-foot">{{ p.technologies[:3]|join(' · ') }}</span>{% endif %}</a>
+  <div class="work-copy"><div class="card-meta"><span>{{ p.categories[:2]|join(' · ') }}</span><span>{{ p.sort_year or 'Date pending' }}</span></div><h3><a href="{{ url_for('project_detail', project_id=p.id) }}">{{ p.short_title }}</a></h3><p>{{ p.summary }}</p><div class="work-meta"><span class="status-label">{{ p.stage }}</span><span class="work-role">{{ p.role }}</span></div><div class="card-links"><a class="text-link" href="{{ url_for('project_detail', project_id=p.id) }}">View Case Study</a>{% for link in p.links if link.label == 'Live Demo' %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">Live Demo</a>{% endfor %}</div></div>
+</article>
+{% endmacro %}

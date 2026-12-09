@@ -2,7 +2,7 @@
 {% from '_components.html' import conference_gallery, paper_panel %}
 {% block content %}
 <section class="page-hero container"><p class="eyebrow">PUBLICATIONS / 研究發表</p><h1>Ideas, examined.<br><em>Insights, shared.</em></h1><p class="lead">A record of research questions and the work they become.</p></section>
-<section class="section container academic-timeline">
+<section class="section container academic-timeline"><label for="publication-search">Search publications<input id="publication-search" type="search" data-filter-text=".publication-preview" placeholder="Title, author, year or topic"></label><p class="empty-state space-top" hidden>No matching publications.</p>
 {% for p in publications %}
 <article id="{{ p.project_id }}" class="publication-preview reveal">
   <div class="pub-year">{{ p.year }}<span>{{ p.conference }}</span></div>
@@ -18,7 +18,8 @@
       <a class="btn btn-primary" href="{{ url_for('project_detail', project_id=p.project_id) }}">View Project ↗</a>
       {% if p.slides_url %}<a class="btn btn-outline" href="{{ p.slides_url }}">View Slides ↗</a>{% else %}<span class="unavailable">Slides · 待提供</span>{% endif %}
     </div>
-    <p>{{ p.presentation_story }}</p>
+    <p>{{ p.presentation_story }}</p><details class="space-top"><summary>Abstract & publication status</summary><p>A corpus-based study of collocation error types, severity and writing quality in EFL learners. Read the author-provided paper for the full abstract, methods and limitations.</p><p>Conference presentation documented. Extended-paper invitation documented. Final journal acceptance and DOI not confirmed.</p></details>
+    <div class="copy-actions"><button type="button" data-copy="Chen, Y.-Y., Guo, H.-Z., Lin, W.-C., & Chang, C.-K. (2026, July). {{ p.title }} [Conference presentation]. IIAI AAI 2026, Fukui, Japan.">Copy APA 7</button><button type="button" data-copy="@misc{chen2026collocation, author={Yen-Yu Chen and Han-Zhong Guo and Wen-Chun Lin and Chih-Kai Chang}, title={ {{ p.title }} }, year={2026}, note={Conference presentation, IIAI AAI 2026, Fukui, Japan; final publication metadata unconfirmed}}">Copy BibTeX</button></div>
   </div>
 </article>
 <section class="publication-moments"><p class="eyebrow">CONFERENCE MOMENTS</p><h2>From the paper to the presentation.</h2>{{ conference_gallery(p.gallery) }}</section>

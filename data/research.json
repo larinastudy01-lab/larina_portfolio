@@ -13,7 +13,8 @@
     "related": [
       "executive-function",
       "chatgpt-usage",
-      "sleep-posture"
+      "sleep-posture",
+      "ai-writing-feedback"
     ],
     "symbol": "◎"
   },
@@ -71,5 +72,54 @@
       "oneday"
     ],
     "symbol": "⌁"
+  },
+  {
+    "id": "language",
+    "title": "Language & NLP",
+    "short": "How language shapes learning and feedback.",
+    "description": "Corpus analysis and AI writing feedback connect language data with questions about quality, identity and interpretation.",
+    "keywords": [
+      "Corpus Analysis",
+      "LLM Evaluation",
+      "Annotation"
+    ],
+    "related": [
+      "ai-writing-feedback",
+      "collocation-errors"
+    ],
+    "symbol": "Aa"
+  },
+  {
+    "id": "education",
+    "title": "Educational Technology",
+    "short": "Learning through interaction and play.",
+    "description": "Educational games and learning systems make concepts tangible while preserving questions about pedagogy and evaluation.",
+    "keywords": [
+      "Game-based Learning",
+      "Computational Thinking"
+    ],
+    "related": [
+      "unfinished-tales",
+      "fitplay",
+      "chatgpt-usage"
+    ],
+    "symbol": "◇"
+  },
+  {
+    "id": "data-science",
+    "title": "Data Science",
+    "short": "Keep the evidence connected to the question.",
+    "description": "Trial-level records, corpus annotation and mixed methods support interpretable analysis.",
+    "keywords": [
+      "Behavioral Data",
+      "Statistics",
+      "Data Quality"
+    ],
+    "related": [
+      "executive-function",
+      "collocation-errors",
+      "chatgpt-usage"
+    ],
+    "symbol": "∑"
   }
 ]

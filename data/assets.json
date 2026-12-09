@@ -1,0 +1,34 @@
+[
+  {
+    "id": "executive-function-capture",
+    "status": "published",
+    "src": "images/projects/captures/executive-function.webp",
+    "kind": "Public UI screenshot",
+    "captured": "2026-12-09",
+    "source": "https://larinastudy01-lab.github.io/ef-game/site/"
+  },
+  {
+    "id": "oneday-capture",
+    "status": "published",
+    "src": "images/projects/captures/oneday.webp",
+    "kind": "Public UI screenshot",
+    "captured": "2026-12-09",
+    "source": "https://larinastudy01-lab.github.io/app"
+  },
+  {
+    "id": "unfinished-tales-capture",
+    "status": "published",
+    "src": "images/projects/captures/unfinished-tales.webp",
+    "kind": "Public UI screenshot",
+    "captured": "2026-12-09",
+    "source": "https://larinastudy01-lab.github.io/unfinished-tales-play/"
+  },
+  {
+    "id": "nba-through-ages-capture",
+    "status": "published",
+    "src": "images/projects/captures/nba-through-ages.webp",
+    "kind": "Public UI screenshot",
+    "captured": "2026-12-09",
+    "source": "https://larinastudy01-lab.github.io/nba-policy-island/"
+  }
+]

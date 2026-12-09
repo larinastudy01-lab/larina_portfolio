@@ -19,6 +19,20 @@
     // Text composed by the existing templates, without translating identifiers.
     const count = key.match(/^(\d+) projects?(?: · (.*))?$/);
     if (count) return language === 'en' ? key : `${count[1]} 個作品${count[2] ? ' · ' + translate(count[2]) : ''}`;
+    const chineseCount = key.match(/^(\d+) 個作品$/);
+    if (chineseCount) return language === 'en' ? `${chineseCount[1]} projects` : key;
+    const taskLabel = key.match(/^(SRT|PM|DCCS|CBT|ART|LB) (selections|mean reward)$/);
+    if (taskLabel) return language === 'en' ? key : `${taskLabel[1]} ${taskLabel[2] === 'selections' ? '選擇次數' : '平均獎勵'}`;
+    const readingTime = key.match(/^(\d+) min read$/);
+    if (readingTime) return language === 'en' ? key : `閱讀約 ${readingTime[1]} 分鐘`;
+    const chineseReading = key.match(/^閱讀約 (\d+) 分鐘$/);
+    if (chineseReading) return language === 'en' ? `${chineseReading[1]} min read` : key;
+    const dates = key.match(/^Created (\d{4}-\d{2}-\d{2})$/);
+    if (dates) return language === 'en' ? key : `建立於 ${dates[1]}`;
+    const updated = key.match(/^Updated (\d{4}-\d{2}-\d{2})$/);
+    if (updated) return language === 'en' ? key : `更新於 ${updated[1]}`;
+    const publicPreview = key.match(/^Public-record preview · Updated (\d{4}-\d{2}-\d{2})$/);
+    if (publicPreview) return language === 'en' ? key : `公開資料預覽 · 更新於 ${publicPreview[1]}`;
     const title = key.match(/^(.*) — Larina \/ Yen-Yu Chen$/);
     if (title) return `${translate(title[1])} — Larina / Yen-Yu Chen`;
     const arrow = key.match(/^(← )?(.+?)( [↗→])$/);
@@ -83,8 +97,8 @@
     if (form && status && form.dataset.previewed === 'true') {
       const name = form.elements.namedItem('name').value.trim() || (language === 'en' ? 'friend' : '朋友');
       status.textContent = language === 'en'
-        ? `Thank you, ${name}! Your message preview is ready. This V1 demo has not sent or saved anything; your text remains in the form.`
-        : `謝謝你，${name}！訊息預覽完成。這是 V1 示範，尚未寄出或儲存；你的內容保留在表單中。`;
+        ? `Thank you, ${name}! Your message preview is ready. Nothing has been sent or saved; your text remains in the form.`
+        : `謝謝你，${name}！訊息預覽完成，尚未寄出或儲存；你的內容保留在表單中。`;
     }
   }
 
@@ -94,12 +108,9 @@
     apply(document.documentElement);
     document.querySelector('meta[property="og:locale"]').content = language === 'en' ? 'en_US' : 'zh_TW';
     document.querySelector('meta[property="og:title"]').content = document.title;
-    document.querySelector('meta[name="description"]').content = language === 'en'
-      ? 'Larina / Yen-Yu Chen: a research portfolio exploring human-centered AI, HCI, learning analytics and digital health.'
-      : 'Larina 陳彥妤的研究作品集：以使用者問題為起點，探索以人為中心的 AI、人機互動、學習分析與數位健康。';
-    document.querySelector('meta[property="og:description"]').content = language === 'en' ? 'Understanding people. Building meaningful systems.' : '理解人的需求，建立有意義的系統。';
+    // Preserve each route's specific description rather than replacing every page with one generic summary.
     toggle.textContent = language === 'en' ? '中文' : 'EN';
-    toggle.setAttribute('aria-label', language === 'en' ? '切換為繁體中文' : 'Switch to English');
+    toggle.setAttribute('aria-label', language === 'en' ? '中文 — 切換為繁體中文' : 'EN — Switch to English');
     toggle.lang = language === 'en' ? 'zh-Hant' : 'en';
     updateDynamicStatus();
     try { localStorage.setItem(storageKey, language); } catch (_) { /* Still works for this page. */ }

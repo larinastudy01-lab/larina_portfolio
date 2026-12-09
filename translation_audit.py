@@ -1,6 +1,7 @@
 """List rendered text to audit the bilingual dictionary (no browser required)."""
 from html.parser import HTMLParser
 from app import app, public_projects
+from content import public_notes
 import json
 import re
 from pathlib import Path
@@ -32,7 +33,7 @@ class Text(HTMLParser):
 def rendered_strings():
     parser = Text()
     with app.test_client() as client:
-        for route in ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact', '/missing'] + ['/projects/' + p['id'] for p in public_projects()]:
+        for route in ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact', '/works', '/lab', '/garden', '/cv', '/now', '/missing'] + ['/projects/' + p['id'] for p in public_projects()] + ['/garden/' + n['id'] for n in public_notes()]:
             parser.feed(client.get(route).get_data(as_text=True))
     return parser.values
 
@@ -47,11 +48,21 @@ if __name__ == '__main__':
                  'SRT', 'PM', 'CBT', 'SSG', 'DCCS', 'LB',
                  'IIAI AAI 2026', 'you@example.com', 'Switch to English',
                  'Yen-Yu Chen, Han-Zhong Guo, Wen-Chun Lin, Chih-Kai Chang'}
+    preserved.update({'ART','Aa','C++','Qt','BFS','Ctrl K','EF Forest','蒐秘蜜','Google Apps Script','Google Sheets','JavaScript','LARINA OneDay','LLM','PostgreSQL','RAG','SVG','Supabase','UCB1','UI/UX','COGNITIVE TASKS','portfolio','unfinished-tales'})
+    preserved.add('EN — Switch to English')
 
     def covered(value):
         if value in known or value in preserved:
             return True
         if re.fullmatch(r'\d+ projects?', value):
+            return True
+        if re.fullmatch(r'\d+ 個作品|閱讀約 \d+ 分鐘', value):
+            return True
+        if value.startswith('https://') or re.fullmatch(r'\d{4}-\d{2}-\d{2}|\d+\.\d+\.\d+', value):
+            return True
+        if re.fullmatch(r'(SRT|PM|DCCS|CBT|ART|LB) (mean reward|selections)', value):
+            return True
+        if re.fullmatch(r'\d+ min read|(?:Created|Updated) \d{4}-\d{2}-\d{2}', value):
             return True
         if ' — Larina / Yen-Yu Chen' in value:
             return covered(value.removesuffix(' — Larina / Yen-Yu Chen'))

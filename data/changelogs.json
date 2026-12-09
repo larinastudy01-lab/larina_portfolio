@@ -1,0 +1,4 @@
+[
+  {"id":"portfolio-2-0","project_id":"portfolio","version":"2.0.0","date":"2026-12-09","added":["Public content relationships, search, themes, audience modes, Lab, Garden and CV preview"],"changed":["Editorial homepage and project explorer"],"fixed":["Heavy global image preloads and nested-route compatibility"],"known_issues":["Formal CV PDF and public email have not been supplied; full 3D and hosted AI remain planned"]},
+  {"id":"tales-0-24-7","project_id":"unfinished-tales","version":"0.24.7","date":"2026-12-03","added":["Seventh trial entrance using the original ending sequence"],"changed":[],"fixed":[],"known_issues":["Source-reported release; no production writes or game completion tested by this portfolio update"]}
+]

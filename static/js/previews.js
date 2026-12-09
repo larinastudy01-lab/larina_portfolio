@@ -55,7 +55,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'resource-dialog';
   dialog.dataset.noTranslate = '';
-  dialog.innerHTML = '<div class="resource-toolbar"><h2 id="resource-title"></h2><a target="_blank" rel="noopener noreferrer"></a><button type="button" aria-label="Close">&#215;</button></div><div class="resource-body"></div>';
+  dialog.innerHTML = '<div class="resource-toolbar"><h2 id="resource-title"></h2><a href="#main" target="_blank" rel="noopener noreferrer"></a><button type="button" aria-label="Close">&#215;</button></div><div class="resource-body"></div>';
   dialog.setAttribute('aria-labelledby', 'resource-title');
   document.body.append(dialog);
   const body = dialog.querySelector('.resource-body');
@@ -106,5 +106,5 @@
     });
     if (section.children.length) document.querySelector('.page-hero').after(section);
   }
-  document.querySelectorAll('.paper-preview').forEach(preview => { preview.open = true; });
+  // Keep heavy document previews collapsed until the reader asks for them.
 })();
