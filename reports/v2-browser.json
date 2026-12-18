@@ -1,0 +1,473 @@
+{
+  "publicChecks": [
+    {
+      "name": "Homepage retains portrait, avatar, evidence and managed section order",
+      "status": "PASS"
+    },
+    {
+      "name": "Chinese/English switching and persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "Root opens portfolio; original illustration entrance remains optional",
+      "status": "PASS"
+    },
+    {
+      "name": "All 14 projects retain original detail URLs",
+      "status": "PASS"
+    },
+    {
+      "name": "Journal search, empty state, pagination and reader refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "Idea Garden labels future plans and preserves four supplied directions",
+      "status": "PASS"
+    },
+    {
+      "name": "Unavailable backend never reports a save or sent message",
+      "status": "PASS"
+    },
+    {
+      "name": "Safe rendering blocks HTML, JS URLs and untrusted math while supporting math/code",
+      "status": "PASS"
+    },
+    {
+      "name": "Public sitemap excludes admin and generic protected-content readers",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "430px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "834px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "1280px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /home/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /journal/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /journal/article/behavior-before-score/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /ideas/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /contact/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /admin/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /research/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /projects/executive-function/",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no overflow /cv/",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile navigation, keyboard Escape and visible focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion pauses marquee",
+      "status": "PASS"
+    },
+    {
+      "name": "CV offers four formats and printable real source records",
+      "status": "PASS"
+    }
+  ],
+  "uiContractChecks": [
+    {
+      "name": "Studio verifies login against backend contract and shows real response counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Article draft, block editing and debounced database autosave contract",
+      "status": "PASS"
+    },
+    {
+      "name": "Editor preview does not execute authored HTML",
+      "status": "PASS"
+    },
+    {
+      "name": "Editor survives all required mobile/tablet/desktop widths",
+      "status": "PASS"
+    },
+    {
+      "name": "Article editor passes selected WCAG A/AA automatic rules",
+      "status": "PASS"
+    },
+    {
+      "name": "All 17 administration panels load their respective backend responses",
+      "status": "PASS"
+    },
+    {
+      "name": "Inbox reply preview identifies sender/recipient and disables unconfigured sending",
+      "status": "PASS"
+    },
+    {
+      "name": "Publication rebuild failure never reports successful deployment",
+      "status": "PASS"
+    },
+    {
+      "name": "Logout removes authenticated UI and server session contract",
+      "status": "PASS"
+    },
+    {
+      "name": "MFA login requires the second factor before showing the Studio",
+      "status": "PASS"
+    },
+    {
+      "name": "Reloading an idle expired session clears credentials and locks the Studio",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "a11y": [
+    {
+      "route": "/home/",
+      "violations": []
+    },
+    {
+      "route": "/journal/",
+      "violations": []
+    },
+    {
+      "route": "/journal/article/behavior-before-score/",
+      "violations": []
+    },
+    {
+      "route": "/ideas/",
+      "violations": []
+    },
+    {
+      "route": "/contact/",
+      "violations": []
+    },
+    {
+      "route": "/admin/",
+      "violations": []
+    },
+    {
+      "route": "/research/",
+      "violations": []
+    },
+    {
+      "route": "/cv/",
+      "violations": []
+    },
+    {
+      "route": "/admin/editor (HTTP fixture)",
+      "violations": []
+    }
+  ],
+  "widths": [
+    375,
+    390,
+    430,
+    768,
+    834,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "cloudVerified": false
+}

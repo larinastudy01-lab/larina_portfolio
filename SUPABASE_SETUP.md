@@ -35,3 +35,27 @@ supabase functions deploy analytics
 `portfolio-private` 沒有匿名讀取政策。文章附件使用此桶，通過內容權限後取得 10 分鐘 Signed URL。`portfolio-public` 只放經確認可直接公開的獨立素材。參考 [Supabase Storage 權限](https://supabase.com/docs/guides/storage/security/access-control)。
 
 雲端驗收：以匿名、一般登入者、管理員三種身分重做 `SECURITY.md` 的邊界檢查；實際上傳與短效 URL、跨 Origin、Session 到期也要在此專案驗證。本機 PostgreSQL 測試不等同 Supabase 託管服務驗收。
+
+## 尚缺設定與影響
+
+| 設定 | 存放位置 | 未設定時 |
+| --- | --- | --- |
+| 專用 Project URL／Publishable Key | GitHub Variables／Secrets；本機環境變數 | Studio、動態內容、聯絡送出停用 |
+| 管理員 Email／Auth 帳號與角色 | Supabase Dashboard／SQL 初始化 | 無管理權限；通知信箱不自動成為管理員 |
+| `ALLOWED_ORIGINS`／`RATE_LIMIT_SECRET` | Supabase Edge Secrets | 外部呼叫或受限流保護的功能不可用 |
+| 寄件網域／`MAIL_FROM`／`RESEND_API_KEY` | Resend DNS 驗證／Edge Secrets | 可先收件，通知與回覆不會宣稱寄送成功 |
+| `NOTIFICATION_TO` | Edge Secret；使用已指定的唯一通知地址 | 通知未設定，CC／BCC 保持空白 |
+| `GITHUB_TOKEN`／`GITHUB_REPOSITORY` | Edge Secrets，可選 | Studio 無法觸發重建；可手動執行 Actions |
+| 正式公開 CV PDF／聯絡信箱 | Studio 公開資料，依本人授權填寫 | 保留列印預覽，不建立空白下載或公開私人信箱 |
+
+本次電腦已在忽略目錄準備 `tmp/portfolio-v2-edge.env.example`，只填指定通知收件者，其餘 Secret 保持空白；不會隨 Git 提交。請複製成 `tmp/edge.env`，填寫後只用 CLI 傳至專用專案。不要貼到聊天或公開 Repository。
+
+本機公開環境變數範例（程式不自動讀取 `.env`）：
+
+```powershell
+$env:SUPABASE_URL='https://<專用-ref>.supabase.co'
+$env:SUPABASE_PUBLISHABLE_KEY='sb_publishable_<公開金鑰>'
+.\.venv\Scripts\python.exe scripts/sync_public_content.py
+$env:PORTFOLIO_CMS_SNAPSHOT='tmp/public-cms.json'
+.\.venv\Scripts\python.exe app.py
+```

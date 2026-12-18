@@ -1,64 +1,66 @@
-# Portfolio 2.0 測試報告
+# Larina Portfolio V2 實際測試報告
 
-日期：2026-12-09（Asia/Taipei）。測試對象為本機程式及以正式 `/larina_portfolio/` 子路徑提供的靜態匯出。沒有執行遠端 GitHub Actions，也沒有驗證正式網路部署。
+日期：2026-12-18（Asia/Taipei）。對象為本機 `feature/larina-portfolio-v2` 與正式 `/larina_portfolio/` 子路徑靜態匯出。**V2 尚未推送或部署；Supabase 與郵件服務尚未建立，沒有真實雲端登入、寄信或外部資料庫變更。**
 
-## 環境與工具
+## 已執行與結果
 
-Windows、專案 Python 3.14.4、Flask 3.1.3、Markdown 3.11.4、PyYAML 6.0.4、Node 24.15.0、既有 Chrome 158.0.0.0、Playwright、axe-core、Lighthouse 13.7.0。瀏覽器為隔離且未登入的 headless profile；沒有存取使用者的日常瀏覽器資料。
+| 檢查 | 實際結果 | 證據／工具 |
+| --- | --- | --- |
+| 來源與舊功能 | 14 件作品、7 個研究方向、1 筆學術紀錄、6 筆歷程、3 篇筆記保留；原始 JSON、照片、插畫、PDF 與公開筆記 SHA-256 一致 | `reports/v2-baseline.json`、Python 測試 |
+| 基準連結盤點 | 44 個既有路由變體；22 個外部 URL 盤點當時全部 HTTP 200 | `scripts/audit_v2.py`、`reports/v2-baseline.json` |
+| Python 邊界與回歸 | 14 項通過；含各發布／權限組合、未來日期、私人搜尋排除、安全渲染、無關範例不套入新作品、來源雜湊與金鑰拒絕 | `python -m unittest discover -s tests -v` |
+| 路由與來源資源 | 原 30 頁、66 個本機連結／資源、404、尾斜線、JSON 擴充通過；新路由另由 V2 與建置測試覆蓋 | `verify.py` |
+| 靜態建置 | 44 頁及 404；81 個本機頁面／圖片／CSS／JS／資料 URL 與錨點通過 | `build_pages.py` |
+| CMS 遷移與撤稿 | 實際匿名 PostgreSQL Seed 快照：完整遷移 44 頁、撤稿 41 頁、空 CMS 20 頁全部建置成功；已撤稿作品／Garden 別名不留舊檔與搜尋紀錄 | `reports/v2-static-migration.json`、`scripts/test_snapshot_build.py` |
+| 雙語 | 離線版 1156 段文字、1408 筆雙語字典；CMS Seed 版 1152 段文字通過。作者自行輸入的未翻譯內容可保留原文 | `translation_audit.py` |
+| 既有 JS 回歸 | 語言切換／偏好／Storage 失效／動態表單值；9 個影音連結、PDF、圖片與時間戳通過 | `test_i18n.cjs`、`test_previews.cjs` |
+| PostgreSQL 安全 | 15 項通過：實際三份 Migration、pgcrypto、重複 Seed、匿名／一般登入者／管理員／服務角色、RLS、密碼及 Rate Limit、MFA | `reports/v2-database.json` |
+| Edge 契約 | 12 項通過：真實 handler 的 CORS／輸入／限流／收件狀態／單一伺服器收件者／管理授權／回覆目標／寄送失敗／密碼拒絕／重建排隊／分析限制 | `reports/v2-edge-contracts.json` |
+| Chrome 公開頁面 | 93 項通過，含 9 頁 × 9 寬度的 81 個溢出檢查；雙語、舊 14 作品、閱讀深連結、鍵盤、減少動態、CV、離線未設定狀態及 XSS | `reports/v2-browser.json` |
+| Studio UI 契約 | 11 項通過：登入、真實回應計數、草稿區塊／自存、預覽、九寬度、17 模組、回覆預覽、重建失敗、登出、MFA、閒置重載清除 Session | 同上；明確 HTTP fixture |
+| axe 自動規則 | 8 個公開／登入頁面與後台編輯器，共 9 處零 violations；選定 WCAG 2/2.1/2.2 A/AA 規則 | 同上；不是完整 WCAG 人工審核 |
+| 程式檢查 | JavaScript 語法、Edge TypeScript 5.9.3 strict、Git whitespace 檢查通過 | Node／tsc／git diff --check |
 
-完整本機證據位於忽略目錄 `tmp/qa/`；精簡可保留記錄位於 `reports/verification.json`。
+本次 Chrome 檢查沒有未捕捉 JavaScript 例外。公開 93 項與 Studio 11 項合計 104 項；不要再把其中包含的 RWD／axe 重複相加。
 
-## 已執行結果
+## 安全測試的範圍
 
-| 檢查 | 預期 | 實際 | 結果 |
-| --- | --- | --- | --- |
-| Flask 路由與資源 | 新舊頁面、尾斜線、404、資料延伸均正常 | 30 頁、56 個本地入口／資源；自訂 404、POST 禁用、草稿排除通過 | PASS |
-| 靜態匯出 | 正式子路徑、字典／索引、頁面與錨點可解析 | 30 頁及 404，60 個本地 URL 通過 | PASS |
-| 取消發布清理 | 重建不保留舊生成筆記 | 建立 sentinel 後重建，確認生成頁已移除 | PASS |
-| 翻譯覆蓋 | 新舊渲染文字均有對照或明確保留識別碼 | 1105 段文字、1287 筆字典 | PASS |
-| 公開內容安全 | 私人筆記／草稿不進 adapter 與搜尋、Markdown 協定安全、初始語言不改 JSON/code/value | 5 項 unittest 通過 | PASS |
-| UCB1 邊界 | 零次數、不合法輸入、總次數、公式、探索優先、同分規則正確 | 6 項邊界檢查通過 | PASS |
-| 既有語言／預覽回歸 | 可逆切換、storage 失效、輸入保留與外部資源辨識 | `test_i18n.cjs`、`test_previews.cjs` 通過 | PASS |
-| Chrome E2E | 搜尋、焦點、主題、模式、篩選、研究圖、Lab、Garden、Lightbox、CV 均可操作 | 79 項通過；零 pageerror、零失敗站內資源請求 | PASS |
-| 補充檢查 | 中文值不被翻譯改寫、Enter 進案例、Tab 圈限、System 深色、深色 axe、無 JS | 8 項通過 | PASS |
-| 響應式 | 320、375、390、430、768、1024、1440、1920px 不產生整頁水平溢出 | 八個主要頁面 × 八種寬度，64 個組合通過，含於 79 項 E2E | PASS |
-| axe | 淺色主要頁面及深色手機符合已選 WCAG 2/2.1/2.2 A/AA 自動規則 | 淺色 8 頁、深色手機 3 頁，零 violations | PASS |
-| 語法與 diff | Python 編譯、新增 JS 語法、Git whitespace 檢查通過 | 通過；Git 換行格式提示不屬 diff 錯誤 | PASS |
-| 常見金鑰格式 | 待提交來源不含常見 OpenAI／服務角色 JWT 格式 | 未發現符合模式的值；不代表全面秘密稽核 | PASS |
+資料庫測試執行真正 PostgreSQL WASM（PGlite 0.6.3）與 pgcrypto，Auth UID／JWT 與 Storage schema 為隔離夾具。測試確認匿名無法取得私人、草稿、未到期、收件、修訂、私人規劃或雜湊；一般帳號不能自授管理角色；密碼須在伺服器端 bcrypt 驗證；強制 MFA 後拒絕無 AAL 或 aal1 Token。
 
-79 項 E2E 與 8 項補充檢查合計 **87 項瀏覽器檢查**。表格中包含的響應式與 axe 子項不再重複相加。
+Edge 契約執行真實 TypeScript handler，HTTP 依賴為受控 fixture，**沒有聯絡 Resend、沒有寄信、沒有觸發 GitHub 部署**。後台 Chrome 測試同樣是明確標示的 HTTP fixture，不是雲端 Auth／CRUD／MFA 或投遞成功的證據。未提供假後端作為正式功能。
 
-## 效能實測
+靜態公開建置只用 Publishable Key 與匿名 RLS，禁止 Service Role Key。已公開過的內容改私人後，須成功重建移除靜態頁／索引／Metadata；既有公開素材、Git 歷史與外部快取不會因 RLS 消失。
 
-對匯出首頁 `http://127.0.0.1:5070/larina_portfolio/home/` 執行 Lighthouse。手機採 Lighthouse 預設模擬；桌面為 1440×1000、1× CPU 與設定的桌面網路模型。最後一輪獨立量測如下（2026-12-09 23:08 Asia/Taipei）：
+## 視覺證據
+
+九種寬度：375、390、430、768、834、1024、1280、1440、1920px。截圖位於 [reports/rwd](reports/rwd/)，包含：
+
+- [手機首頁](reports/rwd/home-375.png)、[平板首頁](reports/rwd/home-834.png)、[桌面首頁](reports/rwd/home-1440.png)。
+- [Journal](reports/rwd/journal-390.png)、[閱讀頁](reports/rwd/reader-390.png)、[Idea Garden](reports/rwd/ideas-390.png)、[Contact](reports/rwd/contact-390.png)。
+- [管理登入](reports/rwd/admin-login-390.png)、[手機編輯器（HTTP fixture）](reports/rwd/admin-editor-contract-390.png)、[桌面編輯器（HTTP fixture）](reports/rwd/admin-editor-contract-1440.png)。
+
+已人工檢視首頁、讀者與編輯器代表截圖，並修正插畫遮住照片說明。自動溢出檢查不能取代每種真實裝置的視覺／觸控驗收。
+
+## 最後一輪本機效能
+
+Lighthouse 13.7.0、Chrome 159、localhost 靜態首頁，2026-12-18 08:19（Asia/Taipei）。手機採預設模擬；桌面 1440×1000。記錄最後一次結果，沒有挑選最高分。
 
 | 指標 | 手機 | 桌面 |
 | --- | ---: | ---: |
-| Performance | 96 | 100 |
+| Performance | 99 | 100 |
 | Accessibility | 100 | 100 |
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
-| LCP | 1.397 秒 | 0.517 秒 |
+| LCP | 1.805 秒 | 0.425 秒 |
 | CLS | 0 | 0 |
-| TBT | 208.5 ms | 53.8 ms |
+| TBT | 69.3 ms | 0 ms |
 
-先前修正後量測曾為手機／桌面四項均 100；保留最後一次結果，沒有挑選最高分作為最終值。多輪手機效能介於 96–100，顯示本機排程／量測差異。首輪手機 88、CLS 0.163 的主要問題為前端翻譯後重新排版，已改為預先渲染預設中文。
+摘要：[reports/v2-lighthouse.json](reports/v2-lighthouse.json)。仍有圖片尺寸、共用 CSS、快取與縮減 JS 的改善建議。這些數字不代表正式 GitHub Pages 網路效能；沒有實際使用者 INP，不能以 TBT 代替。
 
-這些為 localhost 的實驗室數值，不能代替 GitHub Pages 實際網路表現。INP 沒有實際使用者／長時間互動量測，標為 **NOT RUN**，不以 TBT 或 Max Potential FID 代替。Lighthouse 仍列出圖片尺寸、未壓縮 JS、共用 CSS 與快取壽命的改善建議；網站不自行宣稱能控制 GitHub Pages HTTP cache headers。
+## 雲端與人工待驗
 
-## 實際修正的問題
+專用 Supabase 建立後須驗證：真正管理員登入／MFA、文章新增／發布／排程／Unlisted／Private／密碼／封存、構想私人規劃及轉作品、所有管理 CRUD、重新整理持久化、實際媒體上傳／私人下載／Signed URL 到期、匿名與一般帳號 RLS 閘道、聯絡表單至私人收件、Resend 通知與回覆、失敗重試、GitHub Actions 重建與正式深連結。只用管理員確認的測試收件地址。
 
-1. Search input 消耗第一次 Escape，導致 Command Center 不關閉；改為 dialog 明確處理。
-2. Lab 公式造成手機溢出；加入局部水平捲動與鍵盤焦點，不隱藏內容。
-3. 裝飾文字與研究符號對比不足；改用較深 semantic token。
-4. 舊案例／預覽 CSS 仍引用 V1 色彩變數；改接新主題。
-5. 初次載入字典造成中文布局位移；預先輸出中文，保留可逆切換。
-6. 語言、搜尋按鈕的可及名稱與可見文字不一致；改為明確且一致的內容結構。
-7. 沒有 href 的預覽原始檔連結影響 SEO；提供有效 fallback。
-8. 中文 option 文字變化可能更動 value；對篩選選項設定獨立值。
-9. 取消發布後舊輸出可能殘留；匯出前驗證 `_site` 路徑並重建。
-10. 固定來源助理遮住手機表格；移至頁尾，同時可由 Command Center 開啟。
+實體 iOS Safari／Android／Firefox、螢幕閱讀器、200% 縮放與完整人工 WCAG、遠端 CI、正式站效能均未在本次執行。沒有對外部作品重跑研究、臨床或生產資料庫測試。
 
-## 未執行／限制
-
-實體 iOS Safari、Android、Firefox、螢幕閱讀器與完整 WCAG 人工驗收、真實使用者 INP、正式 GitHub Pages 網路測試與遠端 CI 為 NOT RUN。沒有對外部六個作品重跑其研究、臨床、資料庫、多人連線或版本完整測試。沒有把外部專案的 release 聲明算成本次 PASS。
+重跑方式與固定工具版本見 [QA_SETUP.md](QA_SETUP.md)。設定、部署與回復見 [SUPABASE_SETUP.md](SUPABASE_SETUP.md)、[EMAIL_SETUP.md](EMAIL_SETUP.md)、[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)、[MIGRATION_GUIDE.md](MIGRATION_GUIDE.md)。

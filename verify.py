@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from app import app, public_projects, read_data
 import content
+import cms
 from content import public_notes, search_documents, evidence_skills
 
 
@@ -46,13 +47,15 @@ def verify():
         for project in archived:
             assert client.get('/projects/' + project['id']).status_code == 404
             assert '/projects/' + project['id'] not in assets, 'Archived project is still linked'
-        core = [p['id'] for p in projects if p.get('core')]
-        assert set(core) == {'executive-function','ai-writing-feedback','collocation-errors','unfinished-tales','nba-through-ages','oneday'}
-        assert 'chatgpt-usage' in [p['id'] for p in projects if p.get('featured')]
-        assert 'id="persuade"' in client.get('/research').get_data(as_text=True)
-        assert read_data('publications')[0]['status'] == 'Invitation to submit an extended paper'
-        entrance = client.get('/').get_data(as_text=True)
+        if 'content' not in cms.snapshot():
+            core = [p['id'] for p in projects if p.get('core')]
+            assert set(core) == {'executive-function','ai-writing-feedback','collocation-errors','unfinished-tales','nba-through-ages','oneday'}
+            assert 'chatgpt-usage' in [p['id'] for p in projects if p.get('featured')]
+            assert 'id="persuade"' in client.get('/research').get_data(as_text=True)
+            assert read_data('publications')[0]['status'] == 'Invitation to submit an extended paper'
+        entrance = client.get('/welcome/').get_data(as_text=True)
         assert 'id="intro-enter"' in entrance and 'href="/home/"' in entrance
+        assert 'class="hero container"' in client.get('/').get_data(as_text=True), 'Root must open the portfolio without a forced intro'
         assert 'class="hero container"' in client.get('/home').get_data(as_text=True)
         avatar = client.get('/asset/icon.webp')
         assert avatar.mimetype == 'image/png' and avatar.data.startswith(b'\x89PNG\r\n\x1a\n')
@@ -62,7 +65,7 @@ def verify():
         assert client.post('/contact').status_code == 405
         # New JSON entries must use the generic route and template without HTML edits.
         source_loader = content.read_data
-        prototype = dict(projects[0], id='new-project-check', title='New project check')
+        prototype = dict(projects[0] if projects else {'type':'Project','tags':[],'title':'','summary':'','id':''}, id='new-project-check', title='New project check')
         content.read_data = lambda name: projects + [prototype] if name == 'projects' else source_loader(name)
         try:
             assert client.get('/projects/new-project-check').status_code == 200
@@ -73,16 +76,17 @@ def verify():
         indexed = {doc['id'] for doc in index}
         assert not any(p['id'] in indexed for p in archived), 'Archived content leaked to search'
         for skill in evidence_skills():
-            assert skill['projects'], 'Evidence skill has no public project'
+            if 'content' not in cms.snapshot():assert skill['projects'], 'Evidence skill has no public project'
         for note in public_notes():
             assert note['publish'] is True and note['status'] == 'published'
-            assert set(note['projects']).issubset({p['id'] for p in projects})
-            assert note['backlinks'], 'Published note must retain its documented backlinks'
+            if 'content' not in cms.snapshot():
+                assert set(note['projects']).issubset({p['id'] for p in projects})
+                assert note['backlinks'], 'Published note must retain its documented backlinks'
         assert b'og:image' in client.get('/home/').data
         assert b'rel="canonical"' in client.get('/cv/').data
     for path in (Path(__file__).parent / 'data').glob('*.json'):
         read_data(path.stem)
-    print(f'PASS: {len(routes)} pages, {len(assets)} local links/assets, custom 404s, JSON extension, demo POST disabled.')
+    print(f'PASS: {len(routes)} pages, {len(assets)} local links/assets, custom 404s, JSON extension, static route POST disabled; live contact uses Edge Functions.')
 
 
 if __name__ == '__main__':

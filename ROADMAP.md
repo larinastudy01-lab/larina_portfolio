@@ -1,3 +1,17 @@
+# V2 上線剩餘工作 — 2026-12-18
+
+1. 建立獨立 Portfolio Supabase；套用 Migration／Seed、關閉公開註冊、安全授權管理員，驗證真實 Auth／MFA／RLS／Storage。
+2. 驗證 Resend 寄件網域、設定伺服器收件者與 Secrets，以管理員確認的地址測試通知與回覆。
+3. 設 GitHub 公開連線資訊與可選重建 Token，完成專用測試資料的端到端驗收後部署；確認正式 URL、深連結與排程更新。
+4. 補上允許公開的正式 CV PDF、公開聯絡資訊與尚缺的研究 Metadata，保留未確認欄位空白。
+5. 實體 Safari／Android／Firefox、輔助科技與正式網路效能量測。
+
+Journal 的 LaTeX／程式高亮、Studio／Supabase／聯絡／CMS 已加入此次程式；外部服務尚未建立，不能視為已上線。詳見 [測試報告](TEST_REPORT.md)。
+
+---
+
+以下為上一版歷史規劃，與 V2 重疊項目以上方狀態為準。
+
 # Portfolio 2.0 Roadmap
 
 截至 2026-12-09，實際交付狀態以 IMPLEMENTATION_REPORT 與 TEST_REPORT 為準。

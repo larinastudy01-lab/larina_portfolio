@@ -12,17 +12,23 @@ class Text(HTMLParser):
         super().__init__()
         self.values = set()
         self.skip = 0
+        self.stack = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in ('script', 'style', 'code', 'pre'):
-            self.skip += 1
+        ignored = (self.stack[-1][1] if self.stack else False) or tag in ('script','style','code','pre') or any(k=='data-no-translate' for k,_ in attrs)
+        if tag not in {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}:
+            self.stack.append((tag,ignored))
+        self.skip = int(ignored)
         for key, value in attrs:
-            if key in ('placeholder', 'aria-label', 'data-reflection'):
+            if not ignored and key in ('placeholder', 'aria-label', 'data-reflection'):
                 self.values.add(value)
 
     def handle_endtag(self, tag):
-        if tag in ('script', 'style', 'code', 'pre'):
-            self.skip -= 1
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i][0]==tag:
+                self.stack=self.stack[:i]
+                break
+        self.skip = int(self.stack[-1][1]) if self.stack else 0
 
     def handle_data(self, text):
         value = ' '.join(text.split())
@@ -33,7 +39,7 @@ class Text(HTMLParser):
 def rendered_strings():
     parser = Text()
     with app.test_client() as client:
-        for route in ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact', '/works', '/lab', '/garden', '/cv', '/now', '/missing'] + ['/projects/' + p['id'] for p in public_projects()] + ['/garden/' + n['id'] for n in public_notes()]:
+        for route in ['/', '/home', '/about', '/research', '/projects', '/publications', '/journey', '/contact', '/works', '/lab', '/garden', '/cv', '/now', '/missing', '/welcome', '/journal', '/ideas', '/journal/article', '/ideas/view', '/privacy', '/admin'] + ['/projects/' + p['id'] for p in public_projects()] + ['/garden/' + n['id'] for n in public_notes()]:
             parser.feed(client.get(route).get_data(as_text=True))
     return parser.values
 
@@ -41,6 +47,15 @@ def rendered_strings():
 if __name__ == '__main__':
     pairs = json.loads((Path(__file__).parent / 'static/i18n/translations.json').read_text(encoding='utf-8'))
     known = {value for pair in pairs for value in pair}
+    # CMS text may intentionally contain only the author's original language.
+    # Continue auditing application labels without rejecting legitimate edits.
+    import cms
+    def authored_strings(value):
+        if isinstance(value,str):return {value}
+        if isinstance(value,list):return set().union(*(authored_strings(v) for v in value)) if value else set()
+        if isinstance(value,dict):return authored_strings(list(value.values()))
+        return set()
+    known.update(authored_strings(cms.snapshot()))
     preserved = {'AI', 'LARINA', 'LC', 'Larina.', 'Yen-Yu Chen', '陳彥妤',
                  'Yen-Yu Chen / 陳彥妤', 'Yen-Yu Chen · 陳彥妤', 'V1', 'EN',
                  'React', 'Node.js', 'Supabase / PostgreSQL', 'OpenAI API',

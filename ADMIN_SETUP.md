@@ -18,6 +18,8 @@ on conflict(user_id) do update set active = true;
 7. 原有案例細節在「結構化資料」保留，常用欄位另有輸入框。新增作品預設私人草稿；研究發表的學術狀態請依真實紀錄填寫。
 8. 儲存資料庫後，公開 Journal/Ideas 可讀到新資料；原有頁面與 SEO 請按「重建公開網站」，到 Actions 確認完成。若重建失敗，介面不會顯示已部署。
 
+Unlisted／密碼文章使用 `/larina_portfolio/journal/article/?slug=<文章代號>` 分享；構想使用 `/larina_portfolio/ideas/view/?slug=<構想代號>`。公開固定 slug 深連結在重建後產生。Unlisted 只是取消列出，知道網址仍能閱讀。
+
 Session 存於目前分頁的 sessionStorage，操作前檢查到期並透過 Auth 刷新。閒置 30 分鐘需重新登入；登出會呼叫伺服器撤銷，網路失敗時明確區分本機清除與伺服器撤銷。管理員密碼可透過 Supabase 帳號管理流程重設。
 
 帳號與安全頁提供 TOTP 設定。掃描驗證器 QR Code，輸入六位代碼並按「驗證並強制啟用」後，`admin_roles.require_mfa` 會要求 JWT 的 `aal2`；之後登入須填驗證碼，只有第一因素的 Token 不能讀寫管理資料。請先妥善保存驗證器備份。若遺失因素，由專案擁有人在 Supabase Dashboard 核對身分並處理因素／安全復原，勿新增公開恢復權限的 API。

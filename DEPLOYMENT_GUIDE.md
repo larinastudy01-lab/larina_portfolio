@@ -26,3 +26,17 @@ Supabase 尚未建立時可部署唯讀公開網站，Studio 登入與聯絡送�
 排入重建只代表 GitHub 接受請求，須到 Actions 確認 deploy succeeded。固定文章 URL 的標題、摘要、Canonical、Open Graph 在建置階段生成；JavaScript 動態內容不保證外部爬蟲與社群即時擷取。Unlisted／受保護內容使用不收錄的泛用閱讀頁。
 
 此次開發是否已推送／發布，以最終交付與 `TEST_REPORT.md` 為準；本機建置成功不能視為遠端網站已更新。
+
+## 回復舊網站
+
+升級前基準為 `62592aa`。先保留未提交的工作，建立回復分支並查看提交清單。若 V2 以單一 merge commit 合併，可在回復分支執行 `git revert -m 1 <V2-merge-commit>`；若保留本分支的線性提交，使用以下方式建立反向變更，再檢查與建置：
+
+```powershell
+git switch -c rollback/portfolio-v1
+git log --oneline 62592aa..feature/larina-portfolio-v2
+git revert --no-commit 62592aa..feature/larina-portfolio-v2
+git diff --cached
+git commit -m "revert: restore portfolio before V2"
+```
+
+回復分支需經正常合併／Pages workflow 才影響正式站；本機切換舊版本不會自動部署。不要同時 reset 或刪除 Supabase 資料庫。資料庫另採備份、差異預覽與專用測試專案演練，見 `MIGRATION_GUIDE.md`。

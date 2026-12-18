@@ -1,0 +1,17 @@
+{
+  "cloudVerified": false,
+  "results": [
+    {
+      "name": "migrated",
+      "status": "PASS"
+    },
+    {
+      "name": "retracted",
+      "status": "PASS"
+    },
+    {
+      "name": "empty",
+      "status": "PASS"
+    }
+  ]
+}

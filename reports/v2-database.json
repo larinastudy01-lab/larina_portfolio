@@ -1,0 +1,66 @@
+{
+  "engine": "PGlite PostgreSQL + pgcrypto; isolated auth/storage schema fixtures",
+  "cloudVerified": false,
+  "results": [
+    {
+      "name": "Actual migrations execute with PostgreSQL and pgcrypto",
+      "status": "PASS"
+    },
+    {
+      "name": "Seed is idempotent and retains all 14 original projects",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous direct API sees only due public records",
+      "status": "PASS"
+    },
+    {
+      "name": "Unlisted is link-readable, absent from anonymous listing",
+      "status": "PASS"
+    },
+    {
+      "name": "Private, future and draft bodies are unavailable through public RPC",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous cannot write or read private inbox, revisions, planning, audit or secrets",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous private storage object access is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Authenticated non-admin cannot escalate roles or write content",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin can edit; real revisions and audit rows are generated",
+      "status": "PASS"
+    },
+    {
+      "name": "Protected publication requires a server-side hash",
+      "status": "PASS"
+    },
+    {
+      "name": "Protected RPC returns metadata without a body or hash",
+      "status": "PASS"
+    },
+    {
+      "name": "Wrong password fails; correct bcrypt password unlocks the body",
+      "status": "PASS"
+    },
+    {
+      "name": "Atomic server rate limit rejects attempts after the limit",
+      "status": "PASS"
+    },
+    {
+      "name": "Password storage contains a bcrypt hash and no plaintext",
+      "status": "PASS"
+    },
+    {
+      "name": "Enforced MFA rejects first-factor tokens and permits verified aal2",
+      "status": "PASS"
+    }
+  ]
+}

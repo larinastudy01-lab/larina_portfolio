@@ -9,6 +9,10 @@ from localization import localize_html
 
 
 class PublicContentTests(unittest.TestCase):
+    def setUp(self):
+        env=patch.dict('os.environ',{'PORTFOLIO_CMS_SNAPSHOT':'','SUPABASE_URL':'','SUPABASE_PUBLISHABLE_KEY':''})
+        env.start();self.addCleanup(env.stop)
+
     def test_initial_locale_does_not_mutate_json_code_or_filter_values(self):
         html = '<html lang="zh-Hant"><h1>Explore My Work</h1><select><option value="Research">Research</option></select><code>Research</code><script type="application/json">{"title":"Research"}</script></html>'
         result = localize_html(html)

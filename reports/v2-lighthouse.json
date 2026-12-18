@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "mobile",
+    "fetchTime": "2026-12-18T00:19:28.891Z",
+    "lighthouseVersion": "13.7.0",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": {
+        "value": 1805.490862874467,
+        "display": "1.8 s"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "display": "0"
+      },
+      "total-blocking-time": {
+        "value": 69.25456856276651,
+        "display": "70 ms"
+      },
+      "first-contentful-paint": {
+        "value": 1355.490862874467,
+        "display": "1.4 s"
+      },
+      "speed-index": {
+        "value": 1355.490862874467,
+        "display": "1.4 s"
+      }
+    },
+    "failedAudits": [
+      {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "display": "550 ms"
+      },
+      {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "display": "Est savings of 2 KiB"
+      },
+      {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "display": "Est savings of 24 KiB"
+      },
+      {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "display": "Est savings of 511 KiB"
+      },
+      {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "display": "Est savings of 14 KiB"
+      },
+      {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "display": "Est savings of 82 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "display": "Est savings of 550 ms"
+      }
+    ]
+  },
+  {
+    "mode": "desktop",
+    "fetchTime": "2026-12-18T00:19:38.090Z",
+    "lighthouseVersion": "13.7.0",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": {
+        "value": 425.474175,
+        "display": "0.4 s"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "display": "0"
+      },
+      "total-blocking-time": {
+        "value": 0,
+        "display": "0 ms"
+      },
+      "first-contentful-paint": {
+        "value": 403.64945,
+        "display": "0.4 s"
+      },
+      "speed-index": {
+        "value": 486.75679681840836,
+        "display": "0.5 s"
+      }
+    },
+    "failedAudits": [
+      {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "display": "Est savings of 2 KiB"
+      },
+      {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "display": "Est savings of 26 KiB"
+      },
+      {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "display": "Est savings of 771 KiB"
+      },
+      {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "display": "Est savings of 14 KiB"
+      },
+      {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "display": "Est savings of 567 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests"
+      }
+    ]
+  }
+]

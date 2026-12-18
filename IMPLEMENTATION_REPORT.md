@@ -1,3 +1,25 @@
+# Larina Portfolio V2 交付對照 — 2026-12-18
+
+本次程式已整合於 `feature/larina-portfolio-v2`；尚未建立 Supabase、郵件或部署 V2。真實雲端功能必須完成設定與整合驗收後才可視為可用。本機證據見 [TEST_REPORT.md](TEST_REPORT.md)。
+
+| 範圍 | 已實作 | 外部待驗 |
+| --- | --- | --- |
+| P0 | 珍珠白／玫瑰／冰藍／米金設計、11 個可管理首頁區塊、九種 RWD、原研究循環圖移至 Research、保留 14 件作品與素材 | 實體裝置與完整人工可及性 |
+| P1 | Journal 列表／深連結／安全區塊、雙語、搜尋／分類／分頁、編輯／草稿自存／預覽／修訂／封存／排程、Auth／MFA／獨立閱讀權限 | 專用 Supabase 的 Auth 與端到端發布流程 |
+| P2 | Ideas 四個明示構想、私人規劃另表、轉作品草稿；作品／研究／發表／里程碑／個資／技能／興趣管理、私人媒體與短效 URL | Storage 真實上傳與授權下載 |
+| P3 | 可暫停公告／自動公開更新、聯絡驗證／防重複／限流／Honeypot、私人收件與回覆預覽／寄送紀錄 | Resend 網域、Secrets、真實通知與回覆 |
+| P4 | 四種 CV 視角／欄位與順序／列印、首頁排序與預覽、公開搜尋、預渲染 SEO、選擇性彙總分析、安全 JSON／Markdown 匯出與插入缺項還原 | GitHub Secrets、重建觸發、正式部署與分析資料 |
+
+主要檔案分類與操作入口見 [README.md](README.md)；資料表與信任邊界見 [ARCHITECTURE.md](ARCHITECTURE.md)。SQL 三份 Migration、43 筆內容 Seed、11 個首頁區塊與 4 筆原公告均可重跑且不覆寫原有列。原始 JSON、素材與公開筆記 SHA-256 未變。
+
+管理資料使用共用 `content_items` 及 `kind`，避免為文章／作品等重複維護多套結構。私人來信、構想規劃、密碼雜湊與修訂各自隔離。沒有把 localStorage 當管理權限或持久化資料庫。
+
+缺少的設定集中於 [SUPABASE_SETUP.md](SUPABASE_SETUP.md)、[ADMIN_SETUP.md](ADMIN_SETUP.md)、[EMAIL_SETUP.md](EMAIL_SETUP.md)：專用 Project URL／Publishable Key、管理員帳號、寄件網域與寄件者、伺服器 Secrets、可選重建 Token。不要在聊天或公開檔案貼入 Service Role 或郵件 Secret。
+
+---
+
+以下是 2026-12-09 的歷史交付紀錄；其中「僅預覽聯絡」「無資料庫」等狀態已由上方 V2 程式取代，不能作為本次驗收結果。
+
 # LARINA Portfolio 2.0 實作報告
 
 日期：2026-12-09（Asia/Taipei）。範圍僅限 `larina_portfolio`；外部作品只作為唯讀來源與公開展示。

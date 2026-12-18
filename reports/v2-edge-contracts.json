@@ -1,0 +1,55 @@
+{
+  "mode": "Executed real handlers with isolated HTTP fixtures; no network delivery",
+  "cloudVerified": false,
+  "mailDelivered": false,
+  "results": [
+    {
+      "name": "CORS rejects other origins before touching the backend",
+      "status": "PASS"
+    },
+    {
+      "name": "Only POST and OPTIONS are accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid email, whitespace, missing consent, honeypot and excessive length are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Server rate-limit rejection returns 429",
+      "status": "PASS"
+    },
+    {
+      "name": "Contact distinguishes saved message and provider acceptance; recipient is server-owned",
+      "status": "PASS"
+    },
+    {
+      "name": "Unconfigured mail and multi-recipient settings never report sent",
+      "status": "PASS"
+    },
+    {
+      "name": "Unauthenticated inbox reply and rebuild are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Reply target comes from inbox row; arbitrary recipient is ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "Failed provider does not mark a reply as sent",
+      "status": "PASS"
+    },
+    {
+      "name": "Password failure does not return a protected body",
+      "status": "PASS"
+    },
+    {
+      "name": "Rebuild is explicitly queued, never reported deployed",
+      "status": "PASS"
+    },
+    {
+      "name": "Analytics rejects admin and query-string tracking",
+      "status": "PASS"
+    }
+  ]
+}
