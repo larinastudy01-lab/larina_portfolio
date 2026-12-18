@@ -40,3 +40,10 @@ git commit -m "revert: restore portfolio before V2"
 ```
 
 回復分支需經正常合併／Pages workflow 才影響正式站；本機切換舊版本不會自動部署。不要同時 reset 或刪除 Supabase 資料庫。資料庫另採備份、差異預覽與專用測試專案演練，見 `MIGRATION_GUIDE.md`。
+
+
+## 本次正式站版本與驗證
+
+本次 V2 發布前，遠端 `main` 是 `835d498741909275f58b6830452b4e8a90bc230b`；以 `pages-before-v2-20261218` 標記保留。`62592aa` 是本機開發基準，與當時已發布的正式站版本不同。若要回復本次更新前的正式站，應以該 tag 對照，在回復分支建立反向提交後重跑 Pages；不要 force push。
+
+發布成功後可執行 `node scripts/test_deployment.cjs`。它只讀取正式網站，不登入、不送聯絡資料、不修改雲端資料庫；結果與截圖寫入忽略目錄 `tmp/qa/deployment/`。它不取代完整本機 QA 或尚未設定的 Supabase／郵件驗收。

@@ -4,7 +4,7 @@ Research · Creativity · Life。基於原有 Flask / Jinja / JSON / Vanilla Jav
 
 新版加入粉彩編輯式首頁、Larina Journal、Idea Garden、四種履歷視角，以及具有 17 個管理模組的 Larina Studio。資料庫採 Supabase Auth / PostgreSQL / RLS / Storage，聯絡與郵件由 Edge Functions 處理。
 
-**目前是已通過本機驗收的開發分支，尚未部署 V2；Supabase 專案與郵件服務尚未建立。** 未設定時公開內容可閱讀，登入與聯絡送出停用，不會假裝儲存或寄信成功。完整證據與雲端待驗項目見 [測試報告](TEST_REPORT.md)。
+**本版已通過本機驗收，使用 GitHub Pages 發布；Supabase 專案與郵件服務尚未建立。** 實際發布結果以 Pages workflow 的部署狀態為準。 未設定時公開內容可閱讀，登入與聯絡送出停用，不會假裝儲存或寄信成功。完整證據與雲端待驗項目見 [測試報告](TEST_REPORT.md)。
 
 ## 本機啟動
 

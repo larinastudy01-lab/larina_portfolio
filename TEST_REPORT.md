@@ -1,6 +1,6 @@
 # Larina Portfolio V2 實際測試報告
 
-日期：2026-12-18（Asia/Taipei）。對象為本機 `feature/larina-portfolio-v2` 與正式 `/larina_portfolio/` 子路徑靜態匯出。**V2 尚未推送或部署；Supabase 與郵件服務尚未建立，沒有真實雲端登入、寄信或外部資料庫變更。**
+日期：2026-12-18（Asia/Taipei）。對象為本機 `feature/larina-portfolio-v2` 與正式 `/larina_portfolio/` 子路徑靜態匯出。**本報告記錄發布前的開發驗收；當時 V2 尚未推送或部署。Supabase 與郵件服務尚未建立，沒有真實雲端登入、寄信或外部資料庫變更。** 正式發布由後續 Pages workflow 執行，另以 `scripts/test_deployment.cjs` 驗證正式網址。
 
 ## 已執行與結果
 

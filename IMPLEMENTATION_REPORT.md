@@ -1,6 +1,6 @@
 # Larina Portfolio V2 交付對照 — 2026-12-18
 
-本次程式已整合於 `feature/larina-portfolio-v2`；尚未建立 Supabase、郵件或部署 V2。真實雲端功能必須完成設定與整合驗收後才可視為可用。本機證據見 [TEST_REPORT.md](TEST_REPORT.md)。
+本次程式已整合於 `feature/larina-portfolio-v2`，並依發布指示併入 `main` 經 GitHub Pages workflow 發布；尚未建立 Supabase 與郵件服務。發布成功與否以 Actions 部署結果為準。真實雲端功能必須完成設定與整合驗收後才可視為可用。本機證據見 [TEST_REPORT.md](TEST_REPORT.md)。
 
 | 範圍 | 已實作 | 外部待驗 |
 | --- | --- | --- |
