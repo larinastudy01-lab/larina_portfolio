@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 
@@ -51,6 +52,17 @@ class DefaultLocaleHTML(HTMLParser):
     def handle_starttag(self, tag, attrs):
         ignored = (self.stack[-1][1] if self.stack else False) or tag in self.IGNORED or any(k == 'data-no-translate' for k, _ in attrs)
         raw = self.get_starttag_text()
+        def safe_link(match):
+            value=unescape(match[3]).strip()
+            allowed={'','http','https','mailto'} if match[1].lower()=='href' else {'','http','https'}
+            try:
+                unsafe = value.startswith('//') or re.search(r'[\x00-\x20]',value) or urlsplit(value).scheme.lower() not in allowed
+            except ValueError:
+                unsafe = True
+            if unsafe:
+                return match[1]+'='+match[2]+('#' if match[1].lower()=='href' else '')+match[2]
+            return match[0]
+        raw=re.sub(r'\b(href|src|action|poster)\s*=\s*([\"\x27])(.*?)\2',safe_link,raw,flags=re.I|re.S)
         if not ignored:
             raw = re.sub(r'((?:aria-label|placeholder|alt|title)=)"([^"]*)"',
                          lambda m: m[1] + '"' + escape(translate(unescape(m[2])), quote=True) + '"', raw)

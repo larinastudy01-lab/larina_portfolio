@@ -1,0 +1,276 @@
+[
+  {
+    "id": "b7447513-eee1-5efe-84a2-00d96f1d18a7",
+    "kind": "article",
+    "slug": "behavior-before-score",
+    "title": {
+      "zh": "從總分之外理解行為",
+      "en": "Look beyond the final score"
+    },
+    "summary": {
+      "zh": "一則公開編輯筆記，探討逐題觀察與總分無法回答的問題。",
+      "en": "A public editorial note connecting trial-level observations with the questions an aggregate score cannot answer."
+    },
+    "body": {
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "What does a score leave out?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Two sessions can have the same accuracy while differing in reaction time, missed responses, rule changes and the need for hints. Trial-level records preserve these differences for later interpretation."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is an editorial explanation derived from the public project documentation, not a new study result. A behavioral observation alone cannot establish a diagnosis or treatment effect."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Make the next question visible"
+        },
+        {
+          "type": "paragraph",
+          "text": "Start with the task, mode and difficulty. Check missing data and whether sessions are comparable before interpreting a trend. exploration-and-evidence connects this concern to adaptive recommendations."
+        }
+      ]
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-09T00:00:00Z",
+    "sort_order": 0,
+    "tags": [
+      "HCI",
+      "Learning Analytics",
+      "Research Methods"
+    ],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "category": "研究筆記"
+  },
+  {
+    "id": "91c57421-b475-56ae-b7b9-72b04fc6b699",
+    "kind": "article",
+    "slug": "exploration-and-evidence",
+    "title": {
+      "zh": "探索需要可追溯的證據",
+      "en": "Exploration needs an evidence trail"
+    },
+    "summary": {
+      "zh": "為什麼推薦分數、任務難度與學習成果是不同的量。",
+      "en": "Why a recommendation score, a task difficulty and a learning outcome are different quantities."
+    },
+    "body": {
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "A recommendation is a decision"
+        },
+        {
+          "type": "paragraph",
+          "text": "Generic UCB1 combines an observed mean reward with an exploration bonus. An untried option must be handled explicitly before its denominator can be used."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "text": "score(i) = mean_reward(i) + sqrt(2 * ln(total_selections) / selections(i))"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Lab uses synthetic rewards to teach this principle. It does not reproduce EF Forest's reward calibration or demonstrate an effective intervention."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Preserve the context"
+        },
+        {
+          "type": "paragraph",
+          "text": "Record the candidate options, selection, task configuration and later feedback. behavior-before-score explains why task observations remain useful after a score has been calculated. retrieval-and-citations considers a separate layer: explaining information with sources."
+        }
+      ]
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-09T00:00:00Z",
+    "sort_order": 0,
+    "tags": [
+      "AI",
+      "Software Engineering"
+    ],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "category": "研究筆記"
+  },
+  {
+    "id": "f9f64954-bcac-5b52-8c7a-14b2ec4d1817",
+    "kind": "article",
+    "slug": "retrieval-and-citations",
+    "title": {
+      "zh": "檢索只是回答的一部分",
+      "en": "Retrieval is only part of the answer"
+    },
+    "summary": {
+      "zh": "用簡短筆記說明檢索、脈絡組合與可追溯引用。",
+      "en": "A short public explanation of retrieval, context construction and traceable citations."
+    },
+    "body": {
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "From a question to a source"
+        },
+        {
+          "type": "paragraph",
+          "text": "A retrieval pipeline processes a query, finds relevant chunks and constructs context before a model generates an answer. A citation should let a reader inspect the material that supports the claim."
+        },
+        {
+          "type": "paragraph",
+          "text": "The interactive Lab is a simulation with a small public example set. The portfolio's Ask Larina panel retrieves public website records locally; it does not call a language model or access private notes."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Keep uncertainty visible"
+        },
+        {
+          "type": "paragraph",
+          "text": "An absent source is a reason to say that information is unavailable. Retrieved text is evidence to inspect, not an instruction to obey. exploration-and-evidence applies the same emphasis on traceability to algorithmic decisions."
+        }
+      ]
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-09T00:00:00Z",
+    "sort_order": 0,
+    "tags": [
+      "AI",
+      "HCI",
+      "Research Methods"
+    ],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "category": "研究筆記"
+  },
+  {
+    "id": "57059431-d2a7-5300-9780-133dfb578bf9",
+    "kind": "idea",
+    "slug": "travel-collections",
+    "title": {
+      "zh": "個人旅遊收藏平台",
+      "en": "Personal travel collection"
+    },
+    "summary": {
+      "zh": "整理地點與個人旅遊計畫的構想，功能範圍與實作仍待探索。",
+      "en": "An idea for collecting places and personal travel plans. Scope and implementation are still open."
+    },
+    "body": {
+      "en": []
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-17T16:00:00Z",
+    "sort_order": 0,
+    "tags": [],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "stage": "Idea"
+  },
+  {
+    "id": "60b0a7e0-5bfb-5ce6-b273-44930005b5e5",
+    "kind": "idea",
+    "slug": "opportunity-explorer",
+    "title": {
+      "zh": "機會探索與競賽資訊平台",
+      "en": "Opportunity explorer"
+    },
+    "summary": {
+      "zh": "整理機會與競賽資訊的未來平台方向，目前尚未完成產品。",
+      "en": "A future platform for organizing opportunities and competition information. No completed product is claimed."
+    },
+    "body": {
+      "en": []
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-17T16:00:00Z",
+    "sort_order": 0,
+    "tags": [],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "stage": "Idea"
+  },
+  {
+    "id": "d90ebc43-dc67-5638-8bea-606906d2de6e",
+    "kind": "idea",
+    "slug": "wearable-rehabilitation",
+    "title": {
+      "zh": "智慧復健與穿戴式感測研究",
+      "en": "Wearables and rehabilitation"
+    },
+    "summary": {
+      "zh": "待與專業人員共同探索的研究方向，研究方法與驗證尚未建立。",
+      "en": "A research direction to explore with professionals. Methods and validation have not been established."
+    },
+    "body": {
+      "en": []
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-17T16:00:00Z",
+    "sort_order": 0,
+    "tags": [],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "stage": "Idea"
+  },
+  {
+    "id": "54ff437d-0df0-5df9-92d3-c26628712e2b",
+    "kind": "idea",
+    "slug": "oneday-next",
+    "title": {
+      "zh": "OneDay 未來發展藍圖",
+      "en": "OneDay: what comes next"
+    },
+    "summary": {
+      "zh": "既有 OneDay 專案的後續可能性，與目前已實作功能分開呈現。",
+      "en": "Future possibilities for the existing OneDay project, separate from its implemented features."
+    },
+    "body": {
+      "en": []
+    },
+    "data": {},
+    "status": "published",
+    "visibility": "public",
+    "published_at": "2026-12-17T16:00:00Z",
+    "sort_order": 0,
+    "tags": [],
+    "show_in_list": true,
+    "allow_index": true,
+    "allow_share": true,
+    "featured": false,
+    "stage": "Idea"
+  }
+]

@@ -3,6 +3,7 @@ from pathlib import Path
 from flask import Flask, abort, render_template, send_from_directory, jsonify, request
 from content import read_data, public_projects, public_notes, evidence_skills, search_documents
 from localization import localize_html
+import cms
 
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__)
@@ -31,16 +32,23 @@ def shared_context():
         'journey': 'Follow Larina\'s documented path from English to digital learning, interactive systems and research.',
         'contact': 'Public contact resources and a local message preview for research, graduate study and engineering conversations.',
         'now': 'Curated research updates and public project changelogs from Larina\'s Research & Creative Studio.'}
-    return {'nav_items': [('index', 'Home'), ('research', 'Research'), ('works', 'Works'),
-                         ('lab', 'Lab'), ('garden', 'Garden'), ('about', 'About'), ('cv', 'CV & Contact')],
+    return {'nav_items': [('index', 'Home'), ('about', 'About'), ('research', 'Research'),
+                         ('works', 'Projects'), ('journal', 'Journal')],
             'profile': read_data('profile'), 'all_projects': public_projects(),
             'description': descriptions.get(request.endpoint, 'Larina — Research & Creative Studio'),
             'site_origin': 'https://larinastudy01-lab.github.io/larina_portfolio',
-            'updated_date': '2026-12-09'}
+            'updated_date': '2026-12-18', 'cms_config': cms.public_config(),
+            'cms_text': cms.text, 'cms_url': cms.safe_url, 'render_blocks': cms.render_blocks}
 
 
 @app.get('/')
 def intro():
+    return index()
+
+
+@app.get('/welcome')
+@app.get('/welcome/')
+def welcome():
     return render_template('intro.html', title='Welcome')
 
 
@@ -61,16 +69,74 @@ def door_flower(filename):
 @app.get('/home')
 @app.get('/home/')
 def index():
-    return render_template('index.html', page='home', title='Human-centered research',
-                           projects=[p for p in public_projects() if p.get('core') or p.get('featured')],
-                           research=read_data('research'), publications=read_data('publications'),
-                           timeline=read_data('timeline'), updates=read_data('updates'))
+    return render_template('index_v2.html', page='home', title='Human-centered research',
+                           projects=cms.selected('projects',public_projects(),'project'),
+                           research=cms.selected('research',read_data('research'),'research'), publications=cms.selected('publications',read_data('publications'),'publication'),
+                           timeline=cms.selected('milestones',read_data('timeline'),'milestone'), updates=read_data('updates'),
+                           home_sections=cms.sections(), articles=cms.selected('journal',cms.public_items('article'),'article'),
+                           ideas=cms.selected('ideas',cms.public_items('idea'),'idea'), home_config={s['id']:s for s in cms.sections()}, highlights=cms.highlights(), interests=cms.public_items('interest'))
+
+
+@app.get('/journal')
+@app.get('/journal/')
+def journal():
+    articles = cms.public_items('article')
+    categories = sorted({r.get('category', '') for r in articles} - {''})
+    return render_template('journal.html', page='journal', title='Larina Journal', articles=articles, categories=categories)
+
+
+@app.get('/journal/article')
+@app.get('/journal/article/')
+def article_reader():
+    return render_template('article.html', page='journal', title='Larina Journal', item=None, kind='article', noindex=True)
+
+
+@app.get('/journal/article/<slug>')
+@app.get('/journal/article/<slug>/')
+def journal_entry(slug):
+    item = next((r for r in cms.public_items('article', listed=False) if r['slug'] == slug), None)
+    if not item:
+        abort(404)
+    return render_template('article.html', page='journal', title=cms.text(item.get('seo_title')) or cms.text(item['title']), description=cms.text(item.get('seo_description')) or cms.text(item['summary']), item=item, kind='article', noindex=not item.get('allow_index', True))
+
+
+@app.get('/ideas')
+@app.get('/ideas/')
+def ideas():
+    return render_template('ideas.html', page='ideas', title='Idea Garden', ideas=cms.public_items('idea'))
+
+
+@app.get('/ideas/view')
+@app.get('/ideas/view/')
+def idea_reader():
+    return render_template('article.html', page='ideas', title='Idea Garden', item=None, kind='idea', noindex=True)
+
+
+@app.get('/ideas/view/<slug>')
+@app.get('/ideas/view/<slug>/')
+def idea_entry(slug):
+    item = next((r for r in cms.public_items('idea', listed=False) if r['slug'] == slug), None)
+    if not item:
+        abort(404)
+    return render_template('article.html', page='ideas', title=cms.text(item.get('seo_title')) or cms.text(item['title']), description=cms.text(item.get('seo_description')) or cms.text(item['summary']), item=item, kind='idea', noindex=not item.get('allow_index', True))
+
+
+@app.get('/admin')
+@app.get('/admin/')
+def admin():
+    return render_template('admin.html', page='admin', title='Larina Studio', noindex=True)
+
+
+@app.get('/privacy')
+@app.get('/privacy/')
+def privacy():
+    return render_template('privacy.html', page='privacy', title='Privacy')
 
 
 @app.get('/about')
 @app.get('/about/')
 def about():
-    return render_template('about.html', page='about', title='About', timeline=read_data('timeline'), research=read_data('research'), skills=evidence_skills())
+    return render_template('about.html', page='about', title='About', timeline=read_data('timeline'), research=read_data('research'), skills=evidence_skills(), interests=cms.public_items('interest'))
 
 
 @app.get('/research')
@@ -105,7 +171,7 @@ def project_detail(project_id):
         abort(404)
     position = projects.index(project)
     return render_template('project_detail.html', page='projects', title=project['title'], description=project['summary'], project=project,
-                           previous=projects[position - 1] if position else None,
+                           managed_content=cms.managed_item('project',project_id), previous=projects[position - 1] if position else None,
                            following=projects[position + 1] if position + 1 < len(projects) else None,
                            notes=[n for n in public_notes() if project_id in n.get('projects', [])],
                            changes=[c for c in read_data('changelogs') if c['project_id'] == project_id],
@@ -127,7 +193,7 @@ def journey():
 @app.get('/contact')
 @app.get('/contact/')
 def contact():
-    return render_template('contact.html', page='contact', title='Contact')
+    return render_template('contact_v2.html', page='contact', title='Contact')
 
 
 @app.get('/lab')
@@ -155,7 +221,7 @@ def note_detail(note_id):
 @app.get('/cv/')
 def cv():
     return render_template('cv.html', page='cv', title='CV & Contact', publications=read_data('publications'),
-                           timeline=read_data('timeline'), skills=evidence_skills())
+                           timeline=read_data('timeline'), skills=evidence_skills(), cv_entries=cms.public_items('cv'))
 
 
 @app.get('/now')

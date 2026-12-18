@@ -23,6 +23,62 @@ def safe_note_html(rendered):
 
 
 def read_data(name):
+    import cms
+    snapshot = cms.snapshot()
+    if 'content' in snapshot and name == 'updates':
+        updates=[]
+        now=cms.datetime.now(cms.timezone.utc)
+        for row in snapshot.get('announcements',[]):
+            try:
+                start=cms.datetime.fromisoformat(row['starts_at'].replace('Z','+00:00'))
+                end=cms.datetime.fromisoformat(row['ends_at'].replace('Z','+00:00')) if row.get('ends_at') else None
+                if row.get('enabled') and start<=now and (end is None or end>now):
+                    updates.append(dict(date=row['starts_at'][:10],title=cms.text(row['title']),body=cms.text(row.get('summary')),url=cms.safe_url(row.get('url')) or '/now/',kind='Portfolio'))
+            except (ValueError,TypeError,KeyError):continue
+        return updates
+    if 'content' in snapshot and name in {'research_updates','changelogs'}:
+        original=json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf-8'))
+        projects={p['slug'] for p in cms.public_items('project')}
+        return ([r for r in original if 'ai-writing-feedback' in projects] if name=='research_updates'
+                else [r for r in original if r.get('project_id')=='portfolio' or r.get('project_id') in projects])
+    mapping = {'projects':'project','research':'research','publications':'publication','timeline':'milestone','skills':'skill'}
+    if 'content' in snapshot and name in mapping:
+        rows = cms.public_items(mapping[name])
+        result = []
+        for row in rows:
+            data = dict(row.get('data') or {})
+            data.update(id=data.get('id', row['slug']), title=cms.text(row['title']))
+            if name == 'projects':
+                data.update(summary=cms.text(row['summary']), featured=row.get('featured', False),
+                            stage=row.get('stage', ''), status='published', published=True,
+                            priority=row.get('sort_order',0),tags=row.get('tags',[]),cover_url=cms.safe_url(row.get('cover_url')))
+                for key,default in {'short_title':cms.text(row['title']),'type':'Project','year':'','role':'','visual':'study','links':[],'process':[],'sections':[],'gallery':[],'technologies':[]}.items():
+                    data.setdefault(key, default)
+                for field,label in [('demo_url','Live Demo'),('github_url','GitHub')]:
+                    if field in data:
+                        data['links']=[link for link in data['links'] if link.get('label')!=label]
+                        if cms.safe_url(data[field]):data['links'].append({'label':label,'url':cms.safe_url(data[field])})
+                data.setdefault('categories',data['tags'])
+            elif name == 'research':
+                data['description']=cms.text(row['summary']) or data.get('description','')
+                data['cms_body']=row.get('body',{})
+                for key,default in {'short':cms.text(row['summary']),'related':[],'keywords':[],'symbol':'◎'}.items():data.setdefault(key,default)
+            elif name == 'timeline':
+                data.setdefault('year','');data['description']=cms.text(row['summary']) or data.get('description','')
+            elif name == 'publications':
+                for key in ['year','authors','venue','conference','role','presentation','status','status_note','project_id','paper_url','slides_url','location','note','paper_file','presentation_story','citation']:
+                    data.setdefault(key,'')
+                data.setdefault('gallery',[])
+                if row.get('stage'):data['status']=row['stage']
+            elif name == 'skills':
+                data.setdefault('category','Research & Design');data.setdefault('project_ids',[]);data.setdefault('evidence',cms.text(row['summary']));data['status']='published'
+            result.append(data)
+        return result
+    if 'content' in snapshot and name == 'project_details':
+        return []  # Imported project data already includes the original supplements.
+    if name == 'profile' and snapshot.get('profiles'):
+        original=json.loads((ROOT / 'data/profile.json').read_text(encoding='utf-8'))
+        return dict(original, **snapshot['profiles'][0].get('data', {}))
     return json.loads((ROOT / 'data' / f'{name}.json').read_text(encoding='utf-8'))
 
 
@@ -51,6 +107,8 @@ def public_projects():
 
 
 def public_notes():
+    import cms
+    managed = {r['slug']:r for r in cms.public_items('article')} if 'content' in cms.snapshot() else None
     notes = []
     for source in sorted((ROOT / 'content' / 'notes').glob('*.md')):
         raw = source.read_text(encoding='utf-8')
@@ -58,6 +116,8 @@ def public_notes():
             continue
         _, frontmatter, body = raw.split('---', 2)
         meta = yaml.safe_load(frontmatter)
+        if managed is not None and meta.get('id') not in managed:
+            continue
         if meta.get('publish') is not True or meta.get('status') != 'published':
             continue
         if not re.fullmatch(r'[a-z0-9-]+', meta.get('id', '')):
@@ -72,6 +132,10 @@ def public_notes():
             return f'[{target["title"]}](../{target["id"]}/)' if target else escape(match[1])
         body = re.sub(r'\[\[([a-z0-9-]+)\]\]', wiki, escape(note['body']))
         note['html'] = safe_note_html(markdown.markdown(body, extensions=['fenced_code', 'tables', 'footnotes']))
+        if managed is not None:
+            row=managed[note['id']]
+            note.update(title=cms.text(row['title']), summary=cms.text(row['summary']),
+                        html=cms.render_blocks(row['body'].get('zh') or row['body'].get('en') or []))
         note['backlinks'] = [n for n in notes if note['id'] in n['links']]
         note['related_notes'] = [lookup[k] for k in note['links'] if k in lookup]
     return sorted(notes, key=lambda n: n['updated'], reverse=True)
@@ -97,6 +161,12 @@ def searchable_text(value):
 def search_documents():
     """No filesystem crawl or vault import: only explicitly public adapters enter search."""
     documents = []
+    import cms
+    for kind, prefix in [('article', '/journal/article/'), ('idea', '/ideas/view/')]:
+        for item in cms.public_items(kind):
+            documents.append(dict(id='cms-' + item['id'], title=cms.text(item['title']), kind=kind.title(),
+                                  text=cms.text(item['summary']) + ' ' + ' '.join(item.get('tags', [])),
+                                  summary=cms.text(item['summary']), url=prefix + item['slug'] + '/'))
     for endpoint, title, zh in [('home', 'Home', '首頁'), ('research', 'Research', '研究'),
                                ('works', 'Works', '作品'), ('lab', 'Lab', '實驗室'),
                                ('garden', 'Garden', '知識花園'), ('about', 'About', '關於'),

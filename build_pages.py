@@ -10,6 +10,7 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 import json
 from app import ROOT, app, public_projects, read_data
 from content import public_notes, search_documents
+import cms
 
 URL_ATTRIBUTES = {'href', 'src', 'action', 'poster', 'data-dictionary',
                   'data-svg-zh', 'data-svg-en', 'data-search-index'}
@@ -38,9 +39,12 @@ def build(base_url):
     origin = urlunsplit((parsed.scheme, parsed.netloc, '', '', ''))
     base_url = origin + base_path
     routes = ['/', '/home', '/about', '/research', '/projects',
-              '/publications', '/journey', '/contact', '/works', '/lab', '/garden', '/cv', '/now']
+              '/publications', '/journey', '/contact', '/works', '/lab', '/garden', '/cv', '/now',
+              '/journal', '/journal/article', '/ideas', '/ideas/view', '/admin', '/privacy', '/welcome']
     routes += ['/projects/' + project['id'] for project in public_projects()]
     routes += ['/garden/' + note['id'] for note in public_notes()]
+    routes += ['/journal/article/' + item['slug'] for item in cms.public_items('article', listed=False)]
+    routes += ['/ideas/view/' + item['slug'] for item in cms.public_items('idea', listed=False)]
     route_set = set(routes)
     output = ROOT / '_site'
     # Always rebuild the generated tree: unpublished notes/assets must not survive an earlier export.
@@ -87,12 +91,23 @@ def build(base_url):
 
     for folder in ['static', 'asset']:
         shutil.copytree(ROOT / folder, output / folder, dirs_exist_ok=True)
+    translations=json.loads((output/'static/i18n/translations.json').read_text(encoding='utf-8'))
+    for item in cms.snapshot().get('content',[]):
+        for field in ['title','summary','seo_title','seo_description']:
+            value=item.get(field,{})
+            if isinstance(value,dict) and value.get('en') and value.get('zh'):
+                translations.append([value['en'],value['zh']])
+    (output/'static/i18n/translations.json').write_text(json.dumps(translations,ensure_ascii=False),encoding='utf-8')
     (output / 'search-index.json').write_text(json.dumps(search_documents(), ensure_ascii=False), encoding='utf-8')
     (output / '.nojekyll').touch()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    excluded = {'/admin', '/journal/article', '/ideas/view'}
+    for kind, prefix in [('article', '/journal/article/'), ('idea', '/ideas/view/')]:
+        excluded.update(prefix + item['slug'] for item in cms.public_items(kind, listed=False)
+                        if not item.get('allow_index', True) or not item.get('show_in_list', True))
     sitemap += [f'  <url><loc>{origin}{quote(published_path(route), safe="/")}</loc></url>'
-                for route in routes]
+                for route in routes if route not in excluded]
     sitemap.append('</urlset>')
     (output / 'sitemap.xml').write_text('\n'.join(sitemap) + '\n', encoding='utf-8')
     (output / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n', encoding='utf-8')

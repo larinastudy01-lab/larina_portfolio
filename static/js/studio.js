@@ -70,7 +70,12 @@
 
   let indexPromise;
   async function getIndex() {
-    if (!indexPromise) indexPromise = fetch($('meta[name="search-index"]').dataset.searchIndex).then(response => { if (!response.ok) throw new Error('Search unavailable'); return response.json(); }).catch(error => { indexPromise = null; throw error; });
+    if (!indexPromise) indexPromise = fetch($('meta[name="search-index"]').dataset.searchIndex).then(response => { if (!response.ok) throw new Error('Search unavailable'); return response.json(); }).then(async records => {
+      const cms=window.PortfolioCMS;if(!cms?.configured)return records;
+      // Replace snapshots for CMS records with the current anonymous public result.
+      const current=await Promise.all(['article','idea'].map(async kind=>(await cms.publicRows(kind)).map(r=>({id:'cms-'+r.id,title:cms.text(r.title),summary:cms.text(r.summary),text:cms.text(r.summary)+' '+r.tags.join(' '),kind,url:(kind==='article'?'/journal/article/':'/ideas/view/')+'?slug='+r.slug}))));
+      return records.filter(r=>!r.id.startsWith('cms-')).concat(current.flat());
+    }).catch(error => { indexPromise = null; throw error; });
     return indexPromise;
   }
   const aliases = {'蒐秘蜜':'EF Forest','執行功能':'executive function','糖果屋':'Unfinished Tales','夢回':'NBA','論文':'publication','寫作':'writing','語料':'corpus','研究':'research','履歷':'CV','教學':'learning','能力':'skill','搭配詞':'collocation','程式':'engineering','反應':'reaction','任務':'task','標籤':'label','臺南':'Tainan'};
@@ -171,9 +176,9 @@
   $$('.case-content pre').forEach(pre => { const button = document.createElement('button'); button.type = 'button'; button.textContent = t('Copy Code'); pre.after(button); button.addEventListener('click', () => copy(pre.textContent, button)); });
   $$('[data-print]').forEach(button => button.addEventListener('click', () => window.print()));
   const cvButtons = $$('[data-cv-mode]');
-  cvButtons.forEach(button => button.addEventListener('click', () => { const mode = button.dataset.cvMode; cvButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button))); const parts = $$('.cv-section'); parts.forEach(part => { part.style.order = part.dataset[mode] || '10'; }); $('.cv-sheet').dataset.mode = mode; }));
+  cvButtons.forEach(button => button.addEventListener('click', () => { const mode = button.dataset.cvMode; cvButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button))); const parts = $$('.cv-section'); parts.forEach(part => { part.style.order = part.dataset[mode] || (mode==='medical'?part.dataset.academic:part.dataset.engineering) || '10';const format={academic:'Academic CV',engineering:'Technical Resume',medical:'Medical AI Resume',general:'General Portfolio'}[mode];part.hidden=Boolean(part.dataset.cvFormat&&part.dataset.cvFormat!==format&&part.dataset.cvFormat!=='General Portfolio'); }); $('.cv-sheet').dataset.mode = mode; }));
   const form = $('#contact-form');
-  if (form) { form.querySelector('[type=submit]').disabled = false; form.addEventListener('submit', event => { event.preventDefault(); form.dataset.previewed = 'true'; window.portfolioI18n?.updateDynamicStatus(); $('#form-status').focus(); }); }
+  if (form && !form.hasAttribute('data-live-contact')) { form.querySelector('[type=submit]').disabled = false; form.addEventListener('submit', event => { event.preventDefault(); form.dataset.previewed = 'true'; window.portfolioI18n?.updateDynamicStatus(); $('#form-status').focus(); }); }
   $$('[data-reflection]').forEach(button => button.addEventListener('click', () => { $$('[data-reflection]').forEach(b => b.setAttribute('aria-pressed', String(b === button))); $('.reflection-result').textContent = t(button.dataset.reflection); }));
   $$('[data-filter-text]').forEach(input => input.addEventListener('input', () => { const selector = input.dataset.filterText; const q = input.value.trim().toLowerCase(); let count = 0; $$(selector).forEach(card => { const show = card.textContent.toLowerCase().includes(q); card.hidden = !show; if (show) count++; }); const empty = input.closest('section')?.querySelector('.empty-state'); if (empty) empty.hidden = count > 0; }));
 })();

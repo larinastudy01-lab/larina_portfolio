@@ -1,0 +1,167 @@
+[
+  {
+    "id": "announcements",
+    "title": {
+      "en": "Recently",
+      "zh": "近期動態"
+    },
+    "subtitle": {
+      "en": "Recently",
+      "zh": "近期動態"
+    },
+    "enabled": true,
+    "sort_order": 0,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "hero",
+    "title": {
+      "en": "Hello, I'm",
+      "zh": "你好，我是"
+    },
+    "subtitle": {
+      "zh": "研究 · 創意 · 生活",
+      "en": "RESEARCH · CREATIVITY · LIFE"
+    },
+    "enabled": true,
+    "sort_order": 1,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "highlights",
+    "title": {
+      "en": "Recent Highlights",
+      "zh": "近期亮點"
+    },
+    "subtitle": {
+      "en": "Recent Highlights",
+      "zh": "近期亮點"
+    },
+    "enabled": true,
+    "sort_order": 2,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "research",
+    "title": {
+      "en": "Research Interests",
+      "zh": "研究方向"
+    },
+    "subtitle": {
+      "en": "Research Interests",
+      "zh": "研究方向"
+    },
+    "enabled": true,
+    "sort_order": 3,
+    "item_limit": 6,
+    "featured_ids": []
+  },
+  {
+    "id": "projects",
+    "title": {
+      "en": "Featured Projects",
+      "zh": "精選作品"
+    },
+    "subtitle": {
+      "en": "Featured Projects",
+      "zh": "精選作品"
+    },
+    "enabled": true,
+    "sort_order": 4,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "publications",
+    "title": {
+      "en": "Research Publications",
+      "zh": "研究發表"
+    },
+    "subtitle": {
+      "en": "Research Publications",
+      "zh": "研究發表"
+    },
+    "enabled": true,
+    "sort_order": 5,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "ideas",
+    "title": {
+      "en": "Idea Garden",
+      "zh": "未來構想"
+    },
+    "subtitle": {
+      "en": "Idea Garden",
+      "zh": "未來構想"
+    },
+    "enabled": true,
+    "sort_order": 6,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "journal",
+    "title": {
+      "en": "Latest Journal",
+      "zh": "最新文章"
+    },
+    "subtitle": {
+      "en": "Latest Journal",
+      "zh": "最新文章"
+    },
+    "enabled": true,
+    "sort_order": 7,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "milestones",
+    "title": {
+      "en": "Milestones",
+      "zh": "重要里程碑"
+    },
+    "subtitle": {
+      "en": "Milestones",
+      "zh": "重要里程碑"
+    },
+    "enabled": true,
+    "sort_order": 8,
+    "item_limit": 6,
+    "featured_ids": []
+  },
+  {
+    "id": "interests",
+    "title": {
+      "en": "Beyond Research",
+      "zh": "研究以外"
+    },
+    "subtitle": {
+      "en": "Beyond Research",
+      "zh": "研究以外"
+    },
+    "enabled": true,
+    "sort_order": 9,
+    "item_limit": 3,
+    "featured_ids": []
+  },
+  {
+    "id": "contact",
+    "title": {
+      "en": "Contact & Collaboration",
+      "zh": "聯絡與合作"
+    },
+    "subtitle": {
+      "en": "Contact & Collaboration",
+      "zh": "聯絡與合作"
+    },
+    "enabled": true,
+    "sort_order": 10,
+    "item_limit": 3,
+    "featured_ids": []
+  }
+]
