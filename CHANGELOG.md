@@ -71,3 +71,8 @@
 - 正式履歷 PDF、公開 Email、詳細個人分工及部分研究 metadata 待補。
 - 完整 3D、真正 AI RAG 後端與進階 Garden／Obsidian 功能仍為規劃。
 - 本次驗證為本機 Chrome 與靜態匯出；未宣稱遠端發布、臨床效度或完整跨瀏覽器認證。
+
+
+## Linux 發布檢查修正
+
+第一次 Pages CI 在內容完整性測試停止，未執行部署。原因是 Windows checkout 使用 CRLF，Linux checkout 使用 LF；以 `data/assets.json` 的 Git 基準確認兩者僅換行不同。保留原始 byte SHA-256，另從不可變的 `62592aa` Git blob 增補 UTF-8 文字的 LF SHA-256；圖片與 PDF 仍嚴格比對 bytes。測試保留，不略過或刪除，並以乾淨 Git archive checkout 重跑驗證。

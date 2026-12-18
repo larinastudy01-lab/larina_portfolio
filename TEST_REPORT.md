@@ -64,3 +64,8 @@ Lighthouse 13.7.0、Chrome 159、localhost 靜態首頁，2026-12-18 08:19（Asi
 實體 iOS Safari／Android／Firefox、螢幕閱讀器、200% 縮放與完整人工 WCAG、遠端 CI、正式站效能均未在本次執行。沒有對外部作品重跑研究、臨床或生產資料庫測試。
 
 重跑方式與固定工具版本見 [QA_SETUP.md](QA_SETUP.md)。設定、部署與回復見 [SUPABASE_SETUP.md](SUPABASE_SETUP.md)、[EMAIL_SETUP.md](EMAIL_SETUP.md)、[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)、[MIGRATION_GUIDE.md](MIGRATION_GUIDE.md)。
+
+
+## Linux 發布檢查修正
+
+第一次 Pages CI 在內容完整性測試停止，未執行部署。原因是 Windows checkout 使用 CRLF，Linux checkout 使用 LF；以 `data/assets.json` 的 Git 基準確認兩者僅換行不同。保留原始 byte SHA-256，另從不可變的 `62592aa` Git blob 增補 UTF-8 文字的 LF SHA-256；圖片與 PDF 仍嚴格比對 bytes。測試保留，不略過或刪除，並以乾淨 Git archive checkout 重跑驗證。

@@ -17,9 +17,16 @@ def main():
     for directory in ['data', 'content', 'templates', 'static', 'asset', '.github']:
         for path in sorted((ROOT / directory).rglob('*')):
             if path.is_file():
+                raw=path.read_bytes()
                 files[path.relative_to(ROOT).as_posix()] = {
                     'bytes': path.stat().st_size,
-                    'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+                    'sha256': hashlib.sha256(raw).hexdigest()}
+                try:
+                    raw.decode('utf-8')
+                except UnicodeDecodeError:
+                    pass  # Binary assets always retain strict byte hashes.
+                else:
+                    files[path.relative_to(ROOT).as_posix()]['text_lf_sha256']=hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()
     routes = sorted({r.rule for r in app.url_map.iter_rules()
                      if '<' not in r.rule and r.rule != '/static/<path:filename>'})
     routes += ['/projects/' + p['id'] + '/' for p in public_projects()]

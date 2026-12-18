@@ -37,7 +37,12 @@ class V2Tests(unittest.TestCase):
         baseline=json.loads((cms.ROOT/'reports/v2-baseline.json').read_text(encoding='utf-8'))
         for path,record in baseline['files'].items():
             if path.startswith(('data/','asset/','static/images/','static/files/','content/')):
-                self.assertEqual(hashlib.sha256((cms.ROOT/path).read_bytes()).hexdigest(),record['sha256'],path)
+                raw=(cms.ROOT/path).read_bytes()
+                expected=record['sha256']
+                if 'text_lf_sha256' in record:
+                    raw=raw.replace(b'\r\n',b'\n')
+                    expected=record['text_lf_sha256']
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),expected,path)
 
     def test_public_search_excludes_private_future_and_unlisted(self):
         original=json.loads((cms.ROOT/'data/v2_content.json').read_text(encoding='utf-8'))
