@@ -2,5 +2,10 @@
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+node_modules/
 tmp/
 _site/

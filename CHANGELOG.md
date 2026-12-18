@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0 — 2026-12-18 · Larina Portfolio V2（開發分支）
+
+### 資料庫與安全後端階段
+
+- 新增版本化 Supabase Migration、共用雙語內容、獨立發布／閱讀權限、管理員角色與強制 MFA。
+- 私人構想、收件、密碼雜湊、修訂與稽核隔離；私人 Storage 與短效附件。
+- 五個 Edge Functions：聯絡驗證／限流／冪等、密碼文章、管理員回覆、Actions 重建與選擇性彙總分析。
+- 冪等匯入 43 筆既有／明示構想內容、11 個首頁區塊、4 筆原公告，原始資料與素材未覆寫。
+- 驗證：15 項實際隔離 PostgreSQL／pgcrypto 檢查、12 項 Edge HTTP 契約、TypeScript strict 通過。
+- 尚無專用 Supabase 與寄件服務，未執行雲端 Migration、真實登入或郵件投遞。
+
 ## 2.0.0 — 2026-12-09
 
 ### Added

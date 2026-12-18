@@ -1,0 +1,22 @@
+project_id = "larina-portfolio"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seeds/portfolio.sql"]
+
+[auth]
+enable_signup = false
+site_url = "https://larinastudy01-lab.github.io/larina_portfolio"
+additional_redirect_urls = ["http://127.0.0.1:5070/larina_portfolio/admin/"]
+
+# Each function validates its caller itself. Modern publishable keys are not JWTs.
+[functions.contact]
+verify_jwt = false
+[functions.article-access]
+verify_jwt = false
+[functions.mail-reply]
+verify_jwt = false
+[functions.publish-site]
+verify_jwt = false
+[functions.analytics]
+verify_jwt = false
