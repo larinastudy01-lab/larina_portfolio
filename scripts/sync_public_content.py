@@ -10,7 +10,12 @@ import cms
 
 def main():
     config=cms.public_config()
+    target=Path(os.environ.get('PORTFOLIO_CMS_SNAPSHOT') or 'tmp/public-cms.json')
+    resolved=target.resolve()
+    if not resolved.is_relative_to(cms.ROOT.resolve()):raise ValueError('Snapshot must remain in the repository workspace')
+    resolved.parent.mkdir(parents=True,exist_ok=True)
     if not config['url'] and not config['key']:
+        resolved.write_text('{}\n',encoding='utf-8')
         print('Supabase not configured; retaining approved repository content.')
         return
     if not config['configured'] or not config['key'].startswith('sb_publishable_'):
@@ -30,10 +35,6 @@ def main():
     snapshot={'format':'larina-public-v2','content':records}
     for table in ['home_sections','profiles','site_settings','announcements']:
         snapshot[table]=rows(table)
-    target=Path(os.environ.get('PORTFOLIO_CMS_SNAPSHOT','tmp/public-cms.json'))
-    resolved=target.resolve()
-    if not resolved.is_relative_to(cms.ROOT.resolve()):raise ValueError('Snapshot must remain in the repository workspace')
-    resolved.parent.mkdir(parents=True,exist_ok=True)
     resolved.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'Saved {len(records)} anonymous public records to {target}. No private tables were queried.')
 

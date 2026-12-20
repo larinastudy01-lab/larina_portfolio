@@ -1,0 +1,13 @@
+{
+  "version": "8.0",
+  "configured": false,
+  "dialogText": "管理者登入 Little Journal Studio\n關閉",
+  "dialogInputs": 0,
+  "dialogLinks": [
+    {
+      "text": "管理者登入 Little Journal Studio",
+      "href": "#studio"
+    }
+  ],
+  "errors": []
+}

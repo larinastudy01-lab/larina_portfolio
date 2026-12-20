@@ -7,12 +7,15 @@ import unittest
 from unittest.mock import patch
 from app import app
 import universe
+import cms
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 class V8Tests(unittest.TestCase):
     def setUp(self):
+        config=patch.object(cms,'public_file_config',return_value={'url':'','publishableKey':''})
+        config.start();self.addCleanup(config.stop)
         (ROOT / 'tmp').mkdir(exist_ok=True)
         env = patch.dict('os.environ', {'SUPABASE_URL': '', 'SUPABASE_PUBLISHABLE_KEY': '', 'PORTFOLIO_CMS_SNAPSHOT': ''})
         env.start()

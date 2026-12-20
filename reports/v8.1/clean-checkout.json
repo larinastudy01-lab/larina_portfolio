@@ -1,0 +1,52 @@
+{
+  "source": "git staged tree archive; no ignored local dependencies or settings",
+  "checks": [
+    {
+      "command": "python scripts/sync_public_content.py",
+      "scenario": "clean checkout; public config blank; same environment as CI",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python verify.py",
+      "scenario": "clean checkout; public config blank; same environment as CI",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "scenario": "clean checkout; public config blank; same environment as CI",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python translation_audit.py",
+      "scenario": "clean checkout; public config blank; same environment as CI",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python build_pages.py --base-url https://larinastudy01-lab.github.io/larina_portfolio",
+      "scenario": "clean checkout; public config blank; same environment as CI",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "scenario": "only the two JSON values filled with fixtures; unit/static checks; no hosted connection",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python build_pages.py --base-url https://larinastudy01-lab.github.io/larina_portfolio",
+      "scenario": "only the two JSON values filled with fixtures; unit/static checks; no hosted connection",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "inspect configured static export",
+      "scenario": "configured build contains no offline article bodies",
+      "status": "PASS"
+    }
+  ]
+}

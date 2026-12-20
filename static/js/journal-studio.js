@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const J=Journal,{cms,B,$,el}=J, host=$('#journalStudio');
-  let entered=false,dirty=false,autosave=null,editorEpoch=0,quillPromise=null,activeEditor=null,panel,currentPanel='dashboard',pendingFactor=null;
+  let entered=false,dirty=false,autosave=null,editorEpoch=0,quillPromise=null,activeEditor=null,panel,currentPanel='dashboard';
   const labels={dashboard:'Dashboard 管理總覽',all:'All Articles 所有文章',new:'New Article 新增文章',drafts:'Drafts 草稿',private:'Private 私人文章',categories:'Categories 分類管理',tags:'Tags 標籤管理',media:'Media Library 媒體庫',settings:'Settings 設定'};
   const publicState=r=>r.status==='published'&&r.visibility==='public';
   const state=r=>publicState(r)?'Published 已公開':r.status==='draft'?'Draft 草稿':'Private 私人';
@@ -22,19 +22,37 @@
     host.replaceChildren();const top=el('header');top.className='journal-studio-title';const name=el('div');name.append(el('h1','Little Journal Studio'),el('p','A quiet place for curious thoughts.'));top.append(name);const back=el('a','← 回到文章');back.href='#journal';back.className='small-action';top.append(back);if(entered)top.append(button('登出',async()=>{if(!leave())return;const revoked=await cms.logout();locked();message(revoked?'已安全登出。':'本機登入已清除；伺服器撤銷狀態尚未確認。');}));host.append(top);const status=el('p');status.id='journalStudioStatus';status.className='js-status';status.setAttribute('role','status');host.append(status);
   }
   function locked(){
-    entered=false;clearTimeout(autosave);editorEpoch++;activeEditor=null;dirty=false;pendingFactor=null;document.querySelectorAll('.js-preview').forEach(d=>{d.close();d.remove();});layout();
-    const card=el('section');card.className='js-login';card.append(el('h2','管理者登入'),el('p',cms.configured?'使用已授權的管理者帳號；不開放訪客註冊。':'尚未連接 Supabase。完成後端設定後才能登入、儲存與發布。'));
-    const form=el('form'),email=field('電子郵件','email','','email'),password=field('密碼','password','','password'),code=field('驗證器六位代碼','totp');email.input.required=true;email.input.autocomplete='username';password.input.required=true;password.input.autocomplete='current-password';code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.wrap.hidden=true;
-    const submit=el('button','登入');submit.type='submit';submit.className='small-action solid';submit.disabled=!cms.configured;form.append(email.wrap,password.wrap,code.wrap,submit);
-    form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{if(!cms.configured)throw Error('尚未連接 Supabase。');if(pendingFactor){await cms.completeMFA(pendingFactor,code.input.value);}else{const result=await cms.signIn(email.input.value,password.input.value);password.input.value='';if(result.factorId){pendingFactor=result.factorId;email.input.disabled=true;password.wrap.hidden=true;password.input.required=false;code.wrap.hidden=false;code.input.required=true;code.input.focus();message('請輸入驗證器代碼。');return;}}await enter();}catch(e){message(e.message,true);}finally{submit.disabled=!cms.configured;}};
-    card.append(form,button('忘記密碼',()=>recovery(email.input.value)),button('匯出舊版本機資料',exportLocal));host.append(card);
+    entered=false;clearTimeout(autosave);editorEpoch++;activeEditor=null;dirty=false;document.querySelectorAll('.js-preview').forEach(d=>{d.close();d.remove();});layout();
+    host.append(loginCard(()=>enter(),message));
     message(cms.configured?'請登入管理者帳號。':'尚未連線：登入及發布功能未啟用。');
   }
+  function loginCard(onSuccess,report=()=>{}){
+    let factor=null;
+    const card=el('section');card.className='js-login';card.append(el('h2','管理者登入'),el('p',cms.configured?'使用已授權的管理者帳號；不開放訪客註冊。':cms.config.error+' 完成設定前不能登入、儲存或發布。'));
+    const status=el('p');status.className='js-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.hidden=true;
+    const tell=(text,error=false)=>{status.textContent=text;status.hidden=!text;status.classList.toggle('error',error);report(text,error);};
+    const form=el('form'),email=field('電子郵件','email','','email'),password=field('密碼','password','','password'),code=field('驗證器六位代碼','totp');email.input.required=true;email.input.autocomplete='username';password.input.required=true;password.input.autocomplete='current-password';code.input.inputMode='numeric';code.input.pattern='[0-9]{6}';code.wrap.hidden=true;
+    const toggle=button('顯示密碼',()=>{const visible=password.input.type==='password';password.input.type=visible?'text':'password';toggle.textContent=visible?'隱藏密碼':'顯示密碼';toggle.setAttribute('aria-pressed',String(visible));});toggle.setAttribute('aria-pressed','false');
+    const submit=el('button','登入');submit.type='submit';submit.className='small-action solid';submit.disabled=!cms.configured;form.append(email.wrap,password.wrap,toggle,code.wrap,submit);
+    form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;submit.textContent='登入中…';tell('正在驗證帳號與管理權限…');try{if(!cms.configured)throw Error(cms.config.error);if(factor){await cms.completeMFA(factor,code.input.value);}else{const result=await cms.signIn(email.input.value,password.input.value);password.input.value='';if(result.factorId){factor=result.factorId;email.input.disabled=true;password.wrap.hidden=true;toggle.hidden=true;password.input.required=false;code.wrap.hidden=false;code.input.required=true;code.input.focus();tell('請輸入驗證器代碼。');return;}}await onSuccess();}catch(e){tell(e.message,true);}finally{submit.disabled=!cms.configured;submit.textContent='登入';}};
+    const forgot=button('忘記密碼',()=>{});forgot.disabled=!cms.configured;forgot.onclick=()=>{try{recovery(email.input.value);}catch(e){tell(e.message,true);}};
+    card.append(form,forgot,button('重新載入設定',()=>location.reload()),button('匯出舊版本機資料',exportLocal),status);
+    return card;
+  }
+  document.addEventListener('journal-login-request',()=>{
+    const d=$('#studioLoginDialog'),body=d.querySelector('[data-login-content]');
+    body.replaceChildren(loginCard(async()=>{
+      if(entered&&dirty&&activeEditor){await cms.validate();const saved=await activeEditor.saveWorking();d.close();message(saved?'已重新登入並儲存編輯草稿；公開版本尚未變更。':'已重新登入，內容仍保留。請填妥標題與有效 Slug 後儲存。');return;}
+      await enter();d.close();location.hash='#studio';
+    }));
+  });
   function dialog(title){const d=el('dialog');d.className='js-preview';const close=button('關閉',()=>d.close());const body=el('div');d.append(close,el('h2',title),body);document.body.append(d);const focus=document.activeElement;d.addEventListener('close',()=>{d.remove();if(focus?.isConnected)focus.focus();});d.showModal();return {d,body};}
   function recovery(initial){
     if(!cms.configured)throw Error('尚未連接 Supabase，不能寄送重設信。');
     const {body}=dialog('重設密碼'),email=field('電子郵件','recovery-email',initial,'email'),code=field('郵件中的驗證碼','recovery-code'),pw=field('新密碼（至少 12 字元）','new-password','','password');pw.input.autocomplete='new-password';pw.input.minLength=12;
-    const status=el('p');status.setAttribute('role','status');body.append(el('p','申請後，輸入重設信中的驗證碼。'),email.wrap,button('寄送重設信',async()=>{await cms.recover(email.input.value);status.textContent='若帳號存在且可重設，系統會寄送重設信。請檢查收件匣。';}),code.wrap,pw.wrap,button('確認更新密碼',async()=>{if(pw.input.value.length<12)throw Error('密碼至少需要 12 字元。');await cms.verifyRecovery(email.input.value,code.input.value,pw.input.value);pw.input.value='';status.textContent='密碼已更新，請關閉視窗後重新登入。';}),status);
+    const status=el('p');status.setAttribute('role','status');
+    function action(label,fn){const b=button(label,()=>{});b.onclick=async()=>{b.disabled=true;status.textContent='正在處理…';try{await fn();}catch(e){status.textContent=e.message;}finally{b.disabled=false;}};return b;}
+    body.append(el('p','申請後，輸入重設信中的驗證碼。'),email.wrap,action('寄送重設信',async()=>{await cms.recover(email.input.value);status.textContent='若帳號存在且可重設，系統會寄送重設信。請檢查收件匣；此提示不代表郵件已送達。';}),code.wrap,pw.wrap,action('確認更新密碼',async()=>{if(pw.input.value.length<12)throw Error('密碼至少需要 12 字元。');await cms.verifyRecovery(email.input.value,code.input.value,pw.input.value);pw.input.value='';status.textContent='密碼已更新，請關閉視窗後重新登入。';}),status);
   }
   async function enter(){await cms.validate();entered=true;layout();const layoutBox=el('div');layoutBox.className='js-layout';const nav=el('nav');nav.className='js-nav';nav.setAttribute('aria-label','文章工作室');Object.entries(labels).forEach(([key,label])=>{const b=button(label,()=>show(key));b.dataset.jsPanel=key;nav.append(b);});panel=el('section');panel.className='js-panel';layoutBox.append(nav,panel);host.append(layoutBox);await show('dashboard');message('已登入；資料由 Supabase 儲存。');}
   async function show(key){
@@ -163,9 +181,9 @@
     const {body,d}=dialog('匯入預覽');body.append(el('p',incoming.length+' 篇來源文章；'+unique.length+' 篇新文章；重複 ID／Slug 將跳過。'),el('p','預設匯入為私人草稿。請先確認內容，再逐篇發布。'));
     unique.forEach(r=>body.append(el('p',J.title(r)+' · 原狀態：'+state(r))));const keep=field('保留來源公開狀態（會公開原本已發布的文章）','keep-status',false,'checkbox');keep.input.checked=false;body.append(keep.wrap,button('確認匯入',async()=>{if(keep.input.checked&&!confirm('確認保留原本的公開狀態？私人及草稿仍不會公開。'))return;let n=0;for(const sourceRow of unique){const row={...sourceRow,kind:'article'};if(!keep.input.checked){row.status='draft';row.visibility='private';}else if(!publicState(row)){row.visibility='private';}if(row.status==='published'&&!row.published_at)row.published_at=new Date().toISOString();const mediaIds=row.data?.media_ids||[];if(mediaIds.length){const available=await cms.rows('journal_media','id=in.('+mediaIds.join(',')+')&select=id',true);if(available.length!==mediaIds.length)throw Error('缺少來源圖片，請先在同一專案還原媒體或重新上傳。已完成 '+n+' 篇，重跑會跳過重複項目。');}await cms.mutate('content_items','POST',row);n++;}d.close();message('已匯入 '+n+' 篇文章；重複與舊資料未覆寫。');},true));
   }
-  document.addEventListener('cms-session-expired',()=>{if(entered)locked();});
+  document.addEventListener('cms-session-expired',()=>{if(!entered)return;if(dirty&&activeEditor){clearTimeout(autosave);message('登入已到期，未儲存內容仍保留。可先匯出目前內容，或由頁尾入口重新登入後儲存。',true);return;}locked();});
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
   document.addEventListener('universe-route',()=>{if(location.hash!=='#studio'&&dirty){if(!leave())location.hash='#studio';}if(location.hash==='#studio'&&!entered)start();});
-  let starting=false;async function start(){if(starting)return;starting=true;try{if(cms.configured&&cms.hasSession())await enter();else locked();}catch(e){locked();message(e.message,true);}finally{starting=false;}}
+  let starting=false;async function start(){if(starting)return;starting=true;try{if(cms.configured&&cms.hasSession())await enter();else locked();}catch(e){await cms.logout();locked();message(e.message,true);}finally{starting=false;}}
   if(location.hash==='#studio')start();
 })();

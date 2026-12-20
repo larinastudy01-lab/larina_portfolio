@@ -1,0 +1,2 @@
+[]
+PASS: translation coverage for 1069 rendered strings; 1408 bilingual entries.

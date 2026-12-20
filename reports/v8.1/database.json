@@ -1,0 +1,25 @@
+{
+  "environment": "isolated PostgreSQL WASM; not hosted Supabase",
+  "checks": [
+    {
+      "name": "Complete SQL Editor bundle executes atomically and seeds three articles",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeating entire bundle preserves edited text, private state and unique slugs",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous direct API role cannot read draft, revisions, working copies or setup ledger",
+      "status": "PASS"
+    },
+    {
+      "name": "Private storage bucket and RLS exist after repeated bundle",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing unrelated schema is rejected without modifying existing data",
+      "status": "PASS"
+    }
+  ]
+}

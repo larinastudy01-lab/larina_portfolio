@@ -69,10 +69,10 @@
       if(ticket!==generation)return;
       const hasMore=batch.length>12;rows=reset?batch.slice(0,12):[...rows,...batch.slice(0,12)];
       list.replaceChildren(...rows.map(card));if(!rows.length)list.append(el('p','暫無符合條件的公開文章。'));
-      $('#journalResult').textContent=count+' 篇文章'+(rows.length<count?' · 已載入 '+rows.length:'');
+      $('#journalResult').textContent=count+' 篇文章'+(rows.length<count?' · 已載入 '+rows.length:'')+(cms.configured?'':' · 尚未設定資料庫，顯示既有公開文章');
       $('#journalMore').hidden=!hasMore;
       hydrate(list);
-    }catch(e){if(ticket!==generation)return;list.replaceChildren(el('p',e.message));$('#journalResult').textContent='文章未能載入，請稍後重試。';$('#journalMore').hidden=true;}
+    }catch(e){if(ticket!==generation)return;list.replaceChildren(el('p',e.message));const retry=el('button','重新載入文章');retry.type='button';retry.className='small-action';retry.onclick=()=>refresh();list.append(retry);$('#journalResult').textContent='文章未能載入，請稍後重試。';$('#journalMore').hidden=true;}
   }
   async function article(slug){
     const ticket=++generation, target=$('#articleReader');target.replaceChildren(el('p','正在讀取文章…'));current=null;
@@ -93,7 +93,7 @@
       const related=target.querySelector('.journal-related');
       const at=others.findIndex(x=>x.slug===slug);for(const [label,row] of [['上一篇',others[at-1]],['下一篇',others[at+1]]])if(row){const a=el('a',label+'：'+title(row));a.href='#journal/'+row.slug;related.append(a);}
       others.filter(x=>x.slug!==slug&&x.category===r.category).slice(0,3).forEach(x=>{const a=el('a','相關閱讀：'+title(x));a.href='#journal/'+x.slug;related.append(a);});
-    }catch(e){if(ticket===generation){target.replaceChildren(el('h1','文章無法讀取'),el('p',e.message));const back=el('a','返回 Little Journal');back.href='#journal';target.append(back);}}
+    }catch(e){if(ticket===generation){target.replaceChildren(el('h1','文章無法讀取'),el('p',e.message));const back=el('a','返回 Little Journal');back.href='#journal';const retry=el('button','重試讀取文章');retry.type='button';retry.className='small-action';retry.onclick=()=>article(slug);target.append(back,retry);}}
   }
   function renderReader(r,target,preview=false){
     const back=el('a',preview?'關閉預覽':'← 返回 Little Journal');back.href='#journal';back.className='small-action';if(preview)back.addEventListener('click',e=>{e.preventDefault();target.closest('dialog').close();});
@@ -118,7 +118,6 @@
   window.addEventListener('scroll',()=>{if(!progress.hidden){const h=document.documentElement.scrollHeight-innerHeight;progress.value=h>0?Math.min(100,scrollY/h*100):100;}},{passive:true});
   function route(){generation++;const hash=location.hash;progress.hidden=!hash.startsWith('#journal/');if(hash.startsWith('#journal/'))article(decodeURIComponent(hash.slice(9)));else if(hash==='#journal'){taxonomyAt=0;refresh();}}
   document.addEventListener('universe-route',route);
-  document.querySelector('#studioOpen').onclick=()=>{const dialog=el('dialog');dialog.className='studio-entry-dialog';const a=el('a','管理者登入 Little Journal Studio');a.href='#studio';a.onclick=()=>dialog.close();const b=el('button','關閉');b.type='button';b.onclick=()=>dialog.close();dialog.append(a,b);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();};
   window.Journal={cms,B,$,el,categories,path,safeHTML,htmlString,bodyHTML,mediaURL,hydrate,renderReader,minutes,date,share,title};
   window.LarinaJournal={refresh};
   let searchTicket=0,searchTimer;

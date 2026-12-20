@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "name": "Footer shows actual fields and missing configuration; login remains disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Password visibility, Escape, focus return and sensitive-field clearing",
+      "status": "PASS"
+    },
+    {
+      "name": "375px login dialog fits and remains operable",
+      "status": "PASS"
+    },
+    {
+      "name": "390px login dialog fits and remains operable",
+      "status": "PASS"
+    },
+    {
+      "name": "768px login dialog fits and remains operable",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px login dialog fits and remains operable",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px login dialog fits and remains operable",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px login dialog fits and remains operable",
+      "status": "PASS"
+    },
+    {
+      "name": "Blocked workspace script still leaves a visible recovery dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "Malformed config reports its cause instead of crashing login",
+      "status": "PASS"
+    },
+    {
+      "name": "Wrong password displays a retryable error within the actual dialog (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Non-admin account is denied and its session cleared (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Network failure preserves the login form for retry (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Password recovery errors and accepted request stay in recovery dialog (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Authorized login validates server role then opens real workspace flow (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Reload restores project-scoped session using Auth and role checks (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Expired token uses one shared refresh for concurrent requests (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Configured database failure never fetches offline articles; explicit retry works (HTTP fixture)",
+      "status": "PASS"
+    },
+    {
+      "name": "Logout clears session and management UI (HTTP fixture)",
+      "status": "PASS"
+    }
+  ],
+  "normalPageErrors": [],
+  "cloud": "BLOCKED: user has not created a Supabase project; all configured scenarios use isolated HTTP fixtures"
+}

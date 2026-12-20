@@ -1,4 +1,4 @@
-# Larina’s Little Universe · V8.0 Journal Studio
+# Larina’s Little Universe · V8.1 Database Integration
 
 以本人提供的 V7.3 Carousel HTML 整合正式作品集，保留奶油白與粉彩品牌、六個獨立 Hash 分頁、作品詳情、互動遊戲、投影片輪播、工作經驗與聯絡預覽。桌面預設小魚游標，已移除游標切換開關；獨立動畫開關仍保留。
 
@@ -6,7 +6,7 @@
 
 Little Journal 新增獨立閱讀頁與文章工作室，採 Quill 富文字、Supabase Auth／PostgreSQL／RLS／Storage。自動儲存獨立的雲端編輯草稿，公開版本須手動確認發布；不需每篇重建網站。三篇原文完整保留，含 V7.3 摘要、舊 Repository 的較長正文、原日期、標籤與參考資料。
 
-**目前未提供專用 Supabase 設定，工作室顯示尚未連線。** 公開文章仍可閱讀，登入、雲端寫入、上傳與發布待設定後啟用；沒有模擬成功或把 LocalStorage 當正式資料庫。實際部署與驗證紀錄見[遷移報告](docs/V8.0_MIGRATION_REPORT.md)。
+**目前未提供專用 Supabase 設定，工作室顯示尚未連線。** 公開文章仍可閱讀，登入、雲端寫入、上傳與發布待設定後啟用；沒有模擬成功或把 LocalStorage 當正式資料庫。實際部署與驗證紀錄見[V8.1 串接報告](docs/V8.1_DATABASE_INTEGRATION_REPORT.md)。
 
 ## 本機執行
 
@@ -17,7 +17,7 @@ Python 3.11 以上；正式建置不需 Node／npm。
 .\.venv\Scripts\python.exe app.py
 ```
 
-開啟 `http://127.0.0.1:5000/home/`，文章為 `/home/#journal`，後台為 `/home/#studio`。Footer 右側「···」提供管理者登入入口。原 V2 管理模組保留於 `/admin/`，供既有進階帳號／MFA 操作。
+開啟 `http://127.0.0.1:5000/home/`，文章為 `/home/#journal`，後台為 `/home/#studio`。Footer 右側「···」直接開啟完整登入表單，包含顯示密碼、錯誤提示及重試；元件載入失敗亦保留明確備援。原 V2 管理模組保留於 `/admin/`，供既有進階帳號／MFA 操作。
 
 靜態匯出與 Pages 子路徑預覽：
 
@@ -30,9 +30,9 @@ Python 3.11 以上；正式建置不需 Node／npm。
 
 ## 編輯與後端
 
-先讀[工作室指南](docs/JOURNAL_STUDIO_GUIDE.md)與[Supabase 設定](docs/SUPABASE_SETUP.md)。新專用資料庫依序執行四份 Migration，先執行 `journal_v8.sql` 再執行舊 `portfolio.sql` Seed。Seed 不覆寫既有 ID／Slug；角色只能從受保護的 `admin_roles` 授權，不開放訪客註冊。
+先讀[工作室指南](docs/JOURNAL_STUDIO_GUIDE.md)與[Supabase 設定](docs/SUPABASE_SETUP.md)。新專用資料庫可直接貼上完整 [SQL Editor 安裝檔](supabase/journal_studio_setup.sql)，整份可重跑；保留原四份 Migration，沒有另建重複系統。Seed 不覆寫既有 ID／Slug；角色只能從受保護的 `admin_roles` 授權，不開放訪客註冊。
 
-設定 GitHub Actions Variable `SUPABASE_URL` 與 Secret `SUPABASE_PUBLISHABLE_KEY` 後重建一次。前端只接受 `sb_publishable_...`，不得放入 Service Role／Secret Key。
+只需在 [唯一公開設定檔](static/config/supabase.json) 填入 `url` 與 `publishableKey`，提交後原 Pages workflow 自動重建。資料庫及管理帳號須先依教學建立。前端只接受 `sb_publishable_...`，不得放入 Service Role／Secret Key。
 
 新圖片儲存於 private 的 `journal-media`；文章以穩定媒體 ID 引用。只有已公開文章的圖片可簽發短效讀取連結，下架後不再簽發，舊連結最多仍有效 5 分鐘。私人與草稿正文、圖片、修訂與工作草稿不對一般訪客開放。
 

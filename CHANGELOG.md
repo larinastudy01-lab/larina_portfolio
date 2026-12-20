@@ -1,5 +1,14 @@
 # Changelog
 
+## V8.1 — Database Integration（2026-12-20）
+
+- 修正 Footer 中介視窗沒有登入欄位，改為共用真實 Auth 表單，加入顯示密碼、Loading、明確錯誤、重試與元件失敗備援。
+- 以 `static/config/supabase.json` 集中兩項公開設定，原 Pages workflow 支援由設定檔自動建置，Client 只初始化一次。
+- 強化專案分開的 Session、Token 更新、未授權處理、密碼重設錯誤與登入到期時未儲存內容保留。
+- 產生可直接貼入 SQL Editor 的完整交易式安裝檔，沿用四份 Migration、RLS、私人媒體與三篇原文；可重跑且不覆寫已修改文章。
+- 公開資料載入失敗提供重試，正式連線後不回退至可能已下架的離線文章。
+- 更新繁體中文逐步設定及測試紀錄。本人尚未建立專案，真實雲端驗收維持 BLOCKED。
+
 ## V8.0 — Journal Studio（2026-12-20）
 
 - 以 V7.3 Carousel 原稿更新正式 `/home/`，保留六頁 Hash 導覽、13 件新版作品詳情、工作經驗、生活興趣、互動展示與輪播。

@@ -55,7 +55,7 @@ def verify():
             assert read_data('publications')[0]['status'] == 'Invitation to submit an extended paper'
         entrance = client.get('/welcome/').get_data(as_text=True)
         assert 'id="intro-enter"' in entrance and 'href="/home/"' in entrance
-        assert 'name="portfolio-version" content="8.0"' in client.get('/').get_data(as_text=True), 'Root must open V8 without a forced intro'
+        assert 'name="portfolio-version" content="8.1"' in client.get('/').get_data(as_text=True), 'Root must open V8 without a forced intro'
         assert 'id="top"' in client.get('/home').get_data(as_text=True)
         avatar = client.get('/asset/icon.webp')
         assert avatar.mimetype == 'image/png' and avatar.data.startswith(b'\x89PNG\r\n\x1a\n')

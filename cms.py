@@ -131,12 +131,28 @@ def render_blocks(blocks):
     return Markup('\n'.join(html))
 
 
+def public_file_config():
+    return json.loads((ROOT / 'static/config/supabase.json').read_text(encoding='utf-8'))
+
+
 def public_config():
-    url = os.environ.get('SUPABASE_URL', '').rstrip('/')
-    key = os.environ.get('SUPABASE_PUBLISHABLE_KEY', '')
+    # This is the one editable public configuration file. Environment inputs are
+    # retained for existing deployments only when both file fields are blank.
+    public = public_file_config()
+    if not isinstance(public, dict):
+        raise ValueError('Supabase public configuration must be an object')
+    url, key = public.get('url', ''), public.get('publishableKey', '')
+    if not isinstance(url, str) or not isinstance(key, str):
+        raise ValueError('Supabase URL and Publishable Key must be strings')
+    if not url.strip() and not key.strip():
+        url = os.environ.get('SUPABASE_URL', '')
+        key = os.environ.get('SUPABASE_PUBLISHABLE_KEY', '')
+    url, key = url.strip().rstrip('/'), key.strip()
     if url and (not url.startswith('https://') or not re.fullmatch(r'https://[a-z0-9-]+\.supabase\.co', url)):
         raise ValueError('SUPABASE_URL must identify the dedicated HTTPS Supabase project')
     if key and not key.startswith('sb_publishable_'):
         # Legacy JWT keys can encode a service role. Accept modern publishable keys only.
         raise ValueError('Use a modern sb_publishable_ key; never a secret/service key')
-    return {'url': url, 'key': key, 'configured': bool(url and key), 'analytics': False}
+    missing = [name for name, value in [('Project URL', url), ('Publishable Key', key)] if not value]
+    return {'url': url, 'key': key, 'configured': bool(url and key), 'analytics': False,
+            'error': '尚未設定 ' + '、'.join(missing) + '。請完成 Supabase 設定。' if missing else ''}

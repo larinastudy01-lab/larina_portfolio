@@ -10,6 +10,8 @@ from app import app
 
 class V2Tests(unittest.TestCase):
     def setUp(self):
+        config=patch.object(cms,'public_file_config',return_value={'url':'','publishableKey':''})
+        config.start();self.addCleanup(config.stop)
         env=patch.dict('os.environ',{'PORTFOLIO_CMS_SNAPSHOT':'','SUPABASE_URL':'','SUPABASE_PUBLISHABLE_KEY':''})
         env.start();self.addCleanup(env.stop)
 

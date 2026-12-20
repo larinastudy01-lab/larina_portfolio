@@ -1,0 +1,3 @@
+Exported 44 pages and custom 404 to C:\03_個人網頁\larina_portfolio\tmp\v81-clean-21uwne44\_site
+Verified 91 local page, image, stylesheet, script, and data URLs
+Site URL: https://larinastudy01-lab.github.io/larina_portfolio/

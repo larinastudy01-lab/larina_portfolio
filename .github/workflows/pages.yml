@@ -18,7 +18,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-      PORTFOLIO_CMS_SNAPSHOT: ${{ vars.SUPABASE_URL != '' && 'tmp/public-cms.json' || '' }}
+      PORTFOLIO_CMS_SNAPSHOT: tmp/public-cms.json
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

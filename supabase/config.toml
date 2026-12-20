@@ -6,8 +6,8 @@ sql_paths = ["./seeds/journal_v8.sql", "./seeds/portfolio.sql"]
 
 [auth]
 enable_signup = false
-site_url = "https://larinastudy01-lab.github.io/larina_portfolio"
-additional_redirect_urls = ["http://127.0.0.1:5070/larina_portfolio/admin/"]
+site_url = "https://larinastudy01-lab.github.io/larina_portfolio/home/"
+additional_redirect_urls = ["https://larinastudy01-lab.github.io/larina_portfolio/home/", "https://larinastudy01-lab.github.io/larina_portfolio/admin/", "http://127.0.0.1:5070/larina_portfolio/admin/", "http://127.0.0.1:5073/larina_portfolio/home/"]
 
 # Each function validates its caller itself. Modern publishable keys are not JWTs.
 [functions.contact]

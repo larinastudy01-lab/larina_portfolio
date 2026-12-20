@@ -1,0 +1,41 @@
+{
+  "environment": "isolated PostgreSQL WASM; not hosted Supabase",
+  "checks": [
+    {
+      "name": "All four migrations and V8-first seed execute; repeat seed preserves data",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous cannot read draft, working copy, private taxonomy or image",
+      "status": "PASS"
+    },
+    {
+      "name": "Normal authenticated user cannot write Journal or elevate role",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin editing copy does not mutate live article; metadata RPC excludes body",
+      "status": "PASS"
+    },
+    {
+      "name": "Publishing exposes only referenced media; withdrawal revokes new reads",
+      "status": "PASS"
+    },
+    {
+      "name": "Referenced media cannot be deleted even by admin",
+      "status": "PASS"
+    },
+    {
+      "name": "Taxonomy replacement is atomic across articles and editing copies",
+      "status": "PASS"
+    },
+    {
+      "name": "Unique slug and optimistic updated_at prevent silent overwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "Unused media can be deleted; bucket stays private with MIME/size limits",
+      "status": "PASS"
+    }
+  ]
+}
