@@ -1,0 +1,102 @@
+{
+  "project_url": "https://vdqqeppajiaguxqsluxe.supabase.co",
+  "checked_at_utc": "2026-12-20T15:19:42.626792+00:00",
+  "access": "publishable key; anonymous, read-only API requests",
+  "checks": [
+    {
+      "name": "Auth endpoint accepts the supplied public key",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Auth reachable"
+    },
+    {
+      "name": "Public signup disabled",
+      "status": "BLOCKED",
+      "http_status": 200,
+      "detail": "Dashboard: Authentication > disable public signups"
+    },
+    {
+      "name": "Journal metadata RPC installed",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "code": "PGRST202",
+        "message": "Could not find the function public.journal_list(p_category, p_offset, p_query, p_tag) in the schema cache"
+      }
+    },
+    {
+      "name": "Three original articles migrated without changing source fields",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "code": "PGRST205",
+        "message": "Could not find the table 'public.content_items' in the schema cache"
+      }
+    },
+    {
+      "name": "Journal media schema installed",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "code": "PGRST205",
+        "message": "Could not find the table 'public.journal_media' in the schema cache"
+      }
+    },
+    {
+      "name": "Anonymous cannot read drafts",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
+        "code": "PGRST205"
+      }
+    },
+    {
+      "name": "Anonymous cannot read private articles",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
+        "code": "PGRST205"
+      }
+    },
+    {
+      "name": "Anonymous cannot read working copies",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
+        "code": "PGRST205"
+      }
+    },
+    {
+      "name": "Anonymous cannot read revisions",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
+        "code": "PGRST205"
+      }
+    },
+    {
+      "name": "Anonymous cannot read administrator roles",
+      "status": "BLOCKED",
+      "http_status": 404,
+      "detail": {
+        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
+        "code": "PGRST205"
+      }
+    }
+  ],
+  "authenticated_tests": {
+    "status": "BLOCKED",
+    "reason": "A real administrator must be created and authorized in Dashboard; no password or private key is requested by this script",
+    "tests": [
+      "sign in/out and recovery email delivery",
+      "article create/edit/publish/withdraw/delete",
+      "private image upload/download",
+      "cross-device editing and conflicts"
+    ]
+  },
+  "ready_for_public_build": false
+}

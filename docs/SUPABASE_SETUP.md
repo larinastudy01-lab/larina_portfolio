@@ -1,6 +1,6 @@
 # V8.1｜Supabase 正式設定教學
 
-目前本人尚未建立 Larina Portfolio 專用專案。網站保留三篇公開原文，登入表單會顯示缺少設定並停用登入；沒有模擬登入、上傳或發布。以下完成資料庫與帳號後，程式連線只需填寫一份公開設定檔的兩個值。
+首次啟用需先完成專用資料庫、RLS、Storage 與管理帳號，再填寫一份公開設定檔的兩個值。未設定時網站保留三篇公開原文，登入表單會顯示缺少設定並停用登入；沒有模擬登入、上傳或發布。本人已提供專案公開設定，本次雲端實測及剩餘操作見 [正式啟用進度](SUPABASE_ACTIVATION_STATUS.md)。
 
 正式網站：<https://larinastudy01-lab.github.io/larina_portfolio/home/>。
 
@@ -157,6 +157,6 @@ Session 只保留於目前分頁的 SessionStorage，依專案 URL 分開，閒�
 | 發布／下架 | 訪客更新，不回退到離線舊文 |
 | 登出／密碼重設 | Session 清除，郵件實際收到 |
 
-真實雲端驗收目前為 **BLOCKED**，因本人尚未建立專案。隔離 PostgreSQL 與 HTTP fixture 只驗證 SQL、介面、請求及失敗處理，不等同雲端成功。完成設定並實際操作後才能改為 PASS。
+真實雲端驗收在 Schema、RLS、Storage 與管理帳號都完成前維持 **BLOCKED**，本次實測狀態見 [正式啟用進度](SUPABASE_ACTIVATION_STATUS.md)。隔離 PostgreSQL 與 HTTP fixture 只驗證 SQL、介面、請求及失敗處理，不等同雲端成功。完成設定並實際操作後才能改為 PASS。
 
 通知唯一收件者仍為 `larina.study02@gmail.com`，CC／BCC 空白；這不會自動成為管理者帳號。本次沒有修改外部通知排程，也沒有啟用聯絡表單寄送服務。

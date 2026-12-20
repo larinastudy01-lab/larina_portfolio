@@ -1,0 +1,71 @@
+{
+  "project_url": "https://vdqqeppajiaguxqsluxe.supabase.co",
+  "checks": [
+    {
+      "name": "auth settings",
+      "status": 200,
+      "result": {
+        "disable_signup": false,
+        "external": {
+          "anonymous_users": false,
+          "apple": false,
+          "azure": false,
+          "bitbucket": false,
+          "discord": false,
+          "facebook": false,
+          "snapchat": false,
+          "figma": false,
+          "fly": false,
+          "github": false,
+          "gitlab": false,
+          "google": false,
+          "keycloak": false,
+          "kakao": false,
+          "linkedin": false,
+          "linkedin_oidc": false,
+          "notion": false,
+          "spotify": false,
+          "slack": false,
+          "slack_oidc": false,
+          "workos": false,
+          "twitch": false,
+          "twitter": false,
+          "email": true,
+          "phone": false,
+          "zoom": false
+        },
+        "mailer_autoconfirm": false
+      }
+    },
+    {
+      "name": "journal metadata RPC",
+      "status": 404,
+      "result": {
+        "code": "PGRST202",
+        "details": "Searched for the function public.journal_list with parameters p_category, p_offset, p_query, p_tag or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.",
+        "hint": null,
+        "message": "Could not find the function public.journal_list(p_category, p_offset, p_query, p_tag) in the schema cache"
+      }
+    },
+    {
+      "name": "public article metadata",
+      "status": 404,
+      "result": {
+        "code": "PGRST205",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the table 'public.content_items' in the schema cache"
+      }
+    },
+    {
+      "name": "journal media metadata",
+      "status": 404,
+      "result": {
+        "code": "PGRST205",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the table 'public.journal_media' in the schema cache"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "python_tests": {
+    "status": "PASS",
+    "count": 24
+  },
+  "static_export": {
+    "status": "PASS",
+    "pages": 44,
+    "local_urls": 91,
+    "note": "No hosted database connection occurs during static export"
+  },
+  "sql_bundle": {
+    "status": "PASS",
+    "count": 5,
+    "environment": "isolated PostgreSQL; not hosted Supabase"
+  },
+  "hosted_auth_settings": {
+    "status": "PASS",
+    "http_status": 200
+  },
+  "hosted_schema_seed_admin_crud_storage": {
+    "status": "BLOCKED",
+    "reason": "Required schema missing; administrative connection/account not available"
+  }
+}
