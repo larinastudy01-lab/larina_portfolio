@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Asia/Taipei",
+  "featureCommit": "cae76e99c18ff1965e80bfa4c3389ebefeb84e45",
+  "site": "https://larinastudy01-lab.github.io/larina_portfolio/home/",
+  "checks": [
+    {
+      "name": "Original formal /home/ serves HTTP 200 and V8.0",
+      "status": "PASS"
+    },
+    {
+      "name": "Original branding, all 13 projects and desktop fish remain",
+      "status": "PASS"
+    },
+    {
+      "name": "All three original Journal cards load from formal data",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader reload: behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader reload: exploration-and-evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader reload: retrieval-and-citations",
+      "status": "PASS"
+    },
+    {
+      "name": "Unconfigured Studio clearly disables login",
+      "status": "PASS"
+    },
+    {
+      "name": "Formal project detail images load",
+      "status": "PASS"
+    },
+    {
+      "name": "375px formal Journal fits viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px formal Journal fits viewport",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "httpErrors": [],
+  "cloud": "BLOCKED: dedicated Supabase configuration and admin account not supplied",
+  "status": "PARTIAL: 10 functional checks passed; generic resource console errors required investigation",
+  "followup": "Default root /favicon.ico returned HTTP 404. Add existing project favicon. Also observed transient connection resets during a separate diagnostic."
+}

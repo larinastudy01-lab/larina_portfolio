@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Asia/Taipei",
+  "deployedCommit": "4d3521f2c081e7132bb2046996de90adf1141e4f",
+  "actionsURL": "https://github.com/larinastudy01-lab/larina_portfolio/actions/runs/50593964369",
+  "featureCommit": "cae76e99c18ff1965e80bfa4c3389ebefeb84e45",
+  "site": "https://larinastudy01-lab.github.io/larina_portfolio/home/",
+  "checks": [
+    {
+      "name": "Original formal /home/ serves HTTP 200 and V8.0",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing project favicon is explicitly configured",
+      "status": "PASS"
+    },
+    {
+      "name": "Original branding, all 13 projects and desktop fish remain",
+      "status": "PASS"
+    },
+    {
+      "name": "All three original Journal cards load from formal data",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader reload: behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader reload: exploration-and-evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader reload: retrieval-and-citations",
+      "status": "PASS"
+    },
+    {
+      "name": "Unconfigured Studio clearly disables login",
+      "status": "PASS"
+    },
+    {
+      "name": "Formal project detail images load",
+      "status": "PASS"
+    },
+    {
+      "name": "375px formal Journal fits viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px formal Journal fits viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "No formal local HTTP failures or browser errors",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "cloud": "BLOCKED: dedicated Supabase configuration and admin account not supplied"
+}
