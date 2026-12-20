@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Asia/Taipei",
+  "commit": "c64e8027bf36e0428475fa2a507c0e3bc2363822",
+  "site": "https://larinastudy01-lab.github.io/larina_portfolio/home/",
+  "checks": [
+    {
+      "name": "Original formal URL serves V8.1 with six navigation items",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual footer dialog contains email/password and honest unconfigured status",
+      "status": "PASS"
+    },
+    {
+      "name": "Password visibility and Escape clear password and return focus",
+      "status": "PASS"
+    },
+    {
+      "name": "375px formal login dialog is usable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "390px formal login dialog is usable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "768px formal login dialog is usable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px formal login dialog is usable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px formal login dialog is usable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px formal login dialog is usable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "All three original public articles remain readable",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent reader still survives reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Single public settings file is deployed with two intentionally blank fields",
+      "status": "PASS"
+    },
+    {
+      "name": "No formal browser or local resource HTTP errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "cloud": "BLOCKED: user has not created a dedicated Supabase project",
+  "status": "PASS"
+}

@@ -6,6 +6,7 @@ content/universe.html
 docs/JOURNAL_STUDIO_GUIDE.md
 docs/SUPABASE_SETUP.md
 docs/V8.1_DATABASE_INTEGRATION_REPORT.md
+reports/v8.1/actions-deployment.json
 reports/v8.1/browser.json
 reports/v8.1/changed-files.txt
 reports/v8.1/clean-check-1.txt
@@ -17,6 +18,9 @@ reports/v8.1/clean-check-6.txt
 reports/v8.1/clean-check-7.txt
 reports/v8.1/clean-checkout.json
 reports/v8.1/database.json
+reports/v8.1/deployment.json
+reports/v8.1/formal-login-1440.png
+reports/v8.1/formal-login-390.png
 reports/v8.1/login-1440.png
 reports/v8.1/login-390.png
 reports/v8.1/login-before.json
