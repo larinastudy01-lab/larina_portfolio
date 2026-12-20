@@ -11,6 +11,7 @@ import json
 from app import ROOT, app, public_projects, read_data
 from content import public_notes, search_documents
 import cms
+import universe
 
 URL_ATTRIBUTES = {'href', 'src', 'action', 'poster', 'data-dictionary',
                   'data-svg-zh', 'data-svg-en', 'data-search-index'}
@@ -91,6 +92,7 @@ def build(base_url):
 
     for folder in ['static', 'asset']:
         shutil.copytree(ROOT / folder, output / folder, dirs_exist_ok=True)
+    universe.export(output)
     translations=json.loads((output/'static/i18n/translations.json').read_text(encoding='utf-8'))
     for item in cms.snapshot().get('content',[]):
         for field in ['title','summary','seo_title','seo_description']:
@@ -98,7 +100,10 @@ def build(base_url):
             if isinstance(value,dict) and value.get('en') and value.get('zh'):
                 translations.append([value['en'],value['zh']])
     (output/'static/i18n/translations.json').write_text(json.dumps(translations,ensure_ascii=False),encoding='utf-8')
-    (output / 'search-index.json').write_text(json.dumps(search_documents(), ensure_ascii=False), encoding='utf-8')
+    search_rows = search_documents()
+    if cms.public_config()['configured']:
+        search_rows = [r for r in search_rows if r['kind'] not in {'Article', 'Note'}]
+    (output / 'search-index.json').write_text(json.dumps(search_rows, ensure_ascii=False), encoding='utf-8')
     (output / '.nojekyll').touch()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

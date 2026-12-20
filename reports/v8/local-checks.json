@@ -1,0 +1,22 @@
+[
+  {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe verify.py",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe translation_audit.py",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m compileall -q app.py universe.py scripts/import_v73.py scripts/seed_journal_v8.py",
+    "status": "PASS",
+    "exit_code": 0
+  }
+]

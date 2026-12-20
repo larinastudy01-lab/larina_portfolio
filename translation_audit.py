@@ -65,6 +65,7 @@ if __name__ == '__main__':
                  'Yen-Yu Chen, Han-Zhong Guo, Wen-Chun Lin, Chih-Kai Chang'}
     preserved.update({'ART','Aa','C++','Qt','BFS','Ctrl K','EF Forest','蒐秘蜜','Google Apps Script','Google Sheets','JavaScript','LARINA OneDay','LLM','PostgreSQL','RAG','SVG','Supabase','UCB1','UI/UX','COGNITIVE TASKS','portfolio','unfinished-tales'})
     preserved.add('EN — Switch to English')
+    preserved.add("Larina's Little Universe — 陳彥妤")
 
     def covered(value):
         if value in known or value in preserved:

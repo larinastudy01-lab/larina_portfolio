@@ -61,6 +61,17 @@
     if (token) { try { await raw('/auth/v1/logout',{method:'POST'},token); return true; } catch { return false; } }
     return true;
   }
+  async function recover(email){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('請輸入有效的電子郵件。');
+    return raw('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})});
+  }
+  async function verifyRecovery(email,token,password){
+    if(!/^\d{6,10}$/.test(token)||password.length<12)throw new Error('請輸入郵件驗證碼與至少 12 字元的新密碼。');
+    const data=await raw('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'recovery',email,token})});
+    if(!data?.access_token)throw new Error('驗證碼已到期或無效。');
+    await raw('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})},data.access_token);
+    await raw('/auth/v1/logout',{method:'POST'},data.access_token);
+  }
   const rows = (table, query='', auth=false) => request('/rest/v1/'+table+'?'+query,{},auth);
   const mutate = (table,method,data,filter='') => request('/rest/v1/'+table+'?'+filter,{method,headers:{Prefer:'return=representation'},body:data===undefined?undefined:JSON.stringify(data)},true);
   const invoke = (name,data,auth=false) => request('/functions/v1/'+name,{method:'POST',body:JSON.stringify(data)},auth);
@@ -79,6 +90,6 @@
   function activity(){const now=Date.now();if(session&&now-lastActivity>30*60*1000){logout();return;}lastActivity=now;if(session&&now-(session.last_activity||0)>5000){session.last_activity=now;remember(session);}}
   ['pointerdown','keydown','touchstart'].forEach(event=>document.addEventListener(event,activity,{passive:true}));
   setInterval(()=>{if(session&&Date.now()-lastActivity>30*60*1000)logout();},60000);
-  window.PortfolioCMS={config,configured,request,rpc,signIn,completeMFA,validate,logout,rows,mutate,invoke,publicRows,allRows,localUrl,text,due,
+  window.PortfolioCMS={config,configured,request,rpc,signIn,completeMFA,validate,logout,recover,verifyRecovery,rows,mutate,invoke,publicRows,allRows,localUrl,text,due,
     hasSession:()=>Boolean(session?.access_token)};
 })();

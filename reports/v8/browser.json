@@ -1,0 +1,326 @@
+{
+  "public": [
+    {
+      "name": "V7.3 branding, six navigation items and independent page views",
+      "status": "PASS"
+    },
+    {
+      "name": "Fish is default, fish switch is absent, independent motion toggle remains",
+      "status": "PASS"
+    },
+    {
+      "name": "Hash navigation survives reload and browser back/forward",
+      "status": "PASS"
+    },
+    {
+      "name": "Journal has all three source notes, category and keyword/tag filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared reader loads original summary, longer body, references and navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Unpublished/missing direct URL fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "All 13 supplied projects preserve detailed sections and load images",
+      "status": "PASS"
+    },
+    {
+      "name": "Carousel arrows, indicators, autoplay and reduced-motion pause",
+      "status": "PASS"
+    },
+    {
+      "name": "UCB1 and BFS teaching interactions start and reset without network writes",
+      "status": "PASS"
+    },
+    {
+      "name": "Contact validates and previews without claiming delivery",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing backend disables login and never pretends to publish",
+      "status": "PASS"
+    },
+    {
+      "name": "Rich text sanitizer rejects active HTML, unsafe URLs and arbitrary frames",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #top",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #about",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #works",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #experience",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #journal",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #journal/behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #contact",
+      "status": "PASS"
+    },
+    {
+      "name": "375px no page overflow #studio",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #top",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #about",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #works",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #experience",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #journal",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #journal/behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #contact",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no page overflow #studio",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #top",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #about",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #works",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #experience",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #journal",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #journal/behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #contact",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no page overflow #studio",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #top",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #about",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #works",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #experience",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #journal",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #journal/behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #contact",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px no page overflow #studio",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #top",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #about",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #works",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #experience",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #journal",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #journal/behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #contact",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no page overflow #studio",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #top",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #about",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #works",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #experience",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #journal",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #journal/behavior-before-score",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #contact",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px no page overflow #studio",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile menu closes with Escape and restores keyboard focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile touch context hides desktop fish",
+      "status": "PASS"
+    }
+  ],
+  "studioUI": [
+    {
+      "name": "Unauthorized account never enters workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Authorized session displays actual fixture counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Quill editor supports formatting, table, Markdown and cloud draft autosave",
+      "status": "PASS"
+    },
+    {
+      "name": "Preview stays in authenticated dialog, publishing updates live record only after action",
+      "status": "PASS"
+    },
+    {
+      "name": "Published edits autosave separately; failure retains unsaved content",
+      "status": "PASS"
+    },
+    {
+      "name": "Media upload compresses and inserts managed image with stable ID",
+      "status": "PASS"
+    },
+    {
+      "name": "Version history and management actions remain reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "375px editor and workspace fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "390px editor and workspace fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "768px editor and workspace fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px editor and workspace fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px editor and workspace fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px editor and workspace fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "Published custom categories appear as public filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Settings expose non-destructive import/export, logout clears workspace",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "widths": [
+    375,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "cloud": "BLOCKED: no dedicated Supabase URL/key/admin account supplied",
+  "publicReusedFrom": "Previous completed public run; public implementation unchanged. This run repeats Studio UI only."
+}

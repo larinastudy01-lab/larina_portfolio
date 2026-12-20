@@ -1,5 +1,16 @@
 # Changelog
 
+## V8.0 — Journal Studio（2026-12-20）
+
+- 以 V7.3 Carousel 原稿更新正式 `/home/`，保留六頁 Hash 導覽、13 件新版作品詳情、工作經驗、生活興趣、互動展示與輪播。
+- 原圖去重拆出為 91 個快取資源，保留既有必要檔案與舊路由。
+- 移除游標開關並預設桌面小魚；修正獨立動畫按鈕及輪播生命週期。
+- 加入 Little Journal metadata 分頁、獨立閱讀頁、分享、目錄、閱讀進度、參考資料與三篇完整來源文章。
+- 加入 Supabase Auth／RLS 工作室、Quill 富文字、獨立雲端編輯草稿、手動發布、衝突保護、媒體庫、版本、分類標籤與非破壞式文章匯入／匯出。
+- 新圖片置於 private bucket，只有公開文章引用的圖片可供匿名短效讀取。
+- 完成遷移、設定與繁體中文使用文件；新增 Python、PostgreSQL／RLS 與瀏覽器驗證。
+- 專用 Supabase 尚未設定，正式雲端登入、Storage 與跨裝置驗收為 BLOCKED；聯絡表單只預覽，不宣稱已送出。
+
 ## 2.1.0 — 2026-12-18 · Larina Portfolio V2
 
 ### GitHub Pages 發布

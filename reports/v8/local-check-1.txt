@@ -1,0 +1,25 @@
+test_draft_project_override_cannot_republish_or_enter_search (test_public_content.PublicContentTests.test_draft_project_override_cannot_republish_or_enter_search) ... ok
+test_initial_locale_does_not_mutate_json_code_or_filter_values (test_public_content.PublicContentTests.test_initial_locale_does_not_mutate_json_code_or_filter_values) ... ok
+test_private_notes_never_enter_public_adapter_or_backlinks (test_public_content.PublicContentTests.test_private_notes_never_enter_public_adapter_or_backlinks) ... ok
+test_search_is_json_serializable_and_contains_no_archived_project (test_public_content.PublicContentTests.test_search_is_json_serializable_and_contains_no_archived_project) ... ok
+test_unsafe_markdown_protocols_are_blocked (test_public_content.PublicContentTests.test_unsafe_markdown_protocols_are_blocked) ... ok
+test_block_renderer_escapes_html_and_unsafe_protocols (test_v2.V2Tests.test_block_renderer_escapes_html_and_unsafe_protocols) ... ok
+test_legacy_template_links_also_reject_stored_unsafe_urls (test_v2.V2Tests.test_legacy_template_links_also_reject_stored_unsafe_urls) ... ok
+test_managed_project_fields_render_without_unrelated_demo (test_v2.V2Tests.test_managed_project_fields_render_without_unrelated_demo) ... ok
+test_new_pages_and_old_links_render_and_admin_is_noindex (test_v2.V2Tests.test_new_pages_and_old_links_render_and_admin_is_noindex) ... ok
+test_original_source_data_and_assets_are_unchanged (test_v2.V2Tests.test_original_source_data_and_assets_are_unchanged) ... ok
+test_public_boundary_filters_all_states_and_visibility (test_v2.V2Tests.test_public_boundary_filters_all_states_and_visibility) ... ok
+test_public_content_snapshot_removes_legacy_private_notes (test_v2.V2Tests.test_public_content_snapshot_removes_legacy_private_notes) ... ok
+test_public_search_excludes_private_future_and_unlisted (test_v2.V2Tests.test_public_search_excludes_private_future_and_unlisted) ... ok
+test_secret_keys_are_rejected_as_public_build_config (test_v2.V2Tests.test_secret_keys_are_rejected_as_public_build_config) ... ok
+test_all_extracted_images_match_manifest (test_v8.V8Tests.test_all_extracted_images_match_manifest) ... ok
+test_configured_site_never_exports_offline_bodies (test_v8.V8Tests.test_configured_site_never_exports_offline_bodies) ... ok
+test_legacy_article_links_route_to_hash_reader (test_v8.V8Tests.test_legacy_article_links_route_to_hash_reader) ... ok
+test_list_has_no_article_bodies (test_v8.V8Tests.test_list_has_no_article_bodies) ... ok
+test_seed_keeps_both_source_versions_and_references (test_v8.V8Tests.test_seed_keeps_both_source_versions_and_references) ... ok
+test_source_cms_and_fish_switch_removed_but_animations_retained (test_v8.V8Tests.test_source_cms_and_fish_switch_removed_but_animations_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.347s
+
+OK

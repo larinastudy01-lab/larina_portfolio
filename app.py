@@ -4,6 +4,7 @@ from flask import Flask, abort, render_template, send_from_directory, jsonify, r
 from content import read_data, public_projects, public_notes, evidence_skills, search_documents
 from localization import localize_html
 import cms
+import universe
 
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__)
@@ -11,7 +12,7 @@ app = Flask(__name__)
 
 @app.after_request
 def default_locale(response):
-    if response.mimetype == 'text/html':
+    if response.mimetype == 'text/html' and 'portfolio-version' not in response.get_data(as_text=True):
         response.set_data(localize_html(response.get_data(as_text=True)))
     return response
 
@@ -69,26 +70,32 @@ def door_flower(filename):
 @app.get('/home')
 @app.get('/home/')
 def index():
-    return render_template('index_v2.html', page='home', title='Human-centered research',
-                           projects=cms.selected('projects',public_projects(),'project'),
-                           research=cms.selected('research',read_data('research'),'research'), publications=cms.selected('publications',read_data('publications'),'publication'),
-                           timeline=cms.selected('milestones',read_data('timeline'),'milestone'), updates=read_data('updates'),
-                           home_sections=cms.sections(), articles=cms.selected('journal',cms.public_items('article'),'article'),
-                           ideas=cms.selected('ideas',cms.public_items('idea'),'idea'), home_config={s['id']:s for s in cms.sections()}, highlights=cms.highlights(), interests=cms.public_items('interest'))
+    return universe.render()
+
+
+@app.get('/journal-data/index.json')
+def journal_index_data():
+    return jsonify([universe.summary(r) for r in universe.public_articles()])
+
+
+@app.get('/journal-data/<slug>.json')
+def journal_article_data(slug):
+    row = next((r for r in universe.public_articles() if r['slug'] == slug), None)
+    if not row:
+        abort(404)
+    return jsonify(row)
 
 
 @app.get('/journal')
 @app.get('/journal/')
 def journal():
-    articles = cms.public_items('article')
-    categories = sorted({r.get('category', '') for r in articles} - {''})
-    return render_template('journal.html', page='journal', title='Larina Journal', articles=articles, categories=categories)
+    return universe.render('#journal')
 
 
 @app.get('/journal/article')
 @app.get('/journal/article/')
 def article_reader():
-    return render_template('article.html', page='journal', title='Larina Journal', item=None, kind='article', noindex=True)
+    return universe.render('#journal')
 
 
 @app.get('/journal/article/<slug>')
@@ -97,7 +104,7 @@ def journal_entry(slug):
     item = next((r for r in cms.public_items('article', listed=False) if r['slug'] == slug), None)
     if not item:
         abort(404)
-    return render_template('article.html', page='journal', title=cms.text(item.get('seo_title')) or cms.text(item['title']), description=cms.text(item.get('seo_description')) or cms.text(item['summary']), item=item, kind='article', noindex=not item.get('allow_index', True))
+    return universe.render('#journal/' + slug)
 
 
 @app.get('/ideas')
@@ -205,7 +212,7 @@ def lab():
 @app.get('/garden')
 @app.get('/garden/')
 def garden():
-    return render_template('garden.html', page='garden', title='Research Garden', notes=public_notes())
+    return universe.render('#journal')
 
 
 @app.get('/garden/<note_id>')
@@ -214,7 +221,7 @@ def note_detail(note_id):
     note = next((n for n in public_notes() if n['id'] == note_id), None)
     if not note:
         abort(404)
-    return render_template('note.html', page='garden', title=note['title'], description=note['summary'], note=note)
+    return universe.render('#journal/' + note_id)
 
 
 @app.get('/cv')

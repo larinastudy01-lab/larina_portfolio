@@ -1,56 +1,62 @@
-# Larina Portfolio V2
+# Larina’s Little Universe · V8.0 Journal Studio
 
-Research · Creativity · Life。基於原有 Flask / Jinja / JSON / Vanilla JavaScript 專案升級，保留 GitHub Pages、14 件作品、7 個研究方向、學術紀錄、跨域旅程、照片、插畫、PDF 與既有連結。
+以本人提供的 V7.3 Carousel HTML 整合正式作品集，保留奶油白與粉彩品牌、六個獨立 Hash 分頁、作品詳情、互動遊戲、投影片輪播、工作經驗與聯絡預覽。桌面預設小魚游標，已移除游標切換開關；獨立動畫開關仍保留。
 
-新版加入粉彩編輯式首頁、Larina Journal、Idea Garden、四種履歷視角，以及具有 17 個管理模組的 Larina Studio。資料庫採 Supabase Auth / PostgreSQL / RLS / Storage，聯絡與郵件由 Edge Functions 處理。
+正式網站：<https://larinastudy01-lab.github.io/larina_portfolio/home/>。沿用原 Repository、`main` 與既有 GitHub Pages Actions。
 
-**本版已通過本機驗收，使用 GitHub Pages 發布；Supabase 專案與郵件服務尚未建立。** 實際發布結果以 Pages workflow 的部署狀態為準。 未設定時公開內容可閱讀，登入與聯絡送出停用，不會假裝儲存或寄信成功。完整證據與雲端待驗項目見 [測試報告](TEST_REPORT.md)。
+Little Journal 新增獨立閱讀頁與文章工作室，採 Quill 富文字、Supabase Auth／PostgreSQL／RLS／Storage。自動儲存獨立的雲端編輯草稿，公開版本須手動確認發布；不需每篇重建網站。三篇原文完整保留，含 V7.3 摘要、舊 Repository 的較長正文、原日期、標籤與參考資料。
 
-## 本機啟動
+**目前未提供專用 Supabase 設定，工作室顯示尚未連線。** 公開文章仍可閱讀，登入、雲端寫入、上傳與發布待設定後啟用；沒有模擬成功或把 LocalStorage 當正式資料庫。實際部署與驗證紀錄見[遷移報告](docs/V8.0_MIGRATION_REPORT.md)。
 
-Python 3.11 以上；本次使用專案既有 `.venv`。正式網站不需要 Node 或 npm 建置。
+## 本機執行
+
+Python 3.11 以上；正式建置不需 Node／npm。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
 ```
 
-開啟 http://127.0.0.1:5000/home/；管理入口 http://127.0.0.1:5000/admin/。根網址直接進入作品集，原插畫入口保留於 `/welcome/`。
+開啟 `http://127.0.0.1:5000/home/`，文章為 `/home/#journal`，後台為 `/home/#studio`。Footer 右側「···」提供管理者登入入口。原 V2 管理模組保留於 `/admin/`，供既有進階帳號／MFA 操作。
 
-靜態匯出與正式子路徑預覽：
+靜態匯出與 Pages 子路徑預覽：
 
 ```powershell
 .\.venv\Scripts\python.exe build_pages.py --base-url https://larinastudy01-lab.github.io/larina_portfolio
-.\.venv\Scripts\python.exe scripts/serve_preview.py
+.\.venv\Scripts\python.exe scripts/serve_preview.py --port 5071
 ```
 
-開啟 http://127.0.0.1:5070/larina_portfolio/home/；停止伺服器按 Ctrl+C。`_site/` 是生成檔，不提交 Git。
+開啟 `http://127.0.0.1:5071/larina_portfolio/home/`。`_site/` 為生成檔，不提交 Git。
 
-## 內容與管理操作
+## 編輯與後端
 
-- Supabase 尚未設定時，以原有 `data/*.json`、`content/notes/*.md` 與新增的 `data/v2_content.json` 提供唯讀公開內容。
-- 建立專用 Supabase 專案後，執行三份 Migration 與冪等 Seed，再安全授權管理員。先讀 [Supabase 設定](SUPABASE_SETUP.md) 與 [管理員操作](ADMIN_SETUP.md)。不要使用其他研究專案的資料庫。
-- Studio 管理文章／作品／研究／發表／構想／里程碑、媒體、首頁、履歷、個人公開資料、私人收件、備份與安全設定。新內容預設私人草稿；發布狀態與閱讀權限分開。
-- 文章與構想可填中英文、預覽、版本還原、Markdown 匯出；私人構想規劃另表保存。公開內容搜尋不包含私人、草稿、Unlisted 或未到期資料。
-- 儲存資料庫後，Journal／Ideas 可讀取最新資料。作品案例、履歷與 SEO 靜態頁需重建 Pages；排入重建不代表部署成功。
-- 聯絡表單會區分「私人收件匣已收件」與「通知已交付郵件供應商」。寄送前先完成 [郵件設定](EMAIL_SETUP.md)。通知收件者只能由伺服器 Secrets 指定。
-- CV 可列印另存 PDF，也可上傳允許公開的正式 PDF；未提供的經歷、聯絡方式與研究資訊保持空白。
+先讀[工作室指南](docs/JOURNAL_STUDIO_GUIDE.md)與[Supabase 設定](docs/SUPABASE_SETUP.md)。新專用資料庫依序執行四份 Migration，先執行 `journal_v8.sql` 再執行舊 `portfolio.sql` Seed。Seed 不覆寫既有 ID／Slug；角色只能從受保護的 `admin_roles` 授權，不開放訪客註冊。
 
-## 檔案與文件
+設定 GitHub Actions Variable `SUPABASE_URL` 與 Secret `SUPABASE_PUBLISHABLE_KEY` 後重建一次。前端只接受 `sb_publishable_...`，不得放入 Service Role／Secret Key。
+
+新圖片儲存於 private 的 `journal-media`；文章以穩定媒體 ID 引用。只有已公開文章的圖片可簽發短效讀取連結，下架後不再簽發，舊連結最多仍有效 5 分鐘。私人與草稿正文、圖片、修訂與工作草稿不對一般訪客開放。
+
+Settings 提供 JSON 匯出、預覽匯入與本機舊原型匯出。預設匯入私人草稿，依 ID／Slug 去重，不清除原資料。圖片二進位檔需另行備份；跨專案媒體與完整工作草稿復原請用資料庫／Storage 備份。
+
+目前聯絡表單保留附件選擇、驗證與預覽，未設定送信端點時不會寄送或宣稱成功。既有 Edge 郵件與通知設定見 [EMAIL_SETUP.md](EMAIL_SETUP.md)；本次沒有重新設定外部排程。自動化通知唯一收件者仍為 `larina.study02@gmail.com`，CC／BCC 空白，與管理者帳號授權分開。
+
+## 檔案
 
 | 位置 | 用途 |
 | --- | --- |
-| `app.py`、`content.py`、`cms.py` | 路由、既有內容、公開 CMS 快照與安全渲染 |
-| `templates/`、`static/css/v2.css` | 共用設計、公開頁面與響應式版面 |
-| `static/js/admin.js`、`cms-client.js`、`blocks.js` | Studio、真實 Auth/REST、區塊編輯與閱讀 |
-| `supabase/migrations/`、`supabase/seeds/` | 版本化資料庫、RLS、MFA 與來源遷移 |
-| `supabase/functions/` | 聯絡、密碼文章、回覆、重建、匿名彙總統計 |
-| `build_pages.py`、`.github/workflows/pages.yml` | 匿名公開快照、預渲染與 Pages 部署 |
-| `tests/`、`scripts/test_*.cjs`、`reports/` | 可重跑測試、機器報告與九種尺寸截圖 |
+| `content/universe.html`、`static/css/universe.css`、`static/js/universe-*.js` | V7.3 原稿的頁面、樣式與互動 |
+| `universe.py`、`app.py`、`build_pages.py` | V8 路由、離線公開資料與 Pages 匯出 |
+| `static/js/journal-public.js`、`journal-studio.js`、`cms-client.js` | 閱讀、文章管理與真實驗證／HTTP |
+| `static/css/journal-studio.css`、`static/vendor/` | 響應式閱讀／編輯介面、Quill／DOMPurify 與授權 |
+| `static/images/v73/`、`data/v73_assets.json` | 91 張去重原圖與完整性清單 |
+| `data/journal_seed.json`、`supabase/seeds/journal_v8.sql` | 三篇完整原文、日期、分類標籤與參考資料 |
+| `supabase/migrations/202612200001_journal_studio.sql` | 工作草稿、媒體、RLS、分類替換與分頁 API |
+| `scripts/import_v73.py`、`seed_journal_v8.py` | 指定原 HTML 的可重跑遷移工具 |
+| `tests/test_v8.py`、`scripts/test_v8_*.cjs`、`reports/v8/` | 原文／安全邊界、實際 PostgreSQL、瀏覽器與截圖 |
 
-[架構](ARCHITECTURE.md) · [管理員設定](ADMIN_SETUP.md) · [Supabase](SUPABASE_SETUP.md) · [郵件](EMAIL_SETUP.md) · [遷移／備份／回復](MIGRATION_GUIDE.md) · [安全](SECURITY.md) · [部署](DEPLOYMENT_GUIDE.md) · [測試](TEST_REPORT.md) · [QA 操作](QA_SETUP.md) · [版本紀錄](CHANGELOG.md) · [需求對照](IMPLEMENTATION_REPORT.md)
+舊模板、14 件既有作品、原圖／PDF／影片與原功能路由保留，不強制重建整個專案。V7.3 清單為 13 件作品；FitPlay 仍保留於原路由。
 
-## 基本檢查
+## 驗證
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -58,12 +64,20 @@ Python 3.11 以上；本次使用專案既有 `.venv`。正式網站不需要 No
 .\.venv\Scripts\python.exe translation_audit.py
 ```
 
-瀏覽器、實際隔離 PostgreSQL、Edge 契約與撤稿建置驗證見 [QA_SETUP.md](QA_SETUP.md)。這些本機檢查不代表雲端 Auth、Storage 或郵件投遞已驗收。
+瀏覽器測試需既有 `tmp/browser-tools` 的 Playwright 與 Chrome，資料庫測試需 `tmp/v2-vendor` 的 PGlite／pgcrypto；套件位置與準備方式可參考 [QA_SETUP.md](QA_SETUP.md)，不影響正式網站建置。
+
+```powershell
+node scripts/test_v8_database.cjs
+# 另一個終端先啟動上述 5071 預覽伺服器
+node scripts/test_v8_browser.cjs
+```
+
+Studio 的 HTTP fixture 只驗證 UI 契約；雲端 Auth／Storage、收信及跨裝置驗收仍需真實 Supabase 設定，明列 BLOCKED。未執行項目不標示 PASS。
 
 ## 發布與回復
 
-正式網站沿用 https://larinastudy01-lab.github.io/larina_portfolio/home/ 。V2 發布後管理入口為同一前綴的 `/admin/`；當前正式站是否已有 V2，以 Actions 成功部署為準。
+提交 `main` 後執行既有 Pages workflow。部署結果以 Actions 成功執行及正式 HTTP／瀏覽器驗證為準。維持原 `/home/`，不另建 Repository、不 force push。
 
-合併已驗證分支至 `main` 會執行 Pages workflow。先完成 [部署步驟](DEPLOYMENT_GUIDE.md) 與外部設定；也可先發布唯讀版。保留升級前基準 `62592aa`，回復網站時以 Git revert 或基準版本建立回復分支，再重跑 Pages。不要以刪除 Supabase 資料庫作為網站程式回復方式。
+回復基準 `68a0605`；在回復分支 revert 本次 Commit，測試、合併後重跑 Pages。先備份 Supabase／Storage，不以刪除資料庫或清除 LocalStorage 作程式回復。
 
-已公開內容改私人後，需成功重建才能移除靜態頁、搜尋索引與 Metadata；外部快取、Git 歷史與已下載檔案無法透過 RLS 撤回。細節見 [遷移說明](MIGRATION_GUIDE.md)。
+本次完整差異、檔案清單、測試、限制、Commit 與部署證據見 [V8.0_MIGRATION_REPORT.md](docs/V8.0_MIGRATION_REPORT.md)。原架構文件與 V2 報告保留為歷史參考。

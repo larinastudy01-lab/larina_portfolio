@@ -2,7 +2,7 @@ project_id = "larina-portfolio"
 
 [db.seed]
 enabled = true
-sql_paths = ["./seeds/portfolio.sql"]
+sql_paths = ["./seeds/journal_v8.sql", "./seeds/portfolio.sql"]
 
 [auth]
 enable_signup = false
