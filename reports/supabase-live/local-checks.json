@@ -1,25 +1,46 @@
 {
   "python_tests": {
     "status": "PASS",
-    "count": 24
+    "count": 27,
+    "includes": "3 Journal scope regression tests"
+  },
+  "route_and_asset_verification": {
+    "status": "PASS",
+    "routes": 30,
+    "local_assets": 73
+  },
+  "bilingual_audit": {
+    "status": "PASS",
+    "strings": 1069
   },
   "static_export": {
     "status": "PASS",
     "pages": 44,
     "local_urls": 91,
-    "note": "No hosted database connection occurs during static export"
+    "environment": "PORTFOLIO_CMS_SNAPSHOT=tmp/public-cms.json; real anonymous hosted article snapshot with scope=journal"
   },
   "sql_bundle": {
     "status": "PASS",
     "count": 5,
     "environment": "isolated PostgreSQL; not hosted Supabase"
   },
-  "hosted_auth_settings": {
+  "hosted_public_readiness": {
     "status": "PASS",
-    "http_status": 200
+    "checks": 11,
+    "source": "readiness.json"
   },
-  "hosted_schema_seed_admin_crud_storage": {
+  "hosted_negative_permissions": {
+    "status": "PASS",
+    "checks": 6,
+    "source": "anonymous-permissions.json"
+  },
+  "live_preview_browser": {
+    "status": "PASS",
+    "checks": 14,
+    "source": "preview-browser.json"
+  },
+  "authenticated_admin_crud_storage_cross_device": {
     "status": "BLOCKED",
-    "reason": "Required schema missing; administrative connection/account not available"
+    "reason": "Real administrator account and authorized session not available; Dashboard creation and grant instructions provided"
   }
 }

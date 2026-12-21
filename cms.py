@@ -40,6 +40,8 @@ def text(value, lang='zh'):
 
 def public_items(kind, listed=True):
     source = snapshot()
+    if source.get('scope') == 'journal' and kind != 'article':
+        source = {}
     if 'content' in source:
         records = source['content']
     else:
@@ -50,7 +52,8 @@ def public_items(kind, listed=True):
 
 
 def sections():
-    configured = snapshot().get('home_sections')
+    source = snapshot()
+    configured = source.get('home_sections') if source.get('scope') != 'journal' else None
     if configured is None:
         configured = json.loads((ROOT / 'data/home_sections.json').read_text(encoding='utf-8'))
     return sorted([s for s in configured if s.get('id') in SECTIONS],

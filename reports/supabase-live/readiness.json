@@ -1,6 +1,6 @@
 {
   "project_url": "https://vdqqeppajiaguxqsluxe.supabase.co",
-  "checked_at_utc": "2026-12-20T15:19:42.626792+00:00",
+  "checked_at_utc": "2026-12-20T15:31:55.513559+00:00",
   "access": "publishable key; anonymous, read-only API requests",
   "checks": [
     {
@@ -11,81 +11,81 @@
     },
     {
       "name": "Public signup disabled",
-      "status": "BLOCKED",
+      "status": "PASS",
       "http_status": 200,
-      "detail": "Dashboard: Authentication > disable public signups"
+      "detail": {
+        "observed_disable_signup": true,
+        "meaning": "Expected true; Dashboard confirmation is recorded separately from this API observation"
+      }
     },
     {
       "name": "Journal metadata RPC installed",
-      "status": "BLOCKED",
-      "http_status": 404,
+      "status": "PASS",
+      "http_status": 200,
       "detail": {
-        "code": "PGRST202",
-        "message": "Could not find the function public.journal_list(p_category, p_offset, p_query, p_tag) in the schema cache"
+        "total": 3
       }
+    },
+    {
+      "name": "Listing does not include complete article bodies",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Metadata-only listing"
     },
     {
       "name": "Three original articles migrated without changing source fields",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "code": "PGRST205",
-        "message": "Could not find the table 'public.content_items' in the schema cache"
-      }
+      "status": "PASS",
+      "http_status": 200,
+      "detail": [
+        {
+          "slug": "behavior-before-score",
+          "original_fields_match": true
+        },
+        {
+          "slug": "exploration-and-evidence",
+          "original_fields_match": true
+        },
+        {
+          "slug": "retrieval-and-citations",
+          "original_fields_match": true
+        }
+      ]
     },
     {
       "name": "Journal media schema installed",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "code": "PGRST205",
-        "message": "Could not find the table 'public.journal_media' in the schema cache"
-      }
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Media metadata endpoint reachable; private binary access requires authenticated testing"
     },
     {
       "name": "Anonymous cannot read drafts",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
-        "code": "PGRST205"
-      }
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
     },
     {
       "name": "Anonymous cannot read private articles",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
-        "code": "PGRST205"
-      }
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
     },
     {
       "name": "Anonymous cannot read working copies",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
-        "code": "PGRST205"
-      }
+      "status": "PASS",
+      "http_status": 401,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
     },
     {
       "name": "Anonymous cannot read revisions",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
-        "code": "PGRST205"
-      }
+      "status": "PASS",
+      "http_status": 401,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
     },
     {
       "name": "Anonymous cannot read administrator roles",
-      "status": "BLOCKED",
-      "http_status": 404,
-      "detail": {
-        "message": "Schema missing, endpoint unavailable, or unexpected visible rows",
-        "code": "PGRST205"
-      }
+      "status": "PASS",
+      "http_status": 401,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
     }
   ],
   "authenticated_tests": {
@@ -98,5 +98,6 @@
       "cross-device editing and conflicts"
     ]
   },
-  "ready_for_public_build": false
+  "ready_for_public_build": true,
+  "public_content_checks_pass": true
 }

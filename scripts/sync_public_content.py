@@ -30,11 +30,11 @@ def main():
             result.extend(batch)
             if len(batch)<1000:return result
         raise ValueError('Snapshot exceeds safe pagination limit')
-    records=rows('content_items',{'visibility':'eq.public','status':'in.(published,scheduled)','published_at':'lte.'+cms.datetime.now(cms.timezone.utc).isoformat()})
+    records=rows('content_items',{'kind':'eq.article','visibility':'eq.public','status':'eq.published','published_at':'lte.'+cms.datetime.now(cms.timezone.utc).isoformat()})
     if any(not cms.is_public(r) for r in records):raise ValueError('Non-public row returned by anonymous API')
-    snapshot={'format':'larina-public-v2','content':records}
-    for table in ['home_sections','profiles','site_settings','announcements']:
-        snapshot[table]=rows(table)
+    # This connection manages Journal only. The existing portfolio pages remain
+    # file-backed instead of disappearing when the new DB has no project rows.
+    snapshot={'format':'larina-public-v2','scope':'journal','content':records}
     resolved.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'Saved {len(records)} anonymous public records to {target}. No private tables were queried.')
 

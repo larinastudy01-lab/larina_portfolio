@@ -1,0 +1,17 @@
+PASS /
+PASS /home
+PASS /about
+PASS /research
+PASS /projects
+PASS /publications
+PASS /journey
+PASS /contact
+PASS /works
+PASS /lab
+PASS /garden
+PASS /cv
+PASS /now
+PASS /garden/behavior-before-score
+PASS /garden/exploration-and-evidence
+PASS /garden/retrieval-and-citations
+PASS: 16 pages, 44 local links/assets, custom 404s, JSON extension, static route POST disabled; live contact uses Edge Functions.

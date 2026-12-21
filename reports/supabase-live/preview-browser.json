@@ -1,0 +1,66 @@
+{
+  "base": "http://127.0.0.1:5074/larina_portfolio",
+  "project": "https://vdqqeppajiaguxqsluxe.supabase.co",
+  "checks": [
+    {
+      "name": "Real Supabase configuration is active and public list has three articles",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser receives metadata-only responses from the real cloud RPC",
+      "status": "PASS"
+    },
+    {
+      "name": "Original three full articles load from cloud and survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Category and keyword filtering use real cloud data",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer login form is enabled for the configured real project",
+      "status": "PASS"
+    },
+    {
+      "name": "All thirteen V7.3 projects and original independent pages remain",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy EF Forest and FitPlay URLs remain HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "name": "375px live journal and login fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "390px live journal and login fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "768px live journal and login fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1024px live journal and login fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px live journal and login fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "1920px live journal and login fit viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "No page script errors or unexpected local/cloud HTTP failures",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "authenticated": "BLOCKED: no real administrator session supplied; no mock Auth used",
+  "status": "PASS"
+}

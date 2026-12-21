@@ -1,0 +1,99 @@
+{
+  "project_url": "https://vdqqeppajiaguxqsluxe.supabase.co",
+  "checked_at_utc": "2026-12-20T15:23:34.854536+00:00",
+  "access": "publishable key; anonymous, read-only API requests",
+  "checks": [
+    {
+      "name": "Auth endpoint accepts the supplied public key",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Auth reachable"
+    },
+    {
+      "name": "Public signup disabled",
+      "status": "BLOCKED",
+      "http_status": 200,
+      "detail": "Dashboard: Authentication > disable public signups"
+    },
+    {
+      "name": "Journal metadata RPC installed",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": {
+        "total": 3
+      }
+    },
+    {
+      "name": "Listing does not include complete article bodies",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Metadata-only listing"
+    },
+    {
+      "name": "Three original articles migrated without changing source fields",
+      "status": "BLOCKED",
+      "http_status": 200,
+      "detail": [
+        {
+          "slug": "behavior-before-score",
+          "original_fields_match": false
+        },
+        {
+          "slug": "exploration-and-evidence",
+          "original_fields_match": false
+        },
+        {
+          "slug": "retrieval-and-citations",
+          "original_fields_match": false
+        }
+      ]
+    },
+    {
+      "name": "Journal media schema installed",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Media metadata endpoint reachable; private binary access requires authenticated testing"
+    },
+    {
+      "name": "Anonymous cannot read drafts",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
+    },
+    {
+      "name": "Anonymous cannot read private articles",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
+    },
+    {
+      "name": "Anonymous cannot read working copies",
+      "status": "PASS",
+      "http_status": 401,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
+    },
+    {
+      "name": "Anonymous cannot read revisions",
+      "status": "PASS",
+      "http_status": 401,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
+    },
+    {
+      "name": "Anonymous cannot read administrator roles",
+      "status": "PASS",
+      "http_status": 401,
+      "detail": "Access denied or no visible rows; no private row values are recorded"
+    }
+  ],
+  "authenticated_tests": {
+    "status": "BLOCKED",
+    "reason": "A real administrator must be created and authorized in Dashboard; no password or private key is requested by this script",
+    "tests": [
+      "sign in/out and recovery email delivery",
+      "article create/edit/publish/withdraw/delete",
+      "private image upload/download",
+      "cross-device editing and conflicts"
+    ]
+  },
+  "ready_for_public_build": false
+}

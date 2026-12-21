@@ -1,0 +1,59 @@
+{
+  "project_url": "https://vdqqeppajiaguxqsluxe.supabase.co",
+  "method": "Direct real API; requests use unique harmless probe IDs and never target existing articles; no email or registration calls",
+  "checks": [
+    {
+      "name": "Anonymous cannot obtain admin role",
+      "status": "PASS",
+      "http_status": 200,
+      "detail": {
+        "is_admin": false
+      }
+    },
+    {
+      "name": "Anonymous article creation is refused by direct API",
+      "status": "PASS",
+      "http_status": 401,
+      "detail": {
+        "code": "42501",
+        "message": "permission denied for table content_items"
+      }
+    },
+    {
+      "name": "Anonymous article PATCH is refused",
+      "status": "PASS",
+      "http_status": 401,
+      "detail": {
+        "code": "42501",
+        "message": "permission denied for table content_items"
+      }
+    },
+    {
+      "name": "Anonymous article DELETE is refused",
+      "status": "PASS",
+      "http_status": 401,
+      "detail": {
+        "code": "42501",
+        "message": "permission denied for table content_items"
+      }
+    },
+    {
+      "name": "Anonymous storage upload is refused",
+      "status": "PASS",
+      "http_status": 400,
+      "detail": {
+        "code": "AccessDenied",
+        "message": "new row violates row-level security policy"
+      }
+    },
+    {
+      "name": "Nonexistent credentials cannot create a login session",
+      "status": "PASS",
+      "http_status": 400,
+      "detail": {
+        "code": "invalid_credentials"
+      }
+    }
+  ],
+  "private_image_read_and_authenticated_admin_crud": "BLOCKED: administrator account/session not yet available"
+}

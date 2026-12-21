@@ -25,6 +25,8 @@ def safe_note_html(rendered):
 def read_data(name):
     import cms
     snapshot = cms.snapshot()
+    if snapshot.get('scope') == 'journal':
+        snapshot = {}  # Only Journal is managed by this dedicated connection.
     if 'content' in snapshot and name == 'updates':
         updates=[]
         now=cms.datetime.now(cms.timezone.utc)

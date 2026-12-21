@@ -6,7 +6,7 @@
 
 Little Journal 新增獨立閱讀頁與文章工作室，採 Quill 富文字、Supabase Auth／PostgreSQL／RLS／Storage。自動儲存獨立的雲端編輯草稿，公開版本須手動確認發布；不需每篇重建網站。三篇原文完整保留，含 V7.3 摘要、舊 Repository 的較長正文、原日期、標籤與參考資料。
 
-**正式啟用 Supabase 前，須先執行 SQL 並建立管理者。** 未設定後端時保留三篇公開文章；設定後不因 API 錯誤回退到舊文章。沒有模擬成功或把 LocalStorage 當正式資料庫。專用專案的實測及剩餘操作見[正式啟用進度](docs/SUPABASE_ACTIVATION_STATUS.md)，V8.1 部署紀錄見[串接報告](docs/V8.1_DATABASE_INTEGRATION_REPORT.md)。
+專用 Supabase 已完成建表及三篇原文遷移，公開端直接讀取雲端。管理者仍須在 Dashboard 建立本人帳號並授權；沒有模擬登入或發布。連線僅管理 Journal，其他頁面沿用既有檔案資料。專用專案的實測及剩餘操作見[正式啟用進度](docs/SUPABASE_ACTIVATION_STATUS.md)，V8.1 原始部署紀錄見[串接報告](docs/V8.1_DATABASE_INTEGRATION_REPORT.md)。
 
 ## 本機執行
 

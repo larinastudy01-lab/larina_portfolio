@@ -1,0 +1,13 @@
+{
+  "earlier_observation": {
+    "checked_utc": "2026-12-20T15:28:27.158522+00:00",
+    "response_date": "Sun, 20 Dec 2026 15:28:26 GMT",
+    "cache_status": "DYNAMIC",
+    "disable_signup": false
+  },
+  "user_confirmation": "User confirmed this same project has public signup disabled and saved",
+  "latest_checked_utc": "2026-12-20T15:31:55.513559+00:00",
+  "latest_disable_signup": true,
+  "status": "PASS",
+  "resolution": "API now agrees with the saved Dashboard setting"
+}

@@ -25,7 +25,7 @@ def run(output):
     def fetch(path, payload=None):
         if not config['configured']:
             return None, {'message': 'Public configuration is incomplete'}
-        request = Request(config['url'] + path, headers={'apikey': config['key'], 'Content-Type': 'application/json'},
+        request = Request(config['url'] + path, headers={'apikey': config['key'], 'Content-Type': 'application/json', 'Cache-Control': 'no-cache'},
                           data=json.dumps(payload).encode() if payload is not None else None)
         try:
             with urlopen(request, timeout=20) as response:
@@ -39,16 +39,17 @@ def run(output):
         except (URLError, TimeoutError, ValueError):
             return None, {'message': 'Network or JSON response error; retry when the service is available'}
 
-    status, data = fetch('/auth/v1/settings')
+    status, data = fetch('/auth/v1/settings?activation_check=' + str(datetime.now(timezone.utc).timestamp()))
     record('Auth endpoint accepts the supplied public key', status == 200, status, 'Auth reachable' if status == 200 else data)
     record('Public signup disabled', status == 200 and data.get('disable_signup') is True, status,
-           'Dashboard: Authentication > disable public signups' if data.get('disable_signup') is not True else 'New public users cannot register')
+           {'observed_disable_signup': data.get('disable_signup'),
+            'meaning': 'Expected true; Dashboard confirmation is recorded separately from this API observation'})
 
     status, data = fetch('/rest/v1/rpc/journal_list', {'p_category': '', 'p_tag': '', 'p_query': '', 'p_offset': 0})
     ok = status == 200 and isinstance(data, dict) and isinstance(data.get('items'), list)
     record('Journal metadata RPC installed', ok, status, {'total': data.get('total')} if ok else data)
     if ok:
-        record('Listing does not include complete article bodies', all('body' not in row and 'journal_html' not in row.get('data', {}) for row in data['items']),
+        record('Listing does not include complete article bodies', all('body' not in row and 'journal_html' not in (row.get('data') or {}) for row in data['items']),
                status, 'Metadata-only listing')
 
     query = '/rest/v1/content_items?kind=eq.article&status=eq.published&visibility=eq.public&published_at=lte.' + datetime.now(timezone.utc).isoformat().replace('+', '%2B') + '&limit=100'
@@ -59,8 +60,9 @@ def run(output):
         matches = []
         for original in expected:
             current = live.get(original['slug'], {})
-            fields = ['title', 'summary', 'body', 'category', 'tags', 'cover_url']
+            fields = ['title', 'summary', 'body', 'category', 'tags', 'author_name']
             equal = all(current.get(field) == original.get(field) for field in fields)
+            equal = equal and (current.get('cover_url') or '') == (original.get('cover_url') or '')
             equal = equal and all(current.get('data', {}).get(field) == original.get('data', {}).get(field)
                                   for field in ['subtitle', 'references', 'v73_summary'])
             try:
@@ -91,6 +93,8 @@ def run(output):
     report['authenticated_tests'] = {'status': 'BLOCKED', 'reason': 'A real administrator must be created and authorized in Dashboard; no password or private key is requested by this script',
                                      'tests': ['sign in/out and recovery email delivery', 'article create/edit/publish/withdraw/delete', 'private image upload/download', 'cross-device editing and conflicts']}
     report['ready_for_public_build'] = all(row['status'] == 'PASS' for row in report['checks'])
+    report['public_content_checks_pass'] = all(row['status'] == 'PASS' for row in report['checks']
+                                               if row['name'] != 'Public signup disabled')
     target = Path(output)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
