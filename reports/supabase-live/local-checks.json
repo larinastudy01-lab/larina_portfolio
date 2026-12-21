@@ -42,5 +42,15 @@
   "authenticated_admin_crud_storage_cross_device": {
     "status": "BLOCKED",
     "reason": "Real administrator account and authorized session not available; Dashboard creation and grant instructions provided"
+  },
+  "formal_browser": {
+    "status": "PASS",
+    "checks": 14,
+    "source": "formal-browser.json"
+  },
+  "github_pages": {
+    "status": "PASS",
+    "source": "actions-deployment.json",
+    "deployed_commit": "4d21f93985b260b68d2c4d7568067754a0acb121"
   }
 }

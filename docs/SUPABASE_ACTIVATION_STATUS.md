@@ -17,9 +17,12 @@
 | 真實雲端預覽 | PASS，14 項：三篇全文與重整、分類及關鍵字、登入介面、原有分頁及作品路由、6 種寬度、無腳本／HTTP 錯誤 |
 | Python／建置 | PASS，27 項測試、30 個路由、73 個本機資產、1069 個翻譯字串；以正式 CI 快照設定匯出 44 頁、91 個本機 URL |
 | SQL 隔離測試 | PASS，5 項完整安裝、重跑及 RLS 檢查；環境為隔離 PostgreSQL，與真實雲端驗證分開 |
+| 正式站驗收 | PASS，2026-12-21 正式網址 14 項瀏覽器檢查通過，包含真實雲端資料、登入入口、舊作品路由及 6 種寬度 |
 | 管理者登入、CRUD、圖片及跨裝置 | **待驗收**，尚未取得本人實際管理者 Session；沒有使用模擬登入、假發布或私人管理金鑰 |
 
-部署結果與正式站瀏覽器驗收會記錄於本頁及 `reports/supabase-live/`。最新 API 結果為 `readiness.json`；早先註冊設定差異保留在 `signup-status.json`，最新狀態已通過，不需重複關閉設定。
+2026-12-21 已以正常 fast-forward 合併至 `main`，部署程式版本為 [`4d21f93985b260b68d2c4d7568067754a0acb121`](https://github.com/larinastudy01-lab/larina_portfolio/commit/4d21f93985b260b68d2c4d7568067754a0acb121)。[Pages Actions 執行 50701008950](https://github.com/larinastudy01-lab/larina_portfolio/actions/runs/50701008950) 的建置與部署均成功，未 force push。其後文件與驗收收據提交使用 `[skip ci]`，不更動網站程式。
+
+收據及正式站結果見 `reports/supabase-live/actions-deployment.json`、`formal-browser.json` 與兩張 `formal-login-*.png`。最新 API 結果為 `readiness.json`；早先註冊設定差異保留在 `signup-status.json`，最新狀態已通過，不需重複關閉設定。
 
 ## 本人剩餘操作
 

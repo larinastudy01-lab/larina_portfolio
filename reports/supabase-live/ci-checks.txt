@@ -1,0 +1,6 @@
+build	Read anonymous public CMS snapshot	2026-12-21T00:28:21.8095971Z Saved 3 anonymous public records to tmp/public-cms.json. No private tables were queried.
+build	Verify Flask routes and assets	2026-12-21T00:28:23.1870122Z PASS: 30 pages, 73 local links/assets, custom 404s, JSON extension, static route POST disabled; live contact uses Edge Functions.
+build	Verify public content and bilingual coverage	2026-12-21T00:28:24.0957716Z Ran 27 tests in 0.226s
+build	Verify public content and bilingual coverage	2026-12-21T00:28:25.1741134Z PASS: translation coverage for 1069 rendered strings; 1408 bilingual entries.
+build	Export and verify static pages	2026-12-21T00:28:26.0736653Z Exported 44 pages and custom 404 to /home/runner/work/larina_portfolio/larina_portfolio/_site
+build	Export and verify static pages	2026-12-21T00:28:26.0737379Z Verified 91 local page, image, stylesheet, script, and data URLs

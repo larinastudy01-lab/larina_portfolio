@@ -1,0 +1,163 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-21T00:28:05Z",
+  "databaseId": 50701008950,
+  "headSha": "4d21f93985b260b68d2c4d7568067754a0acb121",
+  "jobs": [
+    {
+      "completedAt": "2026-12-21T00:28:29Z",
+      "conclusion": "success",
+      "databaseId": 156449643182,
+      "name": "build",
+      "startedAt": "2026-12-21T00:28:11Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-21T00:28:13Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-21T00:28:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v7",
+          "number": 2,
+          "startedAt": "2026-12-21T00:28:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:17Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v7",
+          "number": 3,
+          "startedAt": "2026-12-21T00:28:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:18Z",
+          "conclusion": "success",
+          "name": "Configure Pages",
+          "number": 4,
+          "startedAt": "2026-12-21T00:28:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:20Z",
+          "conclusion": "success",
+          "name": "Install dependencies",
+          "number": 5,
+          "startedAt": "2026-12-21T00:28:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:21Z",
+          "conclusion": "success",
+          "name": "Read anonymous public CMS snapshot",
+          "number": 6,
+          "startedAt": "2026-12-21T00:28:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:23Z",
+          "conclusion": "success",
+          "name": "Verify Flask routes and assets",
+          "number": 7,
+          "startedAt": "2026-12-21T00:28:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:25Z",
+          "conclusion": "success",
+          "name": "Verify public content and bilingual coverage",
+          "number": 8,
+          "startedAt": "2026-12-21T00:28:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:26Z",
+          "conclusion": "success",
+          "name": "Export and verify static pages",
+          "number": 9,
+          "startedAt": "2026-12-21T00:28:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:27Z",
+          "conclusion": "success",
+          "name": "Upload site",
+          "number": 10,
+          "startedAt": "2026-12-21T00:28:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:27Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v7",
+          "number": 19,
+          "startedAt": "2026-12-21T00:28:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:28Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v7",
+          "number": 20,
+          "startedAt": "2026-12-21T00:28:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:28:28Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-12-21T00:28:28Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/larinastudy01-lab/larina_portfolio/actions/runs/50701008950/job/156449643182"
+    },
+    {
+      "completedAt": "2026-12-21T00:29:03Z",
+      "conclusion": "success",
+      "databaseId": 156449764360,
+      "name": "deploy",
+      "startedAt": "2026-12-21T00:28:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-21T00:28:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-21T00:28:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:29:01Z",
+          "conclusion": "success",
+          "name": "Deploy site",
+          "number": 2,
+          "startedAt": "2026-12-21T00:28:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-21T00:29:01Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 3,
+          "startedAt": "2026-12-21T00:29:01Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/larinastudy01-lab/larina_portfolio/actions/runs/50701008950/job/156449764360"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-21T00:29:04Z",
+  "url": "https://github.com/larinastudy01-lab/larina_portfolio/actions/runs/50701008950",
+  "workflowName": "Deploy portfolio to GitHub Pages",
+  "recorded_at_utc": "2026-12-21T00:29:35.503206+00:00"
+}
